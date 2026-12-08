@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "title_zh": "深渊地牢 怪物属性参数表",
+  "title_en": "Abyss Dungeon Monster Stat Sheet",
+  "source": "Designer-supplied table, pasted 2026-12-08",
+  "stat_keys": {
+    "melee_attack": "近战攻击 — contact / melee damage",
+    "defense": "防御 — depletable defence pool; when it reaches 0 the defence is gone",
+    "ranged_attack": "远程攻击 — projectile / ranged damage",
+    "speed": "速度 — relative speed rating (not yet mapped to px/s)",
+    "health": "血量 — hit points; null means infinite"
+  },
+  "notes": [
+    "Numbers are stored exactly as supplied. Gameplay scaling is applied by the character-data adapter, not here.",
+    "Crawler and Flyer are listed with 0 health. That is almost certainly a missing value rather than a real stat; the adapter falls back to their previous HP and flags it.",
+    "The Scavenger is a non-combat vendor; health is infinite."
+  ],
+  "characters": [
+    {
+      "id": "firearm_mutant",
+      "name_zh": "持枪变异者",
+      "name_en": "Firearm Mutant",
+      "role": "enemy",
+      "melee_attack": 0,
+      "defense": 100,
+      "ranged_attack": 30,
+      "speed": 20,
+      "health": 100,
+      "notes_zh": "",
+      "notes_en": "Ranged rifleman; no melee attack."
+    },
+    {
+      "id": "player",
+      "name_zh": "主角",
+      "name_en": "Protagonist (SR-7)",
+      "role": "player",
+      "melee_attack": 40,
+      "defense": 200,
+      "ranged_attack": 80,
+      "speed": 20,
+      "health": 100,
+      "notes_zh": "主角就是我们的英雄——SR-7 小机器人",
+      "notes_en": "The 主角 is our hero: the little robot SR-7, the playable character."
+    },
+    {
+      "id": "crawler",
+      "name_zh": "爬行者",
+      "name_en": "Crawler",
+      "role": "enemy",
+      "melee_attack": 40,
+      "defense": 60,
+      "ranged_attack": 0,
+      "speed": 30,
+      "health": 0,
+      "health_warning": "Sheet value is 0; treated as missing by the adapter.",
+      "notes_zh": "",
+      "notes_en": "Ground melee enemy."
+    },
+    {
+      "id": "flyer",
+      "name_zh": "飞行者",
+      "name_en": "Flyer",
+      "role": "enemy",
+      "melee_attack": 10,
+      "defense": 50,
+      "ranged_attack": 10,
+      "speed": 20,
+      "health": 0,
+      "health_warning": "Sheet value is 0; treated as missing by the adapter.",
+      "notes_zh": "",
+      "notes_en": "Airborne enemy."
+    },
+    {
+      "id": "scavenger",
+      "name_zh": "拾荒者",
+      "name_en": "Scavenger",
+      "role": "npc",
+      "melee_attack": 0,
+      "defense": 0,
+      "ranged_attack": 0,
+      "speed": 0,
+      "health": null,
+      "health_text_zh": "无限",
+      "notes_zh": "可以用打败其他怪物掉落的宝石，在这里交易面包等食物，用来恢复血量",
+      "notes_en": "Trade gems dropped by defeated monsters for food such as bread to restore health."
+    },
+    {
+      "id": "dungeon_worm",
+      "name_zh": "地牢蠕虫",
+      "name_en": "Dungeon Worm",
+      "role": "enemy",
+      "melee_attack": 20,
+      "defense": 40,
+      "ranged_attack": 0,
+      "speed": 10,
+      "health": 10,
+      "appearance_zh": "形似面包虫，头大身细，无眼睛，只有一张大嘴，贴地蠕动前进；爬到人物前方会张开大嘴停顿 1 秒，再完成咬击。",
+      "appearance_en": "Resembles a mealworm: a big head and a thin body, no eyes, just one large mouth, crawling forward low along the ground. When it reaches the front of the character it opens its mouth wide and pauses for 1 second, then completes the bite.",
+      "notes_zh": "",
+      "notes_en": "New ground enemy: slow burrower / lunger."
+    },
+    {
+      "id": "corpse",
+      "name_zh": "腐尸",
+      "name_en": "Rotting Corpse",
+      "role": "enemy",
+      "melee_attack": 10,
+      "defense": 0,
+      "ranged_attack": 10,
+      "speed": 10,
+      "health": 30,
+      "appearance_zh": "干瘦没有多余皮肉，无眼睛，全身绿色并缠绕海藻类物体，体表长有红色肿瘤；背部插一把铁剑，身上只残留少量破损衣物。",
+      "appearance_en": "Gaunt with no excess flesh and no eyes; its body is entirely green and wrapped in seaweed-like growths, with red tumours on its surface. An iron sword is stuck in its back, and only a few tattered scraps of clothing remain on it.",
+      "notes_zh": "",
+      "notes_en": "New shambling enemy; weak ranged spit."
+    },
+    {
+      "id": "corrosive_dragon",
+      "name_zh": "腐蚀之龙",
+      "name_en": "Corrosive Dragon",
+      "role": "mini_boss",
+      "melee_attack": 100,
+      "defense": 400,
+      "ranged_attack": 50,
+      "speed": 40,
+      "health": 400,
+      "appearance_zh": "整体类似西方火龙，头顶长神龙的角，体表覆盖黑色鳞片，一只眼睛空洞无物；身上多处明显伤口，翅膀破损如破旗，一只脚断裂，背部插一把亮光大宝剑；尾巴末端一撮毛缠满脏污杂物。",
+      "appearance_en": "Overall like a Western fire dragon, with divine-dragon horns on its head, black scales covering its body, and one eye hollow and empty; many obvious wounds across its body, wings torn like tattered flags, one leg broken off, and a glowing greatsword stuck in its back; a tuft of hair at the tip of its tail is tangled with dirt and debris.",
+      "notes_zh": "防御被打光之后，防御消失",
+      "notes_en": "Mini-boss. Once its defence pool is depleted, the defence is gone.",
+      "defense_break": "permanent",
+      "skills": [
+        {
+          "id": "claw_swipe",
+          "name_zh": "利爪抓击",
+          "name_en": "Claw Swipe",
+          "damage": 100,
+          "description": "Melee claw swipe."
+        },
+        {
+          "id": "corrosive_breath",
+          "name_zh": "腐蚀吐息",
+          "name_en": "Corrosive Breath",
+          "damage": 50,
+          "fire_damage": 50,
+          "pillar_damage": 50,
+          "description": "Fly from one end of the map to the other, continuously breathing fire at the ground. Fire contact deals 50 damage; the fire burns briefly and leaves a ground marker. After landing, a fire pillar erupts at each marker and then vanishes; pillar contact deals 50 damage."
+        },
+        {
+          "id": "pounce",
+          "name_zh": "飞扑跳",
+          "name_en": "Pounce",
+          "damage": 100,
+          "description": "Leap into the air, show an indicator line, then pounce along it; contact deals 100 damage."
+        }
+      ]
+    },
+    {
+      "id": "binding_lord",
+      "name_zh": "禁锢之主",
+      "name_en": "Lord of Binding",
+      "role": "boss",
+      "melee_attack": 180,
+      "defense": 1000,
+      "ranged_attack": 100,
+      "speed": 25,
+      "health": 4000,
+      "appearance_zh": "整体为巨大的绿色海藻球状，体表炸起杂乱杂毛，身体中间长一颗黑瞳血红色大眼，四周持续冒红光；被四条大锁链锁住，移动时锁链同步跟随。",
+      "appearance_en": "Overall a giant green seaweed sphere, with messy bristles sticking out all over its surface; a single large blood-red eye with a black pupil grows in the middle of its body, and red light continuously radiates around it; it is bound by four large chains that follow it as it moves.",
+      "notes_zh": "防御被打光之后，防御消失",
+      "notes_en": "Boss. Once its defence pool is depleted, the defence is gone.",
+      "defense_break": "permanent",
+      "skills": [
+        {
+          "id": "hammer_strike",
+          "name_zh": "重锤轰击",
+          "name_en": "Hammer Strike",
+          "damage": 200,
+          "description": "Heavy melee slam."
+        },
+        {
+          "id": "corpse_summon",
+          "name_zh": "腐尸召唤",
+          "name_en": "Corpse Summon",
+          "summon_count": 6,
+          "summon_id": "corpse",
+          "description": "Summons six Rotting Corpses."
+        },
+        {
+          "id": "afterimage_charge",
+          "name_zh": "残影冲撞",
+          "name_en": "Afterimage Charge",
+          "direct_damage": 180,
+          "afterimage_damage": 20,
+          "chain_count": 4,
+          "explosion_delay_s": 3,
+          "description": "Charge forward with four chains, leaving afterimages along the path. All afterimages explode 3 seconds after the charge; a direct body hit deals 180 damage and each afterimage explosion deals 20."
+        },
+        {
+          "id": "laser_eye",
+          "name_zh": "激光眼",
+          "name_en": "Laser Eye",
+          "damage": 50,
+          "description": "Pick several random positions on the map and fire lasers from the eye; laser contact deals 50 damage."
+        },
+        {
+          "id": "blood_orb",
+          "name_zh": "血色光球",
+          "name_en": "Blood Orb",
+          "damage": 100,
+          "description": "The eye enlarges and fires a red orb; the orb explosion deals 100 damage."
+        }
+      ]
+    }
+  ]
+}

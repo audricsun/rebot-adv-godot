@@ -24,9 +24,15 @@ const MISSILE := preload("res://scenes/missile.tscn")
 @export var land_hold := 0.10
 @export var respawn_y := 380.0
 
+@export_group("Identity")
+## Row in data/character_stats.json. The sheet overrides the stats below.
+@export var character_id: StringName = &"player"
+
 @export_group("Combat")
-@export var max_health := 3
-@export var attack_damage := 1
+@export var max_health := 100
+@export var attack_damage := 40
+## Depletable defence pool; damage hits this before health.
+@export var max_defense := 200
 @export var attack_time := 0.30
 @export var attack_hit_start := 0.06
 @export var attack_hit_end := 0.17
@@ -35,7 +41,7 @@ const MISSILE := preload("res://scenes/missile.tscn")
 @export var interact_range := 36.0
 
 @export_group("Skills")
-@export var shotgun_damage := 1
+@export var shotgun_damage := 13
 @export var shotgun_pellets := 6
 @export var shotgun_range := 150.0
 @export var shotgun_spread := 15.0
@@ -44,12 +50,18 @@ const MISSILE := preload("res://scenes/missile.tscn")
 @export var shotgun_reload_time := 1.3
 @export var missile_pods := 3
 @export var missile_cooldown := 3.0
+## Missile damage is split out of the sheet's ranged attack.
+@export var missile_direct_damage := 40
+@export var missile_splash_damage := 20
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var attack_area: Area2D = $AttackArea
 @onready var attack_shape: CollisionShape2D = $AttackArea/CollisionShape2D
 
 var health := 0
+var defense := 0
+
+var _defense := DefensePool.new()
 
 var _coyote := 0.0
 var _buffer := 0.0
@@ -74,13 +86,33 @@ var _skill_clip := &""
 
 func _ready() -> void:
 	add_to_group("player")
+	_apply_character_stats()
 	_spawn = global_position
 	health = max_health
+	defense = max_defense
+	_defense = DefensePool.new(max_defense)
 	_shotgun_ammo = shotgun_ammo_max
 	for i in missile_pods:
 		_missile_pod_cd.append(0.0)
 	attack_shape.set_deferred("disabled", true)
 	_play(&"idle", true)
+
+
+## Pull health/attack/speed/defence from the designer sheet. A missing autoload
+## or row leaves the exported defaults in place, which keeps isolated tests sane.
+func _apply_character_stats() -> void:
+	var stats := get_node_or_null("/root/CharacterStats")
+	if stats == null or not stats.has(character_id):
+		return
+	max_health = int(stats.health(character_id))
+	attack_damage = int(stats.melee_attack(character_id))
+	max_defense = int(stats.defense(character_id))
+	run_speed = float(stats.move_speed(character_id))
+	var ranged := float(stats.ranged_attack(character_id))
+	var pellets := maxi(shotgun_pellets, 1)
+	shotgun_damage = maxi(1, roundi(ranged / pellets))
+	missile_direct_damage = maxi(1, roundi(ranged * 0.5))
+	missile_splash_damage = maxi(1, roundi(ranged * 0.25))
 
 
 func _physics_process(delta: float) -> void:
@@ -287,6 +319,8 @@ func _fire_missile() -> void:
 	var missile := MISSILE.instantiate()
 	get_parent().add_child(missile)
 	missile.global_position = global_position + Vector2(-7.0 * _facing, -26.0)
+	missile.direct_damage = missile_direct_damage
+	missile.splash_damage = missile_splash_damage
 	Sfx.play("missile_launch", -3.0)
 
 
@@ -319,9 +353,10 @@ func near_npc() -> bool:
 func take_damage(amount: int, from_dir: float) -> void:
 	if _dead or _invuln > 0.0:
 		return
-	health = maxi(0, health - amount)
+	# 防御 is a depletable pool: it eats damage before 血量.
+	var overflow := _defense.absorb(amount)
+	defense = _defense.current
 	_invuln = invuln_time
-	Sfx.play("hurt", -3.0)
 	_hurt_left = hurt_time
 	_attack_left = 0.0
 	_set_attack_area(false)
@@ -330,7 +365,16 @@ func take_damage(amount: int, from_dir: float) -> void:
 	_play(&"hurt", true)
 	Combat.hitstop(0.07)
 	Combat.shake(0.6)
-	Combat.burst(global_position + Vector2(0.0, -22.0), Color("8be2ff"), 8, 90.0)
+	if overflow > 0:
+		health = maxi(0, health - overflow)
+		Sfx.play("hurt", -3.0)
+		Combat.burst(global_position + Vector2(0.0, -22.0),
+			Color("8be2ff"), 8, 90.0)
+	else:
+		# The hit was fully soaked by armour: quieter feedback, no health loss.
+		Sfx.play("hit", -7.0)
+		Combat.burst(global_position + Vector2(0.0, -22.0),
+			Color("5ebef5"), 5, 80.0)
 	if health <= 0:
 		_die()
 
@@ -352,6 +396,8 @@ func _respawn_full() -> void:
 	global_position = _spawn
 	velocity = Vector2.ZERO
 	health = max_health
+	_defense.reset()
+	defense = _defense.current
 	_dead = false
 	_invuln = 1.2
 	sprite.visible = true
@@ -365,6 +411,21 @@ func respawn() -> void:
 	velocity = Vector2.ZERO
 	_land = 0.0
 	_play(&"idle", true)
+
+
+## Remaining defence, for the HUD and tests.
+func defense_left() -> int:
+	return _defense.current
+
+
+## Defence capacity, for the HUD and tests.
+func defense_capacity() -> int:
+	return _defense.maximum
+
+
+## 0..1 defence remaining.
+func defense_ratio() -> float:
+	return _defense.ratio()
 
 
 ## Current animation clip, for debug UI and tests.

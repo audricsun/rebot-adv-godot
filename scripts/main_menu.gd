@@ -4,9 +4,13 @@ extends Control
 
 const LEVEL := "res://scenes/level_01.tscn"
 const PLAYGROUND := "res://scenes/fx_playground.tscn"
+const DRAGON_ARENA := "res://scenes/boss_arena_dragon.tscn"
+const LORD_ARENA := "res://scenes/boss_arena_lord.tscn"
 
 @onready var start_button: Button = $Buttons/StartButton
 @onready var playground_button: Button = $Buttons/PlaygroundButton
+@onready var dragon_button: Button = $Buttons/DragonButton
+@onready var lord_button: Button = $Buttons/LordButton
 @onready var quit_button: Button = $Buttons/QuitButton
 @onready var title: Label = $Title
 @onready var hero: AnimatedSprite2D = $Hero
@@ -17,9 +21,13 @@ var _pulse: Tween
 func _ready() -> void:
 	start_button.pressed.connect(_on_start)
 	playground_button.pressed.connect(_on_playground)
+	dragon_button.pressed.connect(_on_dragon)
+	lord_button.pressed.connect(_on_lord)
 	quit_button.pressed.connect(_on_quit)
 	start_button.focus_entered.connect(_on_focus)
 	playground_button.focus_entered.connect(_on_focus)
+	dragon_button.focus_entered.connect(_on_focus)
+	lord_button.focus_entered.connect(_on_focus)
 	quit_button.focus_entered.connect(_on_focus)
 	start_button.grab_focus()
 	hero.play(&"idle")
@@ -54,6 +62,16 @@ func _on_start() -> void:
 func _on_playground() -> void:
 	Sfx.play("ui_confirm", -6.0)
 	get_tree().change_scene_to_file(PLAYGROUND)
+
+
+func _on_dragon() -> void:
+	Sfx.play("ui_confirm", -6.0)
+	get_tree().change_scene_to_file(DRAGON_ARENA)
+
+
+func _on_lord() -> void:
+	Sfx.play("ui_confirm", -6.0)
+	get_tree().change_scene_to_file(LORD_ARENA)
 
 
 func _on_quit() -> void:

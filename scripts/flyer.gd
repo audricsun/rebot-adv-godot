@@ -11,10 +11,15 @@ var _home := Vector2.ZERO
 
 
 func _ready() -> void:
+	if character_id.is_empty():
+		character_id = &"flyer"
 	super._ready()
 	gravity = 0.0
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	_home = global_position
+	var stats := get_node_or_null("/root/CharacterStats")
+	if stats and stats.has(character_id):
+		speed = float(stats.move_speed(character_id))
 
 
 func _ai(delta: float) -> void:

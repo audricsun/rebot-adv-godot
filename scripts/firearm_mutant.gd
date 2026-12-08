@@ -13,6 +13,10 @@ signal died
 
 enum State { PATROL, SPOT, AIM, FIRE, RECOVER, HURT, DEAD }
 
+@export_group("Identity")
+## Row in data/character_stats.json.
+@export var character_id: StringName = &"firearm_mutant"
+
 @export_group("Patrol")
 @export var patrol_speed := 26.0
 @export var patrol_pause := 0.9
@@ -36,7 +40,9 @@ enum State { PATROL, SPOT, AIM, FIRE, RECOVER, HURT, DEAD }
 @export var damage := 1
 
 @export_group("Health")
-@export var max_health := 3
+@export var max_health := 100
+## Depletable defence pool; damage hits this before health.
+@export var max_defense := 100
 
 @onready var visual: Node2D = $Visual
 @onready var sprite: AnimatedSprite2D = $Visual/Sprite
@@ -47,9 +53,11 @@ enum State { PATROL, SPOT, AIM, FIRE, RECOVER, HURT, DEAD }
 
 var state := State.PATROL
 var facing := -1
-var health := 3
+var health := 100
+var defense := 0
 var target: Node2D
 
+var _defense := DefensePool.new()
 var _state_time := 0.0
 var _lost_time := 0.0
 var _patrol_pause_left := 0.0
@@ -61,12 +69,26 @@ var _fire_clip_len := 0.22
 
 func _ready() -> void:
 	add_to_group(&"enemies")
+	_apply_character_stats()
 	health = max_health
+	defense = max_defense
+	_defense = DefensePool.new(max_defense)
 	facing = -1 if start_facing < 0 else 1
 	visual.scale.x = float(facing)
 	target = _resolve_target()
 	_fire_clip_len = _clip_length(&"fire", 0.22)
 	_play(&"idle", true)
+
+
+## Pull HP / ranged damage / defence / speed from the designer sheet.
+func _apply_character_stats() -> void:
+	var stats := get_node_or_null("/root/CharacterStats")
+	if stats == null or not stats.has(character_id):
+		return
+	max_health = int(stats.health(character_id))
+	max_defense = int(stats.defense(character_id))
+	damage = int(stats.ranged_attack(character_id))
+	patrol_speed = float(stats.move_speed(character_id)) * 0.5
 
 
 func _physics_process(delta: float) -> void:
@@ -356,11 +378,15 @@ func _shoot() -> void:
 func take_damage(amount: int, from_dir: float) -> void:
 	if state == State.DEAD:
 		return
-	health -= amount
+	# 防御 is a depletable pool: soak damage first, then the overflow hits HP.
+	var overflow := _defense.absorb(amount)
+	defense = _defense.current
 	velocity = Vector2(from_dir * 120.0, -80.0)
-	if health <= 0:
-		_die()
-		return
+	if overflow > 0:
+		health -= overflow
+		if health <= 0:
+			_die()
+			return
 
 	state = State.HURT
 	_state_time = 0.0
@@ -372,8 +398,21 @@ func take_damage(amount: int, from_dir: float) -> void:
 	if combat:
 		combat.call(&"hitstop", 0.05)
 		combat.call(&"shake", 0.28)
+		var spark := Color("8be2ff") if overflow > 0 else Color("e0a54a")
 		combat.call(&"burst", global_position + Vector2(0.0, -24.0),
-				Color("8be2ff"), 10, 105.0)
+				spark, 10, 105.0)
+
+
+func defense_left() -> int:
+	return _defense.current
+
+
+func defense_capacity() -> int:
+	return _defense.maximum
+
+
+func defense_ratio() -> float:
+	return _defense.ratio()
 
 
 func _die() -> void:
