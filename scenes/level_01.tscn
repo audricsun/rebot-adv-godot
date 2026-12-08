@@ -1,0 +1,205 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/backdrop_level01.png" id="1_backdrop"]
+[ext_resource type="PackedScene" path="res://scenes/platform.tscn" id="2_platform"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/crawler.tscn" id="4_crawler"]
+[ext_resource type="PackedScene" path="res://scenes/flyer.tscn" id="5_flyer"]
+[ext_resource type="Script" path="res://scripts/camera_follow.gd" id="6_camera"]
+[ext_resource type="Script" path="res://scripts/debug_hud.gd" id="7_hud"]
+[ext_resource type="Script" path="res://scripts/health_hud.gd" id="8_health"]
+[ext_resource type="PackedScene" path="res://scenes/firearm_mutant.tscn" id="9_mutant"]
+[ext_resource type="PackedScene" path="res://scenes/scavenger.tscn" id="10_scavenger"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="11_pause"]
+[ext_resource type="Script" path="res://scripts/fps_label.gd" id="13_fps"]
+[ext_resource type="Script" path="res://scripts/enemy_spawner.gd" id="14_spawner"]
+
+[node name="Level01" type="Node2D"]
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+position = Vector2(640, 180)
+texture = ExtResource("1_backdrop")
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="GroundA" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(0, 320)
+size = Vector2(270, 40)
+
+[node name="GroundB" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(330, 320)
+size = Vector2(230, 40)
+
+[node name="GroundC" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(620, 320)
+size = Vector2(280, 40)
+
+[node name="GroundD" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(960, 320)
+size = Vector2(320, 40)
+
+[node name="Ledge1" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(270, 272)
+size = Vector2(50, 12)
+one_way = true
+
+[node name="Ledge2" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(560, 272)
+size = Vector2(50, 12)
+one_way = true
+
+[node name="Ledge3" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(900, 272)
+size = Vector2(50, 12)
+one_way = true
+
+[node name="Ledge4" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(350, 224)
+size = Vector2(70, 12)
+one_way = true
+
+[node name="Ledge5" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(640, 224)
+size = Vector2(80, 12)
+one_way = true
+
+[node name="Ledge6" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(985, 224)
+size = Vector2(80, 12)
+one_way = true
+
+[node name="Ledge7" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(440, 178)
+size = Vector2(60, 12)
+one_way = true
+
+[node name="Ledge8" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(745, 178)
+size = Vector2(60, 12)
+one_way = true
+
+[node name="Ledge9" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(1100, 178)
+size = Vector2(60, 12)
+one_way = true
+
+[node name="Wall" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(1270, 150)
+size = Vector2(10, 170)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(60, 320)
+z_index = 1
+
+[node name="Scavenger" parent="." instance=ExtResource("10_scavenger")]
+position = Vector2(370, 320)
+stay_put = true
+start_facing = -1
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Crawler1" parent="Enemies" instance=ExtResource("4_crawler")]
+position = Vector2(175, 320)
+
+[node name="Crawler2" parent="Enemies" instance=ExtResource("4_crawler")]
+position = Vector2(700, 320)
+
+[node name="Crawler3" parent="Enemies" instance=ExtResource("4_crawler")]
+position = Vector2(1000, 320)
+
+[node name="Flyer1" parent="Enemies" instance=ExtResource("5_flyer")]
+position = Vector2(540, 300)
+
+[node name="Flyer2" parent="Enemies" instance=ExtResource("5_flyer")]
+position = Vector2(850, 300)
+
+[node name="Mutant1" parent="Enemies" instance=ExtResource("9_mutant")]
+position = Vector2(1140, 320)
+
+[node name="Mutant2" parent="Enemies" instance=ExtResource("9_mutant")]
+position = Vector2(470, 178)
+
+[node name="EnemySpawner" type="Node2D" parent="."]
+script = ExtResource("14_spawner")
+first_delay = 6.0
+spawn_interval = 7.0
+max_alive = 8
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(224, 234)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+limit_left = 0
+limit_top = 0
+limit_right = 1280
+limit_bottom = 360
+limit_smoothed = true
+script = ExtResource("6_camera")
+target_path = NodePath("../Player")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("7_hud")
+player_path = NodePath("../Player")
+
+[node name="Health" type="Control" parent="HUD"]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 46.0
+offset_bottom = 16.0
+mouse_filter = 2
+script = ExtResource("8_health")
+player_path = NodePath("../../Player")
+
+[node name="Shotgun" type="Label" parent="HUD"]
+offset_left = 6.0
+offset_top = 232.0
+offset_right = 200.0
+offset_bottom = 239.0
+theme_override_colors/font_color = Color(0.37, 0.76, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 6
+text = "K SHOTGUN  READY"
+
+[node name="Missile" type="Label" parent="HUD"]
+offset_left = 6.0
+offset_top = 239.0
+offset_right = 200.0
+offset_bottom = 246.0
+theme_override_colors/font_color = Color(0.37, 0.76, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 6
+text = "U MISSILE  READY"
+
+[node name="Label" type="Label" parent="HUD"]
+offset_left = 44.0
+offset_top = 3.0
+offset_right = 180.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0.45, 0.7, 0.88, 0.7)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 6
+text = "idle  +0 +0"
+
+[node name="PauseMenu" parent="." instance=ExtResource("11_pause")]
+
+[node name="FPS" type="Label" parent="HUD"]
+offset_left = 330.0
+offset_top = 3.0
+offset_right = 442.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(0.37, 0.76, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 6
+text = "60 FPS"
+horizontal_alignment = 2
+script = ExtResource("13_fps")

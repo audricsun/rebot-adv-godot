@@ -1,0 +1,446 @@
+class_name RobotPlayer
+extends CharacterBody2D
+## SR-7 scout robot: hover platformer controller + melee.
+##
+## Movement and the animation state machine live here. Combat owns health,
+## i-frames and the short-range hand strike. The sprite pivot is the chassis
+## underside, so the node origin sits exactly on the ground.
+
+const MISSILE := preload("res://scenes/missile.tscn")
+
+@export_group("Movement")
+@export var run_speed := 118.0
+@export var acceleration := 1150.0
+@export var friction := 1500.0
+@export var gravity := 980.0
+@export var max_fall_speed := 560.0
+
+@export_group("Jump")
+@export var jump_velocity := -332.0
+@export var coyote_time := 0.10
+@export var jump_buffer_time := 0.12
+## Fraction of upward speed kept when the jump button is released early.
+@export var jump_cut := 0.46
+@export var land_hold := 0.10
+@export var respawn_y := 380.0
+
+@export_group("Combat")
+@export var max_health := 3
+@export var attack_damage := 1
+@export var attack_time := 0.30
+@export var attack_hit_start := 0.06
+@export var attack_hit_end := 0.17
+@export var invuln_time := 0.85
+@export var hurt_time := 0.22
+@export var interact_range := 36.0
+
+@export_group("Skills")
+@export var shotgun_damage := 1
+@export var shotgun_pellets := 6
+@export var shotgun_range := 150.0
+@export var shotgun_spread := 15.0
+@export var shotgun_cooldown := 0.45
+@export var shotgun_ammo_max := 7
+@export var shotgun_reload_time := 1.3
+@export var missile_pods := 3
+@export var missile_cooldown := 3.0
+
+@onready var sprite: AnimatedSprite2D = $Sprite
+@onready var attack_area: Area2D = $AttackArea
+@onready var attack_shape: CollisionShape2D = $AttackArea/CollisionShape2D
+
+var health := 0
+
+var _coyote := 0.0
+var _buffer := 0.0
+var _land := 0.0
+var _clip := &""
+var _spawn := Vector2.ZERO
+var _facing := 1
+var _attack_left := 0.0
+var _hit_ids := {}
+var _hurt_left := 0.0
+var _invuln := 0.0
+var _knockback := 0.0
+var _dead := false
+var _near_npc: Node2D = null
+var _shotgun_cd := 0.0
+var _shotgun_ammo := 0
+var _shotgun_reload := 0.0
+var _missile_pod_cd: Array[float] = []
+var _skill_left := 0.0
+var _skill_clip := &""
+
+
+func _ready() -> void:
+	add_to_group("player")
+	_spawn = global_position
+	health = max_health
+	_shotgun_ammo = shotgun_ammo_max
+	for i in missile_pods:
+		_missile_pod_cd.append(0.0)
+	attack_shape.set_deferred("disabled", true)
+	_play(&"idle", true)
+
+
+func _physics_process(delta: float) -> void:
+	if _dead:
+		return
+
+	_scan_npcs()
+	_shotgun_cd = maxf(_shotgun_cd - delta, 0.0)
+	if _shotgun_reload > 0.0:
+		_shotgun_reload = maxf(_shotgun_reload - delta, 0.0)
+		if _shotgun_reload <= 0.0:
+			_shotgun_ammo = shotgun_ammo_max
+	for i in _missile_pod_cd.size():
+		_missile_pod_cd[i] = maxf(_missile_pod_cd[i] - delta, 0.0)
+	_skill_left = maxf(_skill_left - delta, 0.0)
+	_invuln = maxf(_invuln - delta, 0.0)
+	_hurt_left = maxf(_hurt_left - delta, 0.0)
+	_knockback = maxf(_knockback - delta, 0.0)
+
+	if _attack_left > 0.0:
+		_attack_left = maxf(_attack_left - delta, 0.0)
+		if _attack_left <= 0.0:
+			_set_attack_area(false)
+
+	sprite.modulate.a = 1.0
+	if _invuln > 0.0:
+		sprite.modulate.a = 1.0 if int(_invuln * 24.0) % 2 == 0 else 0.3
+
+	# --- input ------------------------------------------------------------
+	if Input.is_action_just_pressed(&"attack") and _attack_left <= 0.0 \
+			and _hurt_left <= 0.0:
+		_start_attack()
+	if Input.is_action_just_pressed(&"interact"):
+		_try_interact()
+	if Input.is_action_just_pressed(&"skill_shotgun") and shotgun_ready() \
+			and _skill_left <= 0.0 and _hurt_left <= 0.0 and _attack_left <= 0.0:
+		_fire_shotgun()
+	if Input.is_action_just_pressed(&"skill_missile") and missile_ready() \
+			and _skill_left <= 0.0 and _hurt_left <= 0.0 and _attack_left <= 0.0:
+		_fire_missile()
+	if Input.is_action_just_pressed(&"jump"):
+		_buffer = jump_buffer_time
+	if Input.is_action_just_released(&"jump") and velocity.y < 0.0:
+		velocity.y *= jump_cut
+
+	var dir := Input.get_axis(&"move_left", &"move_right")
+
+	# --- vertical ---------------------------------------------------------
+	if is_on_floor():
+		_coyote = coyote_time
+	else:
+		velocity.y = minf(velocity.y + gravity * delta, max_fall_speed)
+		_coyote = maxf(_coyote - delta, 0.0)
+	_buffer = maxf(_buffer - delta, 0.0)
+
+	# --- horizontal -------------------------------------------------------
+	if _knockback > 0.0:
+		pass  # knockback owns velocity.x for a beat
+	elif absf(dir) > 0.01:
+		velocity.x = move_toward(velocity.x, dir * run_speed, acceleration * delta)
+		_facing = 1 if dir > 0.0 else -1
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
+
+	sprite.flip_h = _facing < 0
+	attack_area.position.x = 14.0 * _facing
+
+	# --- jump -------------------------------------------------------------
+	if _buffer > 0.0 and _coyote > 0.0:
+		velocity.y = jump_velocity
+		_buffer = 0.0
+		_coyote = 0.0
+		_land = 0.0
+		Sfx.play("jump", -7.0)
+
+	# --- attack hit window ------------------------------------------------
+	if _attack_left > 0.0:
+		var elapsed := attack_time - _attack_left
+		if elapsed >= attack_hit_start and elapsed <= attack_hit_end:
+			_apply_attack()
+
+	var fall_speed := velocity.y
+	var was_grounded := is_on_floor()
+	move_and_slide()
+
+	# --- landing ----------------------------------------------------------
+	if not was_grounded and is_on_floor() and fall_speed > 150.0:
+		_land = land_hold
+	_land = maxf(_land - delta, 0.0)
+
+	_update_clip()
+
+	if global_position.y > respawn_y:
+		respawn()
+
+
+func _update_clip() -> void:
+	var next: StringName
+	if _hurt_left > 0.0:
+		next = &"hurt"
+	elif _skill_left > 0.0:
+		next = _skill_clip
+	elif _attack_left > 0.0:
+		next = &"attack"
+	elif _land > 0.0:
+		next = &"land"
+	elif not is_on_floor():
+		next = &"jump" if velocity.y < 0.0 else &"fall"
+	elif absf(velocity.x) > 10.0:
+		next = &"run"
+	else:
+		next = &"idle"
+	_play(next)
+
+
+func _play(clip: StringName, force := false) -> void:
+	if not force and clip == _clip:
+		return
+	_clip = clip
+	if sprite.sprite_frames and sprite.sprite_frames.has_animation(clip):
+		sprite.play(clip)
+
+
+func _start_attack() -> void:
+	_attack_left = attack_time
+	_hit_ids.clear()
+	_set_attack_area(true)
+	_play(&"attack", true)
+	Sfx.play("swing", -7.0)
+	if is_on_floor():
+		velocity.x = _facing * 70.0
+
+
+func _apply_attack() -> void:
+	var landed := false
+	for body in attack_area.get_overlapping_bodies():
+		if not body.is_in_group("enemies"):
+			continue
+		var id := body.get_instance_id()
+		if _hit_ids.has(id):
+			continue
+		_hit_ids[id] = true
+		var from_dir := signf(body.global_position.x - global_position.x)
+		body.take_damage(attack_damage, from_dir if from_dir != 0.0 else float(_facing))
+		var hit_pos: Vector2 = body.global_position + Vector2(0.0, -18.0)
+		if body.has_method(&"hit_point"):
+			hit_pos = body.call(&"hit_point")
+		Combat.baked_fx("impacts/hit-spark", hit_pos, _facing < 0,
+			get_parent(), 1.5)
+		Combat.hitstop(0.06)
+		Combat.shake(0.35)
+		landed = true
+	if landed:
+		Sfx.play("hit", -5.0)
+
+
+func _fire_shotgun() -> void:
+	_shotgun_cd = shotgun_cooldown
+	_shotgun_ammo = maxi(_shotgun_ammo - 1, 0)
+	if _shotgun_ammo <= 0:
+		_shotgun_reload = shotgun_reload_time
+	_skill_left = 0.34
+	_skill_clip = &"shotgun"
+	_play(&"shotgun", true)
+
+	var origin := global_position + Vector2(5.0 * _facing, -13.0)
+	Combat.baked_fx("projectiles/muzzle-shotgun", origin, _facing < 0,
+		get_parent(), 2.6, 0.6)
+	Sfx.play("shotgun_fire", -2.0)
+
+	var base := Vector2(float(_facing), 0.0)
+	var hit_any := false
+	for i in shotgun_pellets:
+		var ang := deg_to_rad(randf_range(-shotgun_spread, shotgun_spread))
+		var dir := base.rotated(ang)
+		var to := origin + dir * shotgun_range
+		var query := PhysicsRayQueryParameters2D.create(origin, to, 5)
+		query.collide_with_areas = false
+		var hit := get_world_2d().direct_space_state.intersect_ray(query)
+		if hit.is_empty():
+			continue
+		var end: Vector2 = hit.position
+		var collider = hit.get("collider")
+		if collider is Node and collider.is_in_group(&"enemies") \
+				and collider.has_method(&"take_damage"):
+			collider.take_damage(shotgun_damage, float(_facing))
+			hit_any = true
+		Combat.burst(end, Color("8be2ff"), 3, 90.0)
+
+	if hit_any:
+		Combat.hitstop(0.04)
+		Combat.shake(0.3)
+
+
+func _fire_missile() -> void:
+	var pod := _ready_pod()
+	if pod < 0:
+		return
+	_missile_pod_cd[pod] = missile_cooldown
+	_skill_left = 0.34
+	_skill_clip = &"missile"
+	_play(&"missile", true)
+
+	var missile := MISSILE.instantiate()
+	get_parent().add_child(missile)
+	missile.global_position = global_position + Vector2(-7.0 * _facing, -26.0)
+	Sfx.play("missile_launch", -3.0)
+
+
+func _set_attack_area(on: bool) -> void:
+	attack_shape.set_deferred("disabled", not on)
+
+
+func _scan_npcs() -> void:
+	_near_npc = null
+	var best := interact_range
+	for node in get_tree().get_nodes_in_group(&"npcs"):
+		if node is Node2D:
+			var d := (node as Node2D).global_position.distance_to(global_position)
+			if d < best:
+				best = d
+				_near_npc = node as Node2D
+
+
+func _try_interact() -> void:
+	if _near_npc and _near_npc.has_method(&"interact"):
+		_near_npc.call(&"interact", self)
+
+
+func near_npc() -> bool:
+	return _near_npc != null
+
+
+# --- damage --------------------------------------------------------------
+
+func take_damage(amount: int, from_dir: float) -> void:
+	if _dead or _invuln > 0.0:
+		return
+	health = maxi(0, health - amount)
+	_invuln = invuln_time
+	Sfx.play("hurt", -3.0)
+	_hurt_left = hurt_time
+	_attack_left = 0.0
+	_set_attack_area(false)
+	_knockback = 0.18
+	velocity = Vector2(from_dir * 150.0, -170.0)
+	_play(&"hurt", true)
+	Combat.hitstop(0.07)
+	Combat.shake(0.6)
+	Combat.burst(global_position + Vector2(0.0, -22.0), Color("8be2ff"), 8, 90.0)
+	if health <= 0:
+		_die()
+
+
+func _die() -> void:
+	_dead = true
+	Sfx.play("explosion", -7.0)
+	sprite.visible = false
+	sprite.modulate.a = 1.0
+	velocity = Vector2.ZERO
+	_set_attack_area(false)
+	Combat.shake(0.9)
+	Combat.burst(global_position + Vector2(0.0, -22.0), Color("8be2ff"), 18, 140.0)
+	await get_tree().create_timer(0.9, true, false, true).timeout
+	_respawn_full()
+
+
+func _respawn_full() -> void:
+	global_position = _spawn
+	velocity = Vector2.ZERO
+	health = max_health
+	_dead = false
+	_invuln = 1.2
+	sprite.visible = true
+	sprite.modulate.a = 1.0
+	_play(&"idle", true)
+
+
+## Drop the robot back on its spawn point (pit death), no health cost.
+func respawn() -> void:
+	global_position = _spawn
+	velocity = Vector2.ZERO
+	_land = 0.0
+	_play(&"idle", true)
+
+
+## Current animation clip, for debug UI and tests.
+func current_clip() -> StringName:
+	return _clip
+
+
+## Seconds until the next shotgun shell can be fired (0 = ready).
+func shotgun_cooldown_left() -> float:
+	return _shotgun_cd
+
+
+## Shells left in the shotgun magazine.
+func shotgun_ammo() -> int:
+	return _shotgun_ammo
+
+
+## Magazine size.
+func shotgun_ammo_capacity() -> int:
+	return shotgun_ammo_max
+
+
+## True while the magazine is being refilled.
+func shotgun_reloading() -> bool:
+	return _shotgun_reload > 0.0
+
+
+## Seconds left on the reload (0 = not reloading).
+func shotgun_reload_left() -> float:
+	return _shotgun_reload
+
+
+## The shotgun can fire now: loaded, off cooldown and not reloading.
+func shotgun_ready() -> bool:
+	return _shotgun_cd <= 0.0 and _shotgun_ammo > 0 and _shotgun_reload <= 0.0
+
+
+## Index of a missile pod that has finished recharging, or -1.
+func _ready_pod() -> int:
+	for i in _missile_pod_cd.size():
+		if _missile_pod_cd[i] <= 0.0:
+			return i
+	return -1
+
+
+## True while at least one missile pod is loaded.
+func missile_ready() -> bool:
+	return _ready_pod() >= 0
+
+
+## Number of missile pods.
+func missile_pod_count() -> int:
+	return _missile_pod_cd.size()
+
+
+## Loaded missile pods (0..missile_pods).
+func missile_ready_count() -> int:
+	var n := 0
+	for cd in _missile_pod_cd:
+		if cd <= 0.0:
+			n += 1
+	return n
+
+
+## Seconds until any missile pod is ready (0 = one is ready now).
+func missile_cooldown_left() -> float:
+	var best := INF
+	for cd in _missile_pod_cd:
+		best = minf(best, cd)
+	return 0.0 if best == INF or best <= 0.0 else best
+
+
+## Seconds until the next empty pod comes back (0 = all pods ready).
+func missile_next_recharge() -> float:
+	var best := INF
+	for cd in _missile_pod_cd:
+		if cd > 0.0:
+			best = minf(best, cd)
+	return 0.0 if best == INF else best

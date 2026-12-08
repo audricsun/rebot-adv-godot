@@ -1,0 +1,75 @@
+{
+  "name": "Firearm Mutant acid glob",
+  "image": "acid-glob.png",
+  "frameWidth": 12,
+  "frameHeight": 12,
+  "frameCount": 3,
+  "facing": "right",
+  "pivot": {
+    "x": 6,
+    "y": 6
+  },
+  "pivotUnit": "pixels, top-left origin",
+  "animations": {
+    "fly": {
+      "frames": [
+        0,
+        1,
+        2
+      ],
+      "fps": 13,
+      "loop": true
+    }
+  },
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 12,
+      "h": 12,
+      "durationMs": 77
+    },
+    {
+      "index": 1,
+      "x": 12,
+      "y": 0,
+      "w": 12,
+      "h": 12,
+      "durationMs": 77
+    },
+    {
+      "index": 2,
+      "x": 24,
+      "y": 0,
+      "w": 12,
+      "h": 12,
+      "durationMs": 77
+    }
+  ],
+  "palette": {
+    "outline": "#090d15",
+    "deep": "#151f31",
+    "gray_dark": "#384862",
+    "gray_mid": "#637591",
+    "gray_light": "#96a7be",
+    "white_soft": "#c8d5e5",
+    "white": "#e7eff8",
+    "white_hot": "#ffffff",
+    "blue_deep": "#11325e",
+    "blue_dark": "#1f5294",
+    "blue_mid": "#2e80cd",
+    "blue_light": "#5ebef5",
+    "cyan": "#8be2ff",
+    "cyan_hot": "#cef6ff"
+  },
+  "notes": [
+    "Projectile sprite spins in-engine; pivot is the centre.",
+    "The splash is code-drawn (ring + puddle) plus CPUParticles2D."
+  ],
+  "provenance": {
+    "kind": "procedural / generated in-house",
+    "tool": "scripts/build_mutant_sheet.py",
+    "licence": "project-owned"
+  }
+}

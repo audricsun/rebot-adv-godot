@@ -1,0 +1,83 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/backdrop_level01.png" id="1_backdrop"]
+[ext_resource type="PackedScene" path="res://scenes/platform.tscn" id="2_platform"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/firearm_mutant.tscn" id="4_mutant"]
+[ext_resource type="Script" path="res://scripts/camera_follow.gd" id="5_camera"]
+[ext_resource type="Script" path="res://scripts/health_hud.gd" id="6_health"]
+
+[node name="EnemyShowcase" type="Node2D"]
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+position = Vector2(480, 180)
+texture = ExtResource("1_backdrop")
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="Ground" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(0, 320)
+size = Vector2(960, 40)
+
+[node name="LedgeA" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(260, 252)
+size = Vector2(120, 12)
+one_way = true
+
+[node name="LedgeB" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(500, 212)
+size = Vector2(110, 12)
+one_way = true
+
+[node name="LedgeC" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(690, 252)
+size = Vector2(130, 12)
+one_way = true
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(90, 320)
+z_index = 1
+
+[node name="MutantA" parent="." instance=ExtResource("4_mutant")]
+position = Vector2(220, 320)
+start_facing = -1
+
+[node name="MutantB" parent="." instance=ExtResource("4_mutant")]
+position = Vector2(720, 252)
+start_facing = -1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(160, 270)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+limit_left = 0
+limit_top = 0
+limit_right = 960
+limit_bottom = 360
+limit_smoothed = true
+script = ExtResource("5_camera")
+target_path = NodePath("../Player")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Health" type="Control" parent="HUD"]
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 40.0
+offset_bottom = 14.0
+script = ExtResource("6_health")
+player_path = NodePath("../../Player")
+
+[node name="Hint" type="Label" parent="HUD"]
+offset_left = 5.0
+offset_top = 14.0
+offset_right = 300.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0.45, 0.7, 0.88, 0.8)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 7
+text = "FIREARM MUTANT   A/D move   Space jump   J strike"

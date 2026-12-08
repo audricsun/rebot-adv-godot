@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/baked_fx.gd" id="1_baked"]
+
+[node name="BakedFx" type="Node2D"]
+z_index = 3
+script = ExtResource("1_baked")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+centered = false
+texture_filter = 1

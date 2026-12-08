@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SR-7 — sprite sheet integration test</title>
+<style>
+  :root {
+    --ink: #0a0e15;
+    --panel: #11161f;
+    --line: #1e2836;
+    --text: #c9d6e6;
+    --dim: #6c7d92;
+    --accent: #5ec2f5;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink); color: var(--text); }
+  body {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 14px; padding: 24px;
+    font: 13px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    letter-spacing: .02em;
+  }
+  header { width: min(100%, 960px); display: flex; justify-content: space-between;
+           align-items: baseline; gap: 16px; }
+  h1 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .12em;
+       text-transform: uppercase; color: #eaf2fb; }
+  h1 span { color: var(--accent); }
+  .meta { color: var(--dim); font-size: 12px; text-align: right; }
+  .stage { position: relative; width: min(100%, 960px); }
+  canvas {
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+    background: #070a10; border: 1px solid var(--line);
+    border-radius: 4px; image-rendering: pixelated;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, .55), inset 0 0 80px rgba(0, 0, 0, .6);
+  }
+  footer { width: min(100%, 960px); display: flex; flex-wrap: wrap;
+           justify-content: space-between; gap: 10px 22px;
+           color: var(--dim); font-size: 12px; }
+  kbd {
+    display: inline-block; min-width: 20px; padding: 1px 6px;
+    border: 1px solid #2b394c; border-bottom-width: 2px; border-radius: 3px;
+    background: #151d28; color: #dbe7f5; font: inherit; font-size: 11px;
+  }
+  .state { color: var(--accent); }
+  .hint { opacity: .72; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SR-7 <span>/</span> sprite sheet integration test</h1>
+  <div class="meta">960&times;64 &middot; 15 frames &middot; pivot 32,59</div>
+</header>
+
+<div class="stage">
+  <canvas id="c" width="960" height="540"></canvas>
+</div>
+
+<footer>
+  <div><kbd>A</kbd><kbd>D</kbd> / <kbd>&larr;</kbd><kbd>&rarr;</kbd> move &nbsp;
+       <kbd>Space</kbd> jump &nbsp; <kbd>H</kbd> hitbox &nbsp; <kbd>R</kbd> reset</div>
+  <div>clip <span class="state" id="state">idle</span> &nbsp;
+       <span class="hint">this file is a harness, not the game</span></div>
+</footer>
+
+<script>
+"use strict";
+
+const SHEET = {"image": "robot-sheet.png", "frameWidth": 64, "frameHeight": 64, "pivot": {"x": 32, "y": 59}, "hitboxHint": {"x": -8, "y": -39, "w": 16, "h": 39, "unit": "pixels relative to pivot; tune in engine"}, "animations": {"idle": {"frames": [0, 1, 2, 3], "fps": 7, "loop": true}, "run": {"frames": [4, 5, 6, 7, 8, 9], "fps": 11, "loop": true}, "jump": {"frames": [10, 11, 12], "fps": 9, "loop": false}, "fall": {"frames": [13], "fps": 8, "loop": true}, "land": {"frames": [14], "fps": 8, "loop": false}, "attack": {"frames": [15, 16, 17], "fps": 14, "loop": false}, "hurt": {"frames": [18], "fps": 10, "loop": false}, "shotgun": {"frames": [19, 20, 21], "fps": 14, "loop": false}, "missile": {"frames": [22, 23, 24], "fps": 14, "loop": false}}, "frames": [{"index": 0, "x": 0, "y": 0, "w": 64, "h": 64, "durationMs": 143}, {"index": 1, "x": 64, "y": 0, "w": 64, "h": 64, "durationMs": 143}, {"index": 2, "x": 128, "y": 0, "w": 64, "h": 64, "durationMs": 143}, {"index": 3, "x": 192, "y": 0, "w": 64, "h": 64, "durationMs": 143}, {"index": 4, "x": 256, "y": 0, "w": 64, "h": 64, "durationMs": 91}, {"index": 5, "x": 320, "y": 0, "w": 64, "h": 64, "durationMs": 91}, {"index": 6, "x": 384, "y": 0, "w": 64, "h": 64, "durationMs": 91}, {"index": 7, "x": 448, "y": 0, "w": 64, "h": 64, "durationMs": 91}, {"index": 8, "x": 512, "y": 0, "w": 64, "h": 64, "durationMs": 91}, {"index": 9, "x": 576, "y": 0, "w": 64, "h": 64, "durationMs": 91}, {"index": 10, "x": 640, "y": 0, "w": 64, "h": 64, "durationMs": 111}, {"index": 11, "x": 704, "y": 0, "w": 64, "h": 64, "durationMs": 111}, {"index": 12, "x": 768, "y": 0, "w": 64, "h": 64, "durationMs": 111}, {"index": 13, "x": 832, "y": 0, "w": 64, "h": 64, "durationMs": 125}, {"index": 14, "x": 896, "y": 0, "w": 64, "h": 64, "durationMs": 125}, {"index": 15, "x": 960, "y": 0, "w": 64, "h": 64, "durationMs": 71}, {"index": 16, "x": 1024, "y": 0, "w": 64, "h": 64, "durationMs": 71}, {"index": 17, "x": 1088, "y": 0, "w": 64, "h": 64, "durationMs": 71}, {"index": 18, "x": 1152, "y": 0, "w": 64, "h": 64, "durationMs": 100}, {"index": 19, "x": 1216, "y": 0, "w": 64, "h": 64, "durationMs": 71}, {"index": 20, "x": 1280, "y": 0, "w": 64, "h": 64, "durationMs": 71}, {"index": 21, "x": 1344, "y": 0, "w": 64, "h": 64, "durationMs": 71}, {"index": 22, "x": 1408, "y": 0, "w": 64, "h": 64, "durationMs": 71}, {"index": 23, "x": 1472, "y": 0, "w": 64, "h": 64, "durationMs": 71}, {"index": 24, "x": 1536, "y": 0, "w": 64, "h": 64, "durationMs": 71}]};
+const PIVOT = SHEET.pivot;
+const HIT = SHEET.hitboxHint;
+
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+ctx.imageSmoothingEnabled = false;
+
+const img = new Image();
+img.src = "assets/character/robot/robot-sheet.png";
+
+const W = 320, H = 180, SCALE = 3;
+const GRAV = 980, MAX_FALL = 560;
+const RUN = 118, ACC = 1150, FRIC = 1500, JUMP = -332;
+const COYOTE = 0.10, BUFFER = 0.12;
+
+const SOLIDS = [
+  { x: -40, y: 152, w: 180, h: 60 },   // left ground
+  { x: 200, y: 152, w: 160, h: 60 },   // right ground (60px pit between)
+  { x: 150, y: 114, w: 44,  h: 8 },    // ledge over the pit
+  { x: 224, y: 92,  w: 56,  h: 8 },
+  { x: 292, y: 68,  w: 44,  h: 8 },
+];
+
+const keys = Object.create(null);
+let showHit = false;
+let started = false;
+
+function reset() {
+  P.x = 46; P.y = 152; P.vx = 0; P.vy = 0; P.dir = 1;
+  P.grounded = true; P.coyote = COYOTE; P.buffer = 0;
+  P.land = 0; P.clip = "idle"; P.t = 0;
+}
+
+const P = { x: 46, y: 152, vx: 0, vy: 0, dir: 1, grounded: true,
+            coyote: COYOTE, buffer: 0, land: 0, clip: "idle", t: 0 };
+
+addEventListener("keydown", (e) => {
+  if (["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space"].includes(e.code)) e.preventDefault();
+  keys[e.code] = true;
+  if (e.code === "KeyH") showHit = !showHit;
+  if (e.code === "KeyR") reset();
+  if (["Space","ArrowUp","KeyW","KeyZ"].includes(e.code)) { P.buffer = BUFFER; started = true; }
+});
+addEventListener("keyup", (e) => {
+  keys[e.code] = false;
+  if (["Space","ArrowUp","KeyW","KeyZ"].includes(e.code) && P.vy < 0) P.vy *= 0.46;
+});
+
+const left  = () => keys.ArrowLeft  || keys.KeyA;
+const right = () => keys.ArrowRight || keys.KeyD;
+
+// ---------------------------------------------------------------- collision
+const hitbox = () => ({ x: P.x + HIT.x, y: P.y + HIT.y, w: HIT.w, h: HIT.h });
+const overlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x &&
+                          a.y < b.y + b.h && a.y + a.h > b.y;
+
+function step(dt) {
+  const wantJump = P.buffer > 0;
+
+  // horizontal
+  let ax = 0;
+  if (left())  ax -= ACC;
+  if (right()) ax += ACC;
+  if (ax) {
+    P.vx += ax * dt;
+    P.dir = ax > 0 ? 1 : -1;
+  } else {
+    const d = FRIC * dt;
+    P.vx = Math.abs(P.vx) <= d ? 0 : P.vx - Math.sign(P.vx) * d;
+  }
+  P.vx = Math.max(-RUN, Math.min(RUN, P.vx));
+
+  P.x += P.vx * dt;
+  for (const s of SOLIDS) {
+    if (!overlap(hitbox(), s)) continue;
+    if (P.vx > 0) P.x = s.x - HIT.x - HIT.w;
+    else if (P.vx < 0) P.x = s.x + s.w - HIT.x;
+    P.vx = 0;
+  }
+  P.x = Math.max(10, Math.min(W - 10, P.x));
+
+  // vertical
+  const prevVy = P.vy;
+  P.vy = Math.min(MAX_FALL, P.vy + GRAV * dt);
+  P.y += P.vy * dt;
+  const wasGrounded = P.grounded;
+  P.grounded = false;
+  for (const s of SOLIDS) {
+    if (!overlap(hitbox(), s)) continue;
+    if (P.vy >= 0) {
+      P.y = s.y;
+      P.vy = 0;
+      P.grounded = true;
+    } else {
+      P.y = s.y + s.h + HIT.h - HIT.y;
+      P.vy = 0;
+    }
+  }
+
+  // jump
+  P.coyote = P.grounded ? COYOTE : Math.max(0, P.coyote - dt);
+  if (wantJump && P.coyote > 0) {
+    P.vy = JUMP;
+    P.coyote = 0;
+    P.buffer = 0;
+    P.grounded = false;
+    P.land = 0;
+  }
+  P.buffer = Math.max(0, P.buffer - dt);
+
+  // landing pulse
+  if (!wasGrounded && P.grounded && prevVy > 150) P.land = 0.10;
+  P.land = Math.max(0, P.land - dt);
+
+  // fell into the pit
+  if (P.y > 210) { reset(); return; }
+
+  // ------------------------------------------------------------- anim state
+  let next;
+  if (P.land > 0) next = "land";
+  else if (!P.grounded) next = P.vy < 0 ? "jump" : "fall";
+  else if (Math.abs(P.vx) > 10) next = "run";
+  else next = "idle";
+
+  if (next !== P.clip) { P.clip = next; P.t = 0; }
+  else P.t += dt;
+}
+
+function frameFor(clip, t) {
+  const a = SHEET.animations[clip];
+  const n = a.frames.length;
+  const i = a.loop ? Math.floor(t * a.fps) % n
+                   : Math.min(Math.floor(t * a.fps), n - 1);
+  return SHEET.frames[a.frames[i]];
+}
+
+// ---------------------------------------------------------------- backdrop
+let backdrop = null;
+function buildBackdrop() {
+  backdrop = document.createElement("canvas");
+  backdrop.width = W; backdrop.height = H;
+  const b = backdrop.getContext("2d");
+  b.fillStyle = "#080b11";
+  b.fillRect(0, 0, W, H);
+
+  // dim stone courses
+  const shades = ["#0c1119", "#0a0e15", "#0d131c"];
+  for (let row = 0; row < 9; row++) {
+    const y = row * 22 - 6;
+    const off = (row % 2) * 19;
+    for (let x = -40; x < W + 40; x += 38) {
+      b.fillStyle = shades[(row + (x / 38 | 0)) % 3];
+      b.fillRect(x + off, y, 36, 20);
+      b.fillStyle = "rgba(0,0,0,.35)";
+      b.fillRect(x + off, y + 20, 36, 2);
+      b.fillRect(x + off + 36, y, 2, 20);
+    }
+  }
+
+  // cold light pool behind the play area
+  const g = b.createRadialGradient(180, 110, 10, 180, 110, 190);
+  g.addColorStop(0, "rgba(38, 78, 112, .30)");
+  g.addColorStop(1, "rgba(38, 78, 112, 0)");
+  b.fillStyle = g;
+  b.fillRect(0, 0, W, H);
+
+  // vignette
+  const v = b.createRadialGradient(W / 2, H / 2, 70, W / 2, H / 2, 230);
+  v.addColorStop(0, "rgba(0,0,0,0)");
+  v.addColorStop(1, "rgba(0,0,0,.72)");
+  b.fillStyle = v;
+  b.fillRect(0, 0, W, H);
+}
+
+function drawPlatform(s) {
+  ctx.fillStyle = "#151c28";
+  ctx.fillRect(s.x, s.y, s.w, s.h);
+  ctx.fillStyle = "#2a374b";
+  ctx.fillRect(s.x, s.y, s.w, 2);
+  ctx.fillStyle = "#1d2736";
+  ctx.fillRect(s.x, s.y + 2, s.w, 2);
+  ctx.fillStyle = "rgba(94,194,245,.30)";
+  ctx.fillRect(s.x, s.y, s.w, 1);
+  ctx.fillStyle = "rgba(0,0,0,.45)";
+  for (let x = s.x + 18; x < s.x + s.w - 6; x += 22) ctx.fillRect(x, s.y + 4, 1, s.h - 4);
+}
+
+function drawShadow() {
+  let ground = null;
+  for (const s of SOLIDS) {
+    if (P.x > s.x - 6 && P.x < s.x + s.w + 6 && s.y >= P.y - 1) {
+      if (ground === null || s.y < ground) ground = s.y;
+    }
+  }
+  if (ground === null) return;
+  const dist = Math.min(40, Math.max(0, ground - P.y));
+  const a = 0.34 * (1 - dist / 44);
+  if (a <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.fillStyle = "#000";
+  ctx.beginPath();
+  ctx.ellipse(P.x, ground + 1, 11 - dist * 0.10, 3.2, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function draw() {
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(backdrop, 0, 0);
+
+  for (const s of SOLIDS) if (s.y > 0) drawPlatform(s);
+
+  drawShadow();
+
+  if (img.complete && img.naturalWidth) {
+    const f = frameFor(P.clip, P.t);
+    const px = Math.round(P.x), py = Math.round(P.y);
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.scale(P.dir, 1);
+    ctx.drawImage(img, f.x, 0, 64, 64, -PIVOT.x, -PIVOT.y, 64, 64);
+    ctx.restore();
+  }
+
+  if (showHit) {
+    const b = hitbox();
+    ctx.strokeStyle = "#ff6b6b";
+    ctx.lineWidth = 1 / SCALE;
+    ctx.strokeRect(Math.round(b.x) + .5 / SCALE, Math.round(b.y) + .5 / SCALE, b.w, b.h);
+  }
+}
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.033, (now - last) / 1000);
+  last = now;
+  step(dt);
+  draw();
+  document.getElementById("state").textContent = P.clip;
+  requestAnimationFrame(loop);
+}
+
+img.addEventListener("load", () => {
+  buildBackdrop();
+  reset();
+  requestAnimationFrame((t) => { last = t; requestAnimationFrame(loop); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "name": "Firearm Mutant alert marker",
+  "image": "alert-marker.png",
+  "frameWidth": 16,
+  "frameHeight": 24,
+  "frameCount": 3,
+  "facing": "right",
+  "pivot": {
+    "x": 8,
+    "y": 24
+  },
+  "pivotUnit": "pixels, top-left origin",
+  "animations": {
+    "pop": {
+      "frames": [
+        0,
+        1,
+        2
+      ],
+      "fps": 14,
+      "loop": false
+    }
+  },
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 16,
+      "h": 24,
+      "durationMs": 71
+    },
+    {
+      "index": 1,
+      "x": 16,
+      "y": 0,
+      "w": 16,
+      "h": 24,
+      "durationMs": 71
+    },
+    {
+      "index": 2,
+      "x": 32,
+      "y": 0,
+      "w": 16,
+      "h": 24,
+      "durationMs": 71
+    }
+  ],
+  "palette": {
+    "outline": "#090d15",
+    "deep": "#151f31",
+    "gray_dark": "#384862",
+    "gray_mid": "#637591",
+    "gray_light": "#96a7be",
+    "white_soft": "#c8d5e5",
+    "white": "#e7eff8",
+    "white_hot": "#ffffff",
+    "blue_deep": "#11325e",
+    "blue_dark": "#1f5294",
+    "blue_mid": "#2e80cd",
+    "blue_light": "#5ebef5",
+    "cyan": "#8be2ff",
+    "cyan_hot": "#cef6ff"
+  },
+  "notes": [
+    "Marker floats above the hood; pivot is its bottom-centre.",
+    "Frame 0 pops in, frame 1 holds, frame 2 blinks."
+  ],
+  "provenance": {
+    "kind": "procedural / generated in-house",
+    "tool": "scripts/build_mutant_sheet.py",
+    "licence": "project-owned"
+  }
+}
