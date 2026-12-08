@@ -13,8 +13,15 @@ var _dir := -1.0
 
 
 func _ready() -> void:
+	if character_id.is_empty():
+		character_id = &"crawler"
 	super._ready()
 	_dir = -1.0
+	var stats := get_node_or_null("/root/CharacterStats")
+	if stats and stats.has(character_id):
+		var sheet_speed := float(stats.move_speed(character_id))
+		chase_speed = sheet_speed
+		patrol_speed = sheet_speed * 0.45
 
 
 func _ai(delta: float) -> void:

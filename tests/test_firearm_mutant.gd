@@ -140,8 +140,11 @@ func _initialize() -> void:
 
 	# --- hurt reaction ----------------------------------------------------
 	var hp_before: int = mutant.health
+	var def_before: int = mutant.defense_left()
 	mutant.take_damage(1, 1.0)
-	check(mutant.health == hp_before - 1, "take_damage reduces health")
+	check(mutant.health == hp_before, "100 defence soaks a 1-point hit")
+	check(mutant.defense_left() == def_before - 1,
+		"take_damage strips defence before health")
 	check(mutant.current_clip() == &"hurt", "take_damage plays hurt")
 	check(mutant.state == FirearmMutant.State.HURT,
 		"take_damage enters HURT")
@@ -165,7 +168,7 @@ func _initialize() -> void:
 		check(not is_instance_valid(glob), "glob frees itself after impact")
 
 	# --- death ------------------------------------------------------------
-	mutant.take_damage(99, -1.0)
+	mutant.take_damage(9999, -1.0)
 	Engine.time_scale = 1.0
 	check(mutant.state == FirearmMutant.State.DEAD,
 		"lethal damage enters DEAD")

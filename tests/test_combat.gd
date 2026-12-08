@@ -16,7 +16,7 @@ func _initialize() -> void:
 	var enemies := level.get_node("Enemies")
 	# Keep the deterministic combat checks free of random late spawns.
 	level.get_node("EnemySpawner").enabled = false
-	check(enemies.get_child_count() == 7, "level spawns 7 enemies")
+	check(enemies.get_child_count() == 9, "level spawns 9 enemies")
 	check(player.health == player.max_health, "starts at full health")
 
 	# Freeze the AI so the test controls positions.
@@ -36,7 +36,10 @@ func _initialize() -> void:
 	Input.action_release(&"attack")
 	for i in 20:
 		await physics_frame
-	check(crawler.hp == crawler.max_hp - 1, "swing deals 1 damage")
+	check(crawler.hp == crawler.max_hp,
+		"first swing is soaked by the crawler's 60 defence")
+	check(crawler.defense_left() == crawler.defense_capacity()
+		- player.attack_damage, "swing strips defence")
 
 	# second swing finishes it
 	crawler.global_position = player.global_position + Vector2(18.0, 0.0)
@@ -52,22 +55,28 @@ func _initialize() -> void:
 	var biter = enemies.get_node("Crawler2")
 	biter.global_position = player.global_position + Vector2(16.0, 0.0)
 	biter.set_physics_process(true)
+	var defense_before: int = player.defense_left()
 	for i in 12:
 		await physics_frame
-	var after_first: int = player.health
-	check(after_first == player.max_health - 1, "contact costs 1 health")
+	var after_first: int = player.defense_left()
+	check(player.health == player.max_health,
+		"200 defence absorbs the first contact hit")
+	check(after_first == defense_before - biter.damage,
+		"contact strips defence")
 	for i in 20:
 		await physics_frame
-	check(player.health == after_first, "i-frames block a second contact hit")
+	check(player.defense_left() == after_first,
+		"i-frames block a second contact hit")
 
 	# ---- death + respawn --------------------------------------------------
 	biter.set_physics_process(false)
 	# let the i-frames from the contact test expire first
 	await create_timer(1.0, true, false, true).timeout
-	for i in 2:
-		player.take_damage(1, 1.0)
-		await create_timer(1.0, true, false, true).timeout
+	player.take_damage(9999, 1.0)
+	await create_timer(1.2, true, false, true).timeout
 	check(player.health == player.max_health, "respawns with full health")
+	check(player.defense_left() == player.defense_capacity(),
+		"respawns with full defence")
 	check(player.global_position.distance_to(spawn_point) < 1.0,
 		"respawns at the spawn point")
 	check(player.get_node("Sprite").visible, "sprite comes back")
@@ -86,7 +95,9 @@ func _initialize() -> void:
 				if n is AcidGlob:
 					glob_seen = true
 	check(glob_seen, "mutant fires an acid glob in the level")
-	check(player.health < player.max_health, "acid glob damages the player")
+	check(player.health < player.max_health
+		or player.defense_left() < player.defense_capacity(),
+		"acid glob damages the player or their armour")
 
 	# ---- scavenger NPC ----------------------------------------------------
 	var npc = level.get_node("Scavenger")

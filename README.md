@@ -15,7 +15,8 @@ Open the folder in Godot 4.7 and press **F5** — you land on the title screen
 ```
 
 **Menu** — `Up`/`Down` (or stick/d-pad) to select, `Enter`/`Space` to confirm,
-`Esc` to quit. **FX PLAYGROUND** opens the effect browser built into the game.
+`Esc` to quit. **FX PLAYGROUND** opens the effect browser, and **BOSS: DRAGON** /
+**BOSS: LORD** jump straight into the two sealed boss arenas.
 
 **In game** — `A`/`D` or arrows to move, `Space`/`W`/`Up` to jump (hold for
 height), `J` / gamepad **X** to attack, **`K` / LB** for the shotgun,
@@ -37,9 +38,17 @@ the level.
 
 ![fx playground](docs/fx-playground.png)
 
+![boss arena — corrosive dragon](docs/boss-arena-dragon.png)
+
+![boss arena — lord of binding](docs/boss-arena-lord.png)
+
 - **Title screen** (`scenes/main_menu.tscn`) — Robot Adventure logo, `START GAME`,
-  **FX PLAYGROUND** and `QUIT`, keyboard/gamepad focus, the hero idling beside
-  the menu.
+  **FX PLAYGROUND**, **BOSS: DRAGON**, **BOSS: LORD** and `QUIT`,
+  keyboard/gamepad focus, the hero idling beside the menu.
+- **Boss arenas** (`scenes/boss_arena_dragon.tscn` / `boss_arena_lord.tscn`) —
+  sealed one-screen rooms with a locked camera, walls, a boss **HP + 防御 bar**
+  at the top, and a `BOSS DEFEATED` banner that returns to the menu. The base
+  `boss_arena.tscn` takes any `boss_scene`, so more bosses can reuse it.
 - **FX playground** (`scenes/fx_playground.tscn`) — browse all 244 pixelfx
   effects: category/effect pickers, 20 palette presets, speed, flip, stock-actor
   toggle, replay and Esc-to-menu. Shortcuts: `N`/`B` effect, `P` palette,
@@ -52,35 +61,54 @@ the level.
   sprite sheets, so there is no runtime bake and no first-hit hitch. The FX
   playground still runs the live library.
 - **Player** (`scripts/player.gd`) — acceleration/friction, coyote time, jump
-  buffering, variable jump height, landing squash, pit respawn. 3 HP, 0.85 s
-  i-frames with a blink, knockback, death → respawn.
-- **Melee** — 26×18 hitbox in front, active 0.06–0.17 s into the swing, one hit per
-  enemy per swing, small forward lunge. Cyan crescent on the strike frame.
+  buffering, variable jump height, landing squash, pit respawn. **100 HP plus a
+  depletable 200-point 防御 pool**, 0.85 s i-frames with a blink, knockback,
+  death → respawn.
+- **Melee** — 26×18 hitbox in front, active 0.06–0.17 s into the swing, **40
+  damage**, one hit per enemy per swing, small forward lunge. Cyan crescent on
+  the strike frame.
 - **Skills** — `K` fires a **shotgun** blast: 6 hitscan pellets in a ±15°
-  spread, 150 px, 1 damage each, 0.45 s between shells, with the pixelfx
-  `projectiles/muzzle-shotgun` flash baked into the shot. The magazine holds
-  **7 shells** and **auto-reloads** in 1.3 s when empty. `U` launches a
-  **computed homing missile**: preloaded sprite + smoke trail, straight up then
-  steering toward the nearest enemy with a turn rate, exploding for 2 direct +
-  1 splash damage. You carry **3 missile pods**, each on its own 3 s recharge,
-  so you can fire a quick three-missile burst then wait for them to come back
-  one at a time.
+  spread, 150 px, **13 damage each (~80 total)**, 0.45 s between shells, with
+  the pixelfx `projectiles/muzzle-shotgun` flash baked into the shot. The
+  magazine holds **7 shells** and **auto-reloads** in 1.3 s when empty. `U`
+  launches a **computed homing missile**: preloaded sprite + smoke trail,
+  straight up then steering toward the nearest enemy with a turn rate,
+  exploding for **40 direct + 20 splash**. You carry **3 missile pods**, each
+  on its own 3 s recharge, so you can fire a quick three-missile burst then
+  wait for them to come back one at a time.
 - **Audio** — 15 synthesised SFX (jump, swing, hit, hurt, enemy hurt/death,
   shotgun, laser charge/fire, missile launch, explosion, mutant glob, splash,
   UI) played
   through a pooled `Sfx` autoload on a dedicated SFX bus.
-- **Enemies** (`scripts/enemy.gd` + `crawler.gd`, `flyer.gd`)
-  - **Crawler** — 2 HP, patrols, charges within 110 px, turns at walls and ledges.
-  - **Flyer** — 1 HP, hovers around its spawn, swoops to the player's flank within
-    150 px, drifts home.
+- **Enemies** (`scripts/enemy.gd` + per-enemy scripts). All stats come from the
+  designer sheet in `data/character_stats.json`; 防御 is a depletable pool that
+  soaks damage before HP.
+  - **Crawler** — 2 HP (sheet says 0; treated as missing), 60 defence, 40
+    contact damage; patrols, charges within 110 px, turns at walls and ledges.
+  - **Flyer** — 1 HP (sheet says 0; treated as missing), 50 defence, 10 damage;
+    hovers around its spawn, swoops at the player within 150 px, drifts home.
   - Both: contact damage, hurt stun, baked hurt flash, collapse death clip.
-  - **Firearm Mutant** (`scripts/firearm_mutant.gd`) — ranged rifleman with its
-    own patrol/spot/aim/fire state machine. Pops a `!` when it sees you, then
-    fires an arcing blue-liquid glob that splashes on impact. Keeps the same
-    `take_damage(amount, from_dir)` contract as the melee enemies.
+  - **Firearm Mutant** (`scripts/firearm_mutant.gd`) — 100 HP, 100 defence,
+    30 ranged. Patrol/spot/aim/fire state machine, `!` reaction, arcing
+    blue-liquid glob. Keeps the same `take_damage(amount, from_dir)` contract.
+  - **Dungeon Worm** (`scripts/dungeon_worm.gd`) — 10 HP, 40 defence, 20 melee.
+    Slow ledge patrol; stops, opens its maw for **1 second**, then bites.
+  - **Rotting Corpse** (`scripts/corpse.gd`) — 30 HP, 0 defence, 10 melee and
+    10 ranged. Gaunt, seaweed-wrapped shambler with an iron sword in its back;
+    spits a short acid glob and turns at ledges.
+  - **Corrosive Dragon** (`scripts/corrosive_dragon.gd`, mini-boss) — 400 HP,
+    400 defence, 100 melee, 50 ranged. **Claw Swipe** (100), **Corrosive
+    Breath** (fire 50, then fire-pillar 50) and **Pounce** (100); its defence
+    is gone permanently once broken.
+  - **Lord of Binding** (`scripts/binding_lord.gd`, boss) — 4000 HP, 1000
+    defence, 180 melee, 100 ranged. **Hammer Strike** (200), **Corpse Summon**
+    (6), **Afterimage Charge** (180 direct / 20 afterimage after 3 s),
+    **Laser Eye** (50) and **Blood Orb** (100).
   - **Spawner** (`scripts/enemy_spawner.gd`) — weighted random crawler / flyer /
-    mutant spawns on platform tops (flyers above them), never within 130 px of
-    the player, with a poof telegraph and an 8-enemy cap.
+    mutant / worm / corpse spawns on platform tops (flyers above them), never
+    within 130 px of the player, with a poof telegraph and a cap of 10 of its
+    own spawns (hand-placed enemies do not count). Bosses are hand-placed, not
+    random.
 - **Scavenger NPC** (`scripts/scavenger.gd`) — short, friendly vendor with a
   wide hat, pack and glowing lantern. Wanders a short beat, waves when you come
   close, and exposes `interact(actor)` for the future dialogue/shop prompt.
@@ -91,23 +119,65 @@ the level.
   plus Music and SFX sliders; levels persist in `user://audio.cfg`.
 - **Music** — 24 s seamless ambient loop on a Music bus that survives scene
   changes and pause.
-- **HUD** — 3 health pips, `K` **shell count / reload timer**, `U` **ready pods /
-  next recharge**, **FPS + frame time** (right, colour-coded), clip/velocity
-  debug readout.
+- **HUD** — 100 HP **health bar** with a 200-point **defence bar** beneath it,
+  `K` **shell count / reload timer**, `U` **ready pods / next recharge**,
+  **FPS + frame time** (right, colour-coded), clip/velocity debug readout.
 - **Level** — 1280×360, solid ground, three pits, nine **one-way** ledges, generated
-  dungeon backdrop, smoothed follow camera with limits. Population: 7 hand-placed
-  enemies (3 crawlers, 2 flyers, 2 firearm mutants) plus the scavenger vendor
-  after the first pit. A **timed spawner** drops a random enemy onto a random
-  platform every 7 s (after a 6 s opening grace) and keeps at most 8 alive, so
-  the level keeps pressure on without flooding the screen.
-- **Art** — player, crawler, flyer, firearm mutant and scavenger sheets, all
-  procedural in one 14-colour + amber palette. The mutant ships a separate `!`
+  dungeon backdrop, smoothed follow camera with limits. Population: 9 hand-placed
+  enemies (3 crawlers, 2 flyers, 2 firearm mutants, 1 dungeon worm, 1 rotting
+  corpse) plus the scavenger vendor after the first pit. A **timed spawner**
+  drops a random enemy onto a random platform every 7 s (after a 6 s opening
+  grace) and keeps at most 10 of its own spawns alive, so the level keeps
+  pressure on without flooding the screen.
+- **Art** — player, crawler, flyer, firearm mutant, scavenger, dungeon worm,
+  rotting corpse, corrosive dragon and binding lord sheets, all procedural in
+  one palette with amber/acid emissive accents. The mutant ships a separate `!`
   marker, acid glob and droplet; the scavenger has idle/walk/talk/wave clips.
+  `scenes/dungeon_showcase.tscn` shows all four new characters in-engine.
+
+## Character stats
+
+The designer's **深渊地牢 怪物属性参数表** is the single source of truth:
+[`data/character_stats.json`](data/character_stats.json), with a readable table
+in [`docs/character-stats.md`](docs/character-stats.md). `CharacterStats`
+(`scripts/character_stats.gd`, autoload) loads it at boot.
+
+| 名称 | Name | HP | 防御 | 近战 | 远程 | 速度 |
+|---|---|---:|---:|---:|---:|---:|
+| 主角 | SR-7 (our little robot hero) | 100 | 200 | 40 | 80 | 20 |
+| 持枪变异者 | Firearm Mutant | 100 | 100 | 0 | 30 | 20 |
+| 爬行者 | Crawler | 0 → 2* | 60 | 40 | 0 | 30 |
+| 飞行者 | Flyer | 0 → 1* | 50 | 10 | 10 | 20 |
+| 地牢蠕虫 | Dungeon Worm | 10 | 40 | 20 | 0 | 10 |
+| 腐尸 | Rotting Corpse | 30 | 0 | 10 | 10 | 10 |
+| 腐蚀之龙 | Corrosive Dragon | 400 | 400 | 100 | 50 | 40 |
+| 禁锢之主 | Lord of Binding | 4000 | 1000 | 180 | 100 | 25 |
+| 拾荒者 | Scavenger | ∞ | 0 | 0 | 0 | 0 |
+
+`*` The sheet lists 0 HP for Crawler and Flyer. The adapter treats that as a
+missing value and keeps their previous HP; the warning stays in the JSON so the
+designer can correct it. **速度** is a rating: 20 maps to the hero's 118 px/s,
+so the conversion is `rating × 5.9`. **防御** is a depletable pool — damage
+chews through it before HP, and a broken pool stays broken (the sheet's
+"防御被打光之后，防御消失").
+
+The same JSON now carries the designers' **样貌特点 (appearance)** for the
+dungeon worm, corpse, corrosive dragon and Lord of Binding — exact Chinese text
+plus an English translation (`appearance_zh` / `appearance_en`). It also holds
+the full **boss skill** lists. Readable versions with every damage/effect are in
+the Appearance and Boss skills sections of
+[`docs/character-stats.md`](docs/character-stats.md).
+
+- **腐蚀之龙 (Corrosive Dragon)** — Claw Swipe (100), Corrosive Breath (fire 50
+  / pillar 50) and Pounce (100).
+- **禁锢之主 (Lord of Binding)** — Hammer Strike (200), Corpse Summon (6 ×
+  corpse), Afterimage Charge (180 direct / 20 per afterimage), Laser Eye (50)
+  and Blood Orb (100).
 
 ## Structure
 
 ```
-project.godot                  main scene, input map, Combat autoload
+project.godot                  main scene, input map, combat/stat autoloads
 scenes/
   main_menu.tscn               title screen (start / quit)
   level_01.tscn                playable level
@@ -125,6 +195,14 @@ scenes/
   fx_playground.tscn           effect browser from the menu
   enemy_showcase.tscn          isolated mutant preview
   npc_showcase.tscn            isolated scavenger preview
+  dungeon_worm.tscn            ground burrower
+  corpse.tscn                  shambling ranged fodder
+  corrosive_dragon.tscn        mini-boss
+  binding_lord.tscn            boss
+  dungeon_showcase.tscn        all four new characters in one scene
+  boss_arena.tscn              reusable sealed boss room + locked camera
+  boss_arena_dragon.tscn       dragon arena instance
+  boss_arena_lord.tscn         lord arena instance
   platform.tscn                solid / one-way slab
 scripts/
   main_menu.gd                 title screen wiring + title pulse
@@ -147,13 +225,26 @@ scripts/
   display_fit.gd              integer window auto-fit (autoload)
   level.gd                    level entry: pre-bakes combat FX
   scavenger.gd                 wander / wave / talk NPC
+  character_stats.gd           stat-sheet loader (autoload)
+  defense_pool.gd              depletable defence value object
+  dungeon_worm.gd              ledge patrol + lunge
+  corpse.gd                    shambler + acid spit
+  corrosive_dragon.gd          hover / dive / acid-fan mini-boss
+  binding_lord.gd              boss state machine + Hammer Strike / Corpse Summon
+  boss_arena.gd                arena wiring, victory flow, boss spawn
+  boss_hud.gd                  boss HP + defence bar
   combat.gd                    hit-stop, shake, sparks (autoload)
   platform.gd / camera_follow.gd / debug_hud.gd / health_hud.gd
+data/character_stats.json      designer stat sheet (source of truth)
 resources/                     SpriteFrames for every sheet
 assets/character/robot/        hero sheet + previews + import notes
 assets/character/enemies/      crawler/flyer sheets + previews
 assets/character/firearm_mutant/ mutant + marker + glob + docs
 assets/character/scavenger/    NPC sheet + previews + docs
+assets/character/dungeon_worm/ worm sheet + preview
+assets/character/corpse/       corpse sheet + preview
+assets/character/corrosive_dragon/ dragon sheet + preview
+assets/character/binding_lord/ boss sheet + preview
 assets/environment/            level backdrop
 assets/audio/sfx/              14 generated WAV sound effects
 assets/audio/music/            seamless ambient loop
@@ -163,6 +254,7 @@ tools/bake_fx.gd               dev-time effect baker
 addons/pixelfx/                vendored MIT pixel-effect library (LICENSE/NOTICE)
 THIRD_PARTY.md                 provenance and licences
 docs/art-direction.md          palette, lighting, faction colours
+docs/character-stats.md        readable version of the designer stat sheet
 docs/future-plans-questionnaire.md  planning questions for the next milestone
 docs/enemy-showcase-*.png      in-engine mutant captures
 docs/npc-showcase-*.png        in-engine scavenger captures
@@ -194,13 +286,30 @@ godot --headless --path . --script res://tests/test_character_controller.gd -- r
 # sprites, pivot, clips, input map, animation states, respawn
 godot --headless --path . --script res://tests/test_player.gd
 
-# combat + integration: attack, kill, contact, i-frames, death/respawn,
-# mutant firing at the player, scavenger interaction
+# combat + integration: attack, kill, contact, defence, i-frames,
+# death/respawn, mutant firing at the player, scavenger interaction
+godot --headless --path . --script res://tests/test_combat.gd
+
+# stat sheet: every row, speed conversion, 0-HP fallbacks, boss skills
+godot --headless --path . --script res://tests/test_character_stats.gd
+
+# new regulars + mini-boss: sheets, defence, worm 1 s tell, legacy dragon API
+godot --headless --path . --script res://tests/test_dungeon_enemies.gd
+
+# dragon: claw 100, fire/pillar 50, pounce 100, hazard cleanup
+godot --headless --path . --script res://tests/test_dragon_skills.gd
+
+# boss: 4000 HP / 1000 defence, hammer, summon, charge, laser, orb
+godot --headless --path . --script res://tests/test_binding_lord.gd
+godot --headless --path . --script res://tests/test_lord_skills.gd
+
+# arenas: inherited scenes, locked camera, boss HUD, victory banner
+godot --headless --path . --script res://tests/test_boss_arena.gd
 
 # skills: 7-shell magazine + auto reload, 3 missile pods, homing + splash
 godot --headless --path . --script res://tests/test_skills.gd
 
-# spawner: random platform placement, player spacing, 8-enemy cap, timer
+# spawner: random platform placement, player spacing, 10-enemy cap, timer
 godot --headless --path . --script res://tests/test_spawner.gd
 
 # pause: open/freeze, resume, sliders drive the Music bus, ammo/pod labels
@@ -219,7 +328,8 @@ godot --headless --path . --script res://tests/test_scavenger.gd
 
 All exit non-zero on failure. `tests/capture_playthrough.gd` drives the level with a
 bot for Godot's Movie Maker (`--write-movie … --script …`).
-`tests/capture_enemy_showcase.gd` and `tests/capture_npc_showcase.gd` write the
+`tests/capture_main_menu.gd`, `tests/capture_enemy_showcase.gd`,
+`tests/capture_npc_showcase.gd` and `tests/capture_boss_arena.gd` write the
 in-engine captures under `docs/`.
 
 ## Regenerate
@@ -229,6 +339,7 @@ python3 scripts/build_robot_sheet.py       # hero sheet + JSON + previews
 python3 scripts/build_enemies.py           # crawler + flyer sheets
 python3 scripts/build_mutant_sheet.py      # mutant + "!" + glob + droplet
 python3 scripts/build_scavenger_sheet.py   # scavenger NPC sheet + previews
+python3 scripts/build_dungeon_enemies.py   # worm/corpse/dragon/boss sheets
 python3 scripts/build_godot_resources.py   # player SpriteFrames .tres
 python3 scripts/build_projectiles.py       # missile sheet + smoke puff
 python3 scripts/build_sfx.py               # 15 WAV sound effects
@@ -238,9 +349,18 @@ godot --headless --path . --script res://tools/bake_fx.gd   # bake combat FX
 godot --headless --path . --import
 ```
 
-`build_godot_resources.py` also accepts `--sheet`, `--texture` and `--out`; the
-asset READMEs under `assets/character/` list the exact commands for the mutant,
-marker, glob and scavenger resources.
+`build_godot_resources.py` also accepts `--sheet`, `--texture` and `--out`, e.g.
+for the new sheets:
+
+```bash
+python3 scripts/build_godot_resources.py \
+  --sheet assets/character/binding_lord/binding-lord-sheet.json \
+  --texture res://assets/character/binding_lord/binding-lord-sheet.png \
+  --out resources/binding_lord_sprite_frames.tres
+```
+
+The asset READMEs under `assets/character/` list the exact commands for the
+mutant, marker, glob, scavenger and dungeon resources.
 
 ## Third-party
 
@@ -258,9 +378,11 @@ ranking in section 9 first if you only have a few minutes.
 
 1. **Rooms + doors** — modular room scenes and a seeded run graph.
 2. **Death = run over** — currently death respawns in place; wire it to the run reset.
-3. **NPC dialogue** — `E` already calls `interact()`; add a dialogue box and shop UI
-   and consume the scavenger's `talked_to` signal.
-4. **More enemies** — turret and charger, one amber weak point each.
+3. **NPC dialogue + gem shop** — `E` already calls `interact()`; add a dialogue
+   box and consume the scavenger's `talked_to` signal. Drop gems from kills and
+   spend them on bread/food to restore HP (the sheet's scavenger note).
+4. **Boss rush / more patterns** — chain the two arenas with a shared run state,
+   and add another phase to 禁锢之主 below 50% HP.
 5. **Upgrades** — a dash with a new clip, then damage/health pickups.
 6. **Real HUD** — move the debug readout behind a key; add run state.
 7. **More music** — combat layer for boss rooms, crossfaded from the ambient loop.

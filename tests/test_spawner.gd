@@ -20,23 +20,36 @@ func _initialize() -> void:
 
 	var player = level.get_node("Player")
 	var enemies := level.get_node("Enemies")
-	check(spawner.max_alive == 8, "spawn cap is 8")
+	check(spawner.max_alive == 10, "spawn cap is 10")
 	check(spawner.spawn_interval > 0.0, "spawn interval is set")
 
 	var before: int = enemies.get_child_count()
 	var enemy: Node2D = spawner.spawn_now()
 	await physics_frame
-	check(enemy != null and is_instance_valid(enemy), "spawn_now creates an enemy")
-	check(enemies.get_child_count() == before + 1, "spawn lands in the Enemies node")
-	check(enemy.is_in_group(&"enemies"), "spawn joins the enemies group")
-	check(enemy.global_position.distance_to(player.global_position)
-		>= spawner.min_player_distance, "spawn keeps clear of the player")
-	check(enemy.global_position.y <= 340.0, "spawn lands on the level")
+	var spawned_ok: bool = enemy != null and is_instance_valid(enemy)
+	check(spawned_ok, "spawn_now creates an enemy")
+	if spawned_ok:
+		check(enemies.get_child_count() == before + 1,
+			"spawn lands in the Enemies node")
+		check(enemy.is_in_group(&"enemies"), "spawn joins the enemies group")
+		check(enemy.global_position.distance_to(player.global_position)
+			>= spawner.min_player_distance, "spawn keeps clear of the player")
+		check(enemy.global_position.y <= 340.0, "spawn lands on the level")
+	else:
+		# Fail cleanly instead of dereferencing null in the checks above: that
+		# killed the coroutine before quit(), so the whole suite hung.
+		push_error("spawn_now returned no enemy; skipping spawn assertions")
+
+	# The level starts with more hand-placed enemies than the cap, so only this
+	# spawner's own spawns may count against max_alive.
+	check(spawner.spawner_alive_count() <= spawner.max_alive,
+		"hand-placed enemies do not count against max_alive")
 
 	# Fill to the cap: further calls must be refused.
 	for i in 8:
 		spawner.spawn_now()
-	check(spawner.alive_count() <= spawner.max_alive, "respects max_alive")
+	check(spawner.spawner_alive_count() <= spawner.max_alive,
+		"respects max_alive")
 
 	# The timer path spawns on its own once there is room.
 	spawner.enabled = false
@@ -55,7 +68,8 @@ func _initialize() -> void:
 	for i in 60:
 		await process_frame
 	check(spawner.spawned_count() > spawned_before, "timer spawns over time")
-	check(spawner.alive_count() <= spawner.max_alive, "timer respects max_alive")
+	check(spawner.spawner_alive_count() <= spawner.max_alive,
+		"timer respects max_alive")
 
 	_finish()
 

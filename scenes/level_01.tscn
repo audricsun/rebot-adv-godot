@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/environment/backdrop_level01.png" id="1_backdrop"]
 [ext_resource type="PackedScene" path="res://scenes/platform.tscn" id="2_platform"]
@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="11_pause"]
 [ext_resource type="Script" path="res://scripts/fps_label.gd" id="13_fps"]
 [ext_resource type="Script" path="res://scripts/enemy_spawner.gd" id="14_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/dungeon_worm.tscn" id="15_worm"]
+[ext_resource type="PackedScene" path="res://scenes/corpse.tscn" id="16_corpse"]
 
 [node name="Level01" type="Node2D"]
 
@@ -121,11 +123,17 @@ position = Vector2(1140, 320)
 [node name="Mutant2" parent="Enemies" instance=ExtResource("9_mutant")]
 position = Vector2(470, 178)
 
+[node name="Worm1" parent="Enemies" instance=ExtResource("15_worm")]
+position = Vector2(515, 320)
+
+[node name="Corpse1" parent="Enemies" instance=ExtResource("16_corpse")]
+position = Vector2(670, 320)
+
 [node name="EnemySpawner" type="Node2D" parent="."]
 script = ExtResource("14_spawner")
 first_delay = 6.0
 spawn_interval = 7.0
-max_alive = 8
+max_alive = 10
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(224, 234)
@@ -144,9 +152,9 @@ script = ExtResource("7_hud")
 player_path = NodePath("../Player")
 
 [node name="Health" type="Control" parent="HUD"]
-offset_left = 6.0
-offset_top = 6.0
-offset_right = 46.0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 53.0
 offset_bottom = 16.0
 mouse_filter = 2
 script = ExtResource("8_health")

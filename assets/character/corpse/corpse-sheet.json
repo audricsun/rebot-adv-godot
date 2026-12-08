@@ -1,0 +1,245 @@
+{
+  "name": "Rotting Corpse",
+  "image": "corpse-sheet.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frameCount": 17,
+  "facing": "right",
+  "pivot": {
+    "x": 32,
+    "y": 59
+  },
+  "pivotUnit": "pixels, top-left origin",
+  "animations": {
+    "idle": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 5,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "spit": {
+      "frames": [
+        10,
+        11,
+        12
+      ],
+      "fps": 9,
+      "loop": false
+    },
+    "hurt": {
+      "frames": [
+        13
+      ],
+      "fps": 10,
+      "loop": false
+    },
+    "death": {
+      "frames": [
+        14,
+        15,
+        16
+      ],
+      "fps": 7,
+      "loop": false
+    }
+  },
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 200
+    },
+    {
+      "index": 1,
+      "x": 64,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 200
+    },
+    {
+      "index": 2,
+      "x": 128,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 200
+    },
+    {
+      "index": 3,
+      "x": 192,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 200
+    },
+    {
+      "index": 4,
+      "x": 256,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 125
+    },
+    {
+      "index": 5,
+      "x": 320,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 125
+    },
+    {
+      "index": 6,
+      "x": 384,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 125
+    },
+    {
+      "index": 7,
+      "x": 448,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 125
+    },
+    {
+      "index": 8,
+      "x": 512,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 125
+    },
+    {
+      "index": 9,
+      "x": 576,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 125
+    },
+    {
+      "index": 10,
+      "x": 640,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 111
+    },
+    {
+      "index": 11,
+      "x": 704,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 111
+    },
+    {
+      "index": 12,
+      "x": 768,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 111
+    },
+    {
+      "index": 13,
+      "x": 832,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 100
+    },
+    {
+      "index": 14,
+      "x": 896,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 143
+    },
+    {
+      "index": 15,
+      "x": 960,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 143
+    },
+    {
+      "index": 16,
+      "x": 1024,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "durationMs": 143
+    }
+  ],
+  "palette": {
+    "outline": "#090d15",
+    "deep": "#151f31",
+    "gray_dark": "#384862",
+    "gray_mid": "#637591",
+    "gray_light": "#96a7be",
+    "white_soft": "#c8d5e5",
+    "white": "#e7eff8",
+    "white_hot": "#ffffff",
+    "blue_deep": "#11325e",
+    "blue_dark": "#1f5294",
+    "blue_mid": "#2e80cd",
+    "blue_light": "#5ebef5",
+    "cyan": "#8be2ff",
+    "cyan_hot": "#cef6ff",
+    "rot_deep": "#222e1e",
+    "rot_dark": "#3a4e2c",
+    "rot_mid": "#5e7442",
+    "rot_light": "#8a9e66",
+    "bone": "#c6c4a6",
+    "blood": "#762326",
+    "blood_deep": "#30080e",
+    "blood_dark": "#68141c",
+    "blood_hot": "#ff6054",
+    "blood_pale": "#ffc4ba",
+    "acid_deep": "#1c3e22",
+    "acid_dark": "#34762e",
+    "acid": "#74c43e",
+    "acid_hot": "#bef076",
+    "amber_deep": "#56280a",
+    "amber_dark": "#964a10",
+    "amber": "#ec7e22",
+    "amber_hot": "#ffbc68"
+  },
+  "notes": [
+    "Procedural, generated in-house with the existing SDF pipeline.",
+    "Sprite faces RIGHT. Flip the Visual/Sprite node for LEFT.",
+    "Straight alpha: 1-bit on the body, dithered glow spill.",
+    "Import with nearest-neighbour filtering and mipmaps off."
+  ],
+  "provenance": {
+    "kind": "procedural / generated in-house",
+    "tool": "scripts/build_dungeon_enemies.py",
+    "licence": "project-owned"
+  }
+}

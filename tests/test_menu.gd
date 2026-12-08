@@ -28,12 +28,16 @@ func _initialize() -> void:
 
 	var start := menu.get_node_or_null("Buttons/StartButton") as Button
 	var playground := menu.get_node_or_null("Buttons/PlaygroundButton") as Button
+	var dragon := menu.get_node_or_null("Buttons/DragonButton") as Button
+	var lord := menu.get_node_or_null("Buttons/LordButton") as Button
 	var quit := menu.get_node_or_null("Buttons/QuitButton") as Button
 	var title := menu.get_node_or_null("Title") as Label
 
 	check(start != null, "start button exists")
 	check(quit != null, "quit button exists")
 	check(playground != null, "playground button exists")
+	check(dragon != null, "dragon boss button exists")
+	check(lord != null, "lord boss button exists")
 	check(start != null and start.text.to_upper().contains("START"),
 		"start button says START")
 	check(quit != null and quit.text.to_upper().contains("QUIT"),
@@ -45,6 +49,10 @@ func _initialize() -> void:
 		"quit button is wired")
 	check(playground != null and not playground.pressed.get_connections().is_empty(),
 		"playground button is wired")
+	check(dragon != null and not dragon.pressed.get_connections().is_empty(),
+		"dragon boss button is wired")
+	check(lord != null and not lord.pressed.get_connections().is_empty(),
+		"lord boss button is wired")
 	check(title != null and title.text.to_upper().contains("ROBOT"),
 		"title says Robot Adventure")
 	check(ProjectSettings.get_setting("application/run/main_scene")

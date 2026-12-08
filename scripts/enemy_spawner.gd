@@ -2,24 +2,33 @@ extends Node2D
 ## Timed random enemy spawner.
 ##
 ## Every `spawn_interval` seconds it drops one enemy onto a random platform,
-## keeping at most `max_alive` enemies. Flying types get an air spot above a
-## platform. Spawns never land within `min_player_distance` of the player.
-## The spawns appear under the level's `Enemies` node so they behave exactly
-## like the hand-placed ones.
+## keeping at most `max_alive` of *its own* spawns alive. Hand-placed level
+## enemies are not counted, so a populated opening level never starves the
+## timed waves. Flying types get an air spot above a platform. Spawns never land
+## within `min_player_distance` of the player. The spawns appear under the
+## level's `Enemies` node so they behave exactly like the hand-placed ones.
 
 const CRAWLER := preload("res://scenes/crawler.tscn")
 const FLYER := preload("res://scenes/flyer.tscn")
 const MUTANT := preload("res://scenes/firearm_mutant.tscn")
+const WORM := preload("res://scenes/dungeon_worm.tscn")
+const CORPSE := preload("res://scenes/corpse.tscn")
 
-## Chance weights; crawlers are the bread-and-butter, mutants the rare threat.
-const W_CRAWLER := 0.55
-const W_FLYER := 0.28
+## Chance weights; crawlers are the bread-and-butter, bosses never spawn here.
+const W_CRAWLER := 0.42
+const W_FLYER := 0.22
+const W_MUTANT := 0.14
+const W_WORM := 0.12
+## Remaining 0.10 goes to corpses.
+
+## Metadata key that tags an enemy as produced by a spawner (value: owner id).
+const OWNER_META := &"spawner_owner"
 
 @export var enabled := true
 ## Quiet opening seconds before the first wave (the level starts populated).
 @export var first_delay := 6.0
 @export var spawn_interval := 7.0
-@export var max_alive := 8
+@export var max_alive := 10
 @export var min_player_distance := 130.0
 
 var _rng := RandomNumberGenerator.new()
@@ -41,7 +50,7 @@ func _process(delta: float) -> void:
 	if _timer > 0.0:
 		return
 	_timer = spawn_interval
-	if _alive_count() >= max_alive:
+	if _spawner_alive_count() >= max_alive:
 		return
 	spawn_now()
 
@@ -52,7 +61,7 @@ func spawn_now() -> Node2D:
 	if holder == null or _platforms.is_empty():
 		return null
 
-	if _alive_count() >= max_alive:
+	if _spawner_alive_count() >= max_alive:
 		return null
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 
@@ -62,12 +71,18 @@ func spawn_now() -> Node2D:
 		return null
 
 	var scene: PackedScene = CRAWLER
-	if kind == 1:
-		scene = FLYER
-	elif kind == 2:
-		scene = MUTANT
+	match kind:
+		1:
+			scene = FLYER
+		2:
+			scene = MUTANT
+		3:
+			scene = WORM
+		4:
+			scene = CORPSE
 	var enemy := scene.instantiate() as Node2D
 	enemy.position = spot - holder.global_position
+	enemy.set_meta(OWNER_META, get_instance_id())
 	holder.add_child(enemy)
 	_spawned += 1
 
@@ -86,8 +101,23 @@ func spawned_count() -> int:
 	return _spawned
 
 
+## Enemies this spawner currently has alive. This is what `max_alive` caps;
+## hand-placed level enemies do not count against it.
+func spawner_alive_count() -> int:
+	return _spawner_alive_count()
+
+
 func _alive_count() -> int:
 	return get_tree().get_nodes_in_group(&"enemies").size()
+
+
+func _spawner_alive_count() -> int:
+	var owner_id := get_instance_id()
+	var count := 0
+	for enemy in get_tree().get_nodes_in_group(&"enemies"):
+		if enemy.has_meta(OWNER_META) and enemy.get_meta(OWNER_META) == owner_id:
+			count += 1
+	return count
 
 
 func _enemies_node() -> Node2D:
@@ -108,14 +138,21 @@ func _collect_platforms() -> void:
 				_platforms.append(child as Node2D)
 
 
-## 0 = crawler, 1 = flyer, 2 = mutant.
+## 0 = crawler, 1 = flyer, 2 = mutant, 3 = dungeon worm, 4 = corpse.
 func _pick_kind() -> int:
 	var roll := _rng.randf()
 	if roll < W_CRAWLER:
 		return 0
-	if roll < W_CRAWLER + W_FLYER:
+	roll -= W_CRAWLER
+	if roll < W_FLYER:
 		return 1
-	return 2
+	roll -= W_FLYER
+	if roll < W_MUTANT:
+		return 2
+	roll -= W_MUTANT
+	if roll < W_WORM:
+		return 3
+	return 4
 
 
 func _pick_spot(kind: int, player: Node2D) -> Vector2:

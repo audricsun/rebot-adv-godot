@@ -1,0 +1,80 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/backdrop_level01.png" id="1_backdrop"]
+[ext_resource type="PackedScene" path="res://scenes/platform.tscn" id="2_platform"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/dungeon_worm.tscn" id="4_worm"]
+[ext_resource type="PackedScene" path="res://scenes/corpse.tscn" id="5_corpse"]
+[ext_resource type="PackedScene" path="res://scenes/corrosive_dragon.tscn" id="6_dragon"]
+[ext_resource type="PackedScene" path="res://scenes/binding_lord.tscn" id="7_lord"]
+[ext_resource type="Script" path="res://scripts/camera_follow.gd" id="8_camera"]
+[ext_resource type="Script" path="res://scripts/health_hud.gd" id="9_health"]
+
+[node name="DungeonShowcase" type="Node2D"]
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+position = Vector2(640, 180)
+texture = ExtResource("1_backdrop")
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="Ground" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(0, 320)
+size = Vector2(1280, 40)
+
+[node name="LedgeA" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(440, 240)
+size = Vector2(140, 12)
+one_way = true
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(80, 320)
+z_index = 1
+
+[node name="Worm" parent="." instance=ExtResource("4_worm")]
+position = Vector2(210, 320)
+
+[node name="Corpse" parent="." instance=ExtResource("5_corpse")]
+position = Vector2(330, 320)
+
+[node name="Dragon" parent="." instance=ExtResource("6_dragon")]
+position = Vector2(620, 240)
+
+[node name="BindingLord" parent="." instance=ExtResource("7_lord")]
+position = Vector2(1030, 320)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(224, 270)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+limit_left = 0
+limit_top = 0
+limit_right = 1280
+limit_bottom = 360
+limit_smoothed = true
+script = ExtResource("8_camera")
+target_path = NodePath("../Player")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Health" type="Control" parent="HUD"]
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 53.0
+offset_bottom = 16.0
+script = ExtResource("9_health")
+player_path = NodePath("../../Player")
+
+[node name="Hint" type="Label" parent="HUD"]
+offset_left = 5.0
+offset_top = 18.0
+offset_right = 440.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0.45, 0.7, 0.88, 0.85)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 7
+text = "DUNGEON WORM  ·  ROTTING CORPSE  ·  CORROSIVE DRAGON  ·  LORD OF BINDING  —  A/D move, Space jump, J strike"
