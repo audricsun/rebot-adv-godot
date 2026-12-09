@@ -234,5 +234,5 @@ offset_right = 340.0
 offset_bottom = 244.0
 theme_override_colors/font_color = Color(0.29, 0.36, 0.47, 0.9)
 theme_override_font_sizes/font_size = 6
-text = "UP/DOWN SELECT    ENTER CONFIRM    ESC QUIT"
+text = "W/S SELECT    J CONFIRM    ESC QUIT"
 vertical_alignment = 1
