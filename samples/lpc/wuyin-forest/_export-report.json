@@ -1,0 +1,35 @@
+{
+ "07-tree-king": {
+  "name": "树人之王",
+  "en": "Tree King (boss)",
+  "note": "LOOSE: troll head + brown body + bark cape + lizard tail + hook hand (no giant/tree/cannon art)",
+  "bodyType": "male",
+  "ms_load_render": 1567,
+  "ms_export": 1374,
+  "ms_total": 2941,
+  "files": {
+   "png": "character-spritesheet.png",
+   "csv": "credits.csv",
+   "txt": "credits.txt"
+  },
+  "selections": {
+   "body": "Body Color (brown) [body]",
+   "head": "Troll (light) [heads_troll]",
+   "cape": "Tattered (green) [cape_tattered]",
+   "tail": "Lizard tail (light) [tail_lizard]",
+   "prosthesis_hand": "Hook Hand (steel) [prosthesis_hook]"
+  },
+  "applied_bodyType": "male",
+  "errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load image: spritesheets/cape/tattered/bg/climb.png",
+   "Failed to load image: spritesheets/body/tail/lizard/adult/bg/climb.png",
+   "Failed to load image: spritesheets/body/prosthesis/hook/male/mask/thrust.png",
+   "Failed to load image: spritesheets/body/prosthesis/hook/male/mask/walk.png",
+   "Failed to load image: spritesheets/body/prosthesis/hook/male/mask/shoot.png",
+   "Failed to load image: spritesheets/body/prosthesis/hook/male/mask/idle.png"
+  ]
+ }
+}

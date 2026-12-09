@@ -1,0 +1,12 @@
+雾隐森林 LPC 设定稿 — 许可证汇总（依据各目录 credits.csv / credits.txt）
+注意：Troll 头部所在行的 credits.csv 因源数据引号未转义而列错位，Troll 实际为 CC-BY 3.0（见 credits.txt 与 sheet_definitions/head/heads/fantasy/heads_troll.json）。
+
+骨头人    3 层  OGA-BY 3.0 ×3, CC-BY-SA 3.0 ×3, GPL 3.0 ×3        → share-alike/GPL 3/3
+牛头人    7 层  OGA-BY 3.0 ×5, CC-BY-SA 3.0 ×5, GPL 3.0 ×7, GPL 2.0 ×1 → share-alike/GPL 7/7
+宙斯护卫·枪 11 层 OGA-BY 3.0 ×10, CC-BY-SA 3.0 ×9, GPL 3.0 ×9, GPL 2.0 ×1, CC-BY 3.0/4.0 ×1 → share-alike/GPL 9/11（盾牌两层仅 OGA-BY）
+宙斯护卫·刀 10 层 OGA-BY 3.0 ×10, CC-BY-SA 3.0 ×9, GPL 3.0 ×9        → share-alike/GPL 9/10
+雾影树人  3 层  肌肉身体/破披风为 CC-BY-SA 3.0 + GPL 3.0；Troll 头为 CC-BY 3.0 → share-alike/GPL 2/3
+变异弓手  9 层  OGA-BY 3.0 ×8, CC-BY-SA 3.0 ×6, GPL 3.0 ×9, GPL 2.0 ×1 → share-alike/GPL 9/9
+树人之王  6 层  OGA-BY 3.0 ×5, CC-BY-SA 3.0 ×5, GPL 3.0 ×5；Troll 头 CC-BY 3.0 → share-alike/GPL 5/6
+
+结论：除 Troll 头为 CC-BY 3.0 外，所有单位都含 CC-BY-SA 3.0 / GPL 3.0 图层，不能当作 CC0 素材直接用于闭源发布。

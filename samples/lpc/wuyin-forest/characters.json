@@ -1,0 +1,315 @@
+{
+ "01-skeleton": {
+  "name": "骨头人",
+  "en": "Skeleton",
+  "note": "bare skeleton + rusty dagger (no armour layers)",
+  "bodyType": "male",
+  "attack": {
+   "row": 15,
+   "size": 64,
+   "frames": 6,
+   "label": "slash · rusty dagger"
+  },
+  "hash": "sex=male&body=Skeleton_white&head=Skeleton_white&weapon=Dagger_dagger",
+  "params": [
+   [
+    "sex",
+    "male"
+   ],
+   [
+    "body",
+    "Skeleton_white"
+   ],
+   [
+    "head",
+    "Skeleton_white"
+   ],
+   [
+    "weapon",
+    "Dagger_dagger"
+   ]
+  ]
+ },
+ "02-minotaur": {
+  "name": "牛头人",
+  "en": "Minotaur",
+  "note": "bull head + leather armour + black pants + red sash + waraxe",
+  "bodyType": "male",
+  "attack": {
+   "extra": 576,
+   "size": 192,
+   "frames": 6,
+   "label": "slash · waraxe (oversize)"
+  },
+  "hash": "sex=male&body=Body_Color_brown&head=Minotaur_brown&armour=Leather_leather&legs=Long_Pants_black&sash=Sash_red&shoes=Revised_Shoes_black&weapon=Waraxe_waraxe",
+  "params": [
+   [
+    "sex",
+    "male"
+   ],
+   [
+    "body",
+    "Body_Color_brown"
+   ],
+   [
+    "head",
+    "Minotaur_brown"
+   ],
+   [
+    "armour",
+    "Leather_leather"
+   ],
+   [
+    "legs",
+    "Long_Pants_black"
+   ],
+   [
+    "sash",
+    "Sash_red"
+   ],
+   [
+    "shoes",
+    "Revised_Shoes_black"
+   ],
+   [
+    "weapon",
+    "Waraxe_waraxe"
+   ]
+  ]
+ },
+ "03-zeus-spear": {
+  "name": "宙斯护卫·枪",
+  "en": "Zeus Guard (spear)",
+  "note": "gold plate + greathelm + white cloak + crusader shield + gold spear",
+  "bodyType": "male",
+  "attack": {
+   "row": 7,
+   "size": 64,
+   "frames": 8,
+   "label": "thrust · gold spear"
+  },
+  "hash": "sex=male&body=Body_Color_light&head=Human_Male_light&armour=Plate_gold&arms=Armour_gold&hat=Greathelm_gold&legs=Armour_gold&shoes=Armour_gold&cape=Solid_white&shield=Crusader_shield_crusader&weapon=Spear_gold",
+  "params": [
+   [
+    "sex",
+    "male"
+   ],
+   [
+    "body",
+    "Body_Color_light"
+   ],
+   [
+    "head",
+    "Human_Male_light"
+   ],
+   [
+    "armour",
+    "Plate_gold"
+   ],
+   [
+    "arms",
+    "Armour_gold"
+   ],
+   [
+    "hat",
+    "Greathelm_gold"
+   ],
+   [
+    "legs",
+    "Armour_gold"
+   ],
+   [
+    "shoes",
+    "Armour_gold"
+   ],
+   [
+    "cape",
+    "Solid_white"
+   ],
+   [
+    "shield",
+    "Crusader_shield_crusader"
+   ],
+   [
+    "weapon",
+    "Spear_gold"
+   ]
+  ]
+ },
+ "04-zeus-blade": {
+  "name": "宙斯护卫·刀",
+  "en": "Zeus Guard (blade)",
+  "note": "same gold kit, armet, one gold arming sword (dual-wield unsupported)",
+  "bodyType": "male",
+  "attack": {
+   "extra": 384,
+   "size": 128,
+   "frames": 6,
+   "label": "slash · arming sword (128 px area)"
+  },
+  "hash": "sex=male&body=Body_Color_light&head=Human_Male_light&armour=Plate_gold&arms=Armour_gold&hat=Armet_gold&legs=Armour_gold&shoes=Armour_gold&cape=Solid_white&weapon=Arming_Sword_gold",
+  "params": [
+   [
+    "sex",
+    "male"
+   ],
+   [
+    "body",
+    "Body_Color_light"
+   ],
+   [
+    "head",
+    "Human_Male_light"
+   ],
+   [
+    "armour",
+    "Plate_gold"
+   ],
+   [
+    "arms",
+    "Armour_gold"
+   ],
+   [
+    "hat",
+    "Armet_gold"
+   ],
+   [
+    "legs",
+    "Armour_gold"
+   ],
+   [
+    "shoes",
+    "Armour_gold"
+   ],
+   [
+    "cape",
+    "Solid_white"
+   ],
+   [
+    "weapon",
+    "Arming_Sword_gold"
+   ]
+  ]
+ },
+ "05-mist-treant": {
+  "name": "雾影树人",
+  "en": "Mist Treant",
+  "note": "LOOSE: troll head + forest-green muscular body + tattered bark cape (no treant body exists)",
+  "bodyType": "muscular",
+  "attack": {
+   "row": 15,
+   "size": 64,
+   "frames": 6,
+   "label": "slash · unarmed claw"
+  },
+  "hash": "sex=muscular&body=Body_Color_green&head=Troll&cape=Tattered_walnut",
+  "params": [
+   [
+    "sex",
+    "muscular"
+   ],
+   [
+    "body",
+    "Body_Color_green"
+   ],
+   [
+    "head",
+    "Troll"
+   ],
+   [
+    "cape",
+    "Tattered_walnut"
+   ]
+  ]
+ },
+ "06-mutant-archer": {
+  "name": "变异弓手",
+  "en": "Mutant Archer",
+  "note": "black hood + black face mask + black tattered cape + iron bow",
+  "bodyType": "male",
+  "attack": {
+   "row": 19,
+   "size": 64,
+   "frames": 13,
+   "label": "shoot · iron bow"
+  },
+  "hash": "sex=male&body=Body_Color_light&head=Human_Male_light&hat=Hood_black&facial_mask=Plain_Mask_black&cape=Tattered_black&legs=Long_Pants_charcoal&shoes=Revised_Shoes_black&weapon=Normal_iron",
+  "params": [
+   [
+    "sex",
+    "male"
+   ],
+   [
+    "body",
+    "Body_Color_light"
+   ],
+   [
+    "head",
+    "Human_Male_light"
+   ],
+   [
+    "hat",
+    "Hood_black"
+   ],
+   [
+    "facial_mask",
+    "Plain_Mask_black"
+   ],
+   [
+    "cape",
+    "Tattered_black"
+   ],
+   [
+    "legs",
+    "Long_Pants_charcoal"
+   ],
+   [
+    "shoes",
+    "Revised_Shoes_black"
+   ],
+   [
+    "weapon",
+    "Normal_iron"
+   ]
+  ]
+ },
+ "07-tree-king": {
+  "name": "树人之王",
+  "en": "Tree King (boss)",
+  "note": "LOOSE: troll head + brown body + bark cape + lizard tail + hook hand (no giant/tree/cannon art)",
+  "bodyType": "male",
+  "attack": {
+   "row": 15,
+   "size": 64,
+   "frames": 6,
+   "label": "slash · claw (unarmed)"
+  },
+  "hash": "sex=male&body=Body_Color_brown&head=Troll&cape=Tattered_green&tail=Lizard_tail&prosthesis_hand=Hook_Hand_steel",
+  "params": [
+   [
+    "sex",
+    "male"
+   ],
+   [
+    "body",
+    "Body_Color_brown"
+   ],
+   [
+    "head",
+    "Troll"
+   ],
+   [
+    "cape",
+    "Tattered_green"
+   ],
+   [
+    "tail",
+    "Lizard_tail"
+   ],
+   [
+    "prosthesis_hand",
+    "Hook_Hand_steel"
+   ]
+  ]
+ }
+}
