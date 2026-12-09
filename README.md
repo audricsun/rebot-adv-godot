@@ -43,8 +43,9 @@ the level.
 ![boss arena — lord of binding](docs/boss-arena-lord.png)
 
 - **Title screen** (`scenes/main_menu.tscn`) — Robot Adventure logo, `START GAME`,
-  **FX PLAYGROUND**, **BOSS: DRAGON**, **BOSS: LORD** and `QUIT`,
-  keyboard/gamepad focus, the hero idling beside the menu.
+  **FX PLAYGROUND**, **BOSS: DRAGON**, **BOSS: LORD** and `QUIT`, navigated
+  with `W`/`S` (or arrows/gamepad) and confirmed with `J` (or Enter/Space),
+  the hero idling beside the menu.
 - **Boss arenas** (`scenes/boss_arena_dragon.tscn` / `boss_arena_lord.tscn`) —
   sealed one-screen rooms with a locked camera, walls, a boss **HP + 防御 bar**
   at the top, and a `BOSS DEFEATED` banner that returns to the menu. The base

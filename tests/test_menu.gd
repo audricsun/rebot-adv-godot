@@ -58,15 +58,36 @@ func _initialize() -> void:
 	check(ProjectSettings.get_setting("application/run/main_scene")
 		== "res://scenes/main_menu.tscn", "menu is the main scene")
 
-	# pressing start must load the level
+	# WASD moves focus and J confirms
+	send_key(menu, KEY_S)
+	check(playground != null and playground.has_focus(), "S moves focus down")
+	send_key(menu, KEY_S)
+	check(dragon != null and dragon.has_focus(), "S again moves focus down")
+	send_key(menu, KEY_W)
+	check(playground != null and playground.has_focus(), "W moves focus up")
+	send_key(menu, KEY_A)
+	check(start != null and start.has_focus(), "A moves focus up")
+	send_key(menu, KEY_D)
+	check(playground != null and playground.has_focus(), "D moves focus down")
+	send_key(menu, KEY_W)
+	check(start != null and start.has_focus(), "W wraps back to start")
+
+	# J confirms the focused button and loads the level
 	if start:
-		start.pressed.emit()
+		send_key(menu, KEY_J)
 	for i in 4:
 		await process_frame
 	check(current_scene != null and current_scene.name == "Level01",
 		"START loads level_01")
 
 	finish()
+
+
+func send_key(menu: Node, key: Key) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = key
+	event.pressed = true
+	menu._unhandled_input(event)
 
 
 func check(ok: bool, label: String) -> void:
