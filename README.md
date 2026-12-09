@@ -345,6 +345,11 @@ godot --headless --path . --script res://tests/test_wuyin_completion.gd
 godot --headless --path . --script res://tests/test_wuyin_playthrough.gd
 godot --headless --path . --script res://tests/test_player_mount.gd
 godot --headless --path . --script res://tests/test_fog_water.gd
+godot --headless --path . --script res://tests/test_character_codex.gd
+godot --headless --path . --script res://tests/test_lpc_samples.gd
+godot --headless --path . --script res://tests/test_fx_library.gd
+godot --headless --path . --script res://tests/test_fx_environment.gd
+godot --headless --path . --script res://tests/test_effect_ids.gd
 
 # Tree King: 6000 HP, 30 defence, phase 2, 5 skills, victory door
 godot --headless --path . --script res://tests/test_tree_king.gd

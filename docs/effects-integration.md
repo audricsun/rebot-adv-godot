@@ -9,10 +9,12 @@
 - `FxLib`（`scripts/fx_library.gd`，autoload）负责访问 244 个效果。
 - 进入雾隐森林或树人之王竞技场时，`scripts/wuyin_fx_environment.gd`
   会调用：
-  - `FxLib.preload_all()`：加载全部效果脚本；
-  - `FxLib.warm_effects(...)`：提前烘焙常用短效果的首帧轨道，避免第一次
-    释放技能时卡顿；
+  - `FxLib.preload_all()`：一次性加载全部 244 个效果脚本；
   - 生成环境循环效果。
+- `warm_frames` 是可选的帧烘焙开关，默认关闭：实测把全部短效果烘焙到
+  `PixelFx2D` 缓存需要数十秒，会拖慢场景加载。需要零首次释放卡顿时，
+  可只对少量高频效果调用 `FxLib.warm_effect()`；`PixelFx2D` 本身会在首次
+  播放后缓存该效果。
 - 单次效果：`FxLib.play(id, pos, parent, flip, scale, options, z)`。
 - 循环效果：`FxLib.loop_effect(...)`，由调用方负责释放。
 - 所有调用都通过 `get_node_or_null("/root/FxLib")` 保护，测试环境缺少

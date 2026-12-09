@@ -105,9 +105,13 @@ const SKILLS := {
 	"mutant_archer": [{"name": "Aimed Shot", "effects": ["moves/arrow-shot"], "clip": "fire"}],
 }
 
+## Optional frame-track warming (off by default; full baking is expensive).
+@export var warm_frames := false
+
 var _ids: Array[String] = []
 var _selected := ""
 var _list_box: VBoxContainer
+var _list_scroll: ScrollContainer
 var _skill_box: VBoxContainer
 var _stats_label: Label
 var _desc_label: Label
@@ -126,9 +130,11 @@ func _ready() -> void:
 	_build_ui()
 	_ids = _character_ids()
 	_populate_list()
-	_warm_skill_effects()
+	if warm_frames:
+		_warm_skill_effects()
 	if not _ids.is_empty():
-		select_character(_ids[0])
+		select_character("player" if _ids.has("player") else _ids[0])
+	call_deferred("_reset_list_scroll")
 
 
 func _character_ids() -> Array[String]:
@@ -158,6 +164,7 @@ func _build_ui() -> void:
 	scroll.size = Vector2(104, 222)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	list_panel.add_child(scroll)
+	_list_scroll = scroll
 	_list_box = VBoxContainer.new()
 	_list_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list_box.add_theme_constant_override("separation", 1)
@@ -166,7 +173,7 @@ func _build_ui() -> void:
 	_panel(Rect2(120, 20, 150, 150))
 	var preview_fill := ColorRect.new()
 	preview_fill.color = Color(0.06, 0.1, 0.13, 1.0)
-	preview_fill.position = Vector2(3, 3)
+	preview_fill.position = Vector2(123, 23)
 	preview_fill.size = Vector2(144, 144)
 	preview_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(preview_fill)
@@ -254,6 +261,11 @@ func _populate_list() -> void:
 
 
 # --- selection -----------------------------------------------------------
+
+func _reset_list_scroll() -> void:
+	if _list_scroll:
+		_list_scroll.scroll_vertical = 0
+
 
 func _on_character_pressed(id: String) -> void:
 	select_character(id)

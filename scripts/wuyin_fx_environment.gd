@@ -7,6 +7,10 @@ extends Node2D
 ## full-screen loop at load would cost far more than it saves.
 
 @export var arena := false
+## Optional frame-track warming. It is off by default: fully baking every short
+## combat effect costs tens of seconds, while loading all 244 scripts is the
+## actual resource-load cost the scene needs to avoid.
+@export var warm_frames := false
 
 const WARM_FX := [
 	"melee/sword-slash",
@@ -37,7 +41,8 @@ func _ready() -> void:
 	if fx == null:
 		return
 	fx.call(&"preload_all")
-	fx.call(&"warm_effects", PackedStringArray(WARM_FX))
+	if warm_frames:
+		fx.call(&"warm_effects", PackedStringArray(WARM_FX))
 	if arena:
 		_spawn_arena()
 	else:
