@@ -26,6 +26,53 @@ const SPECS := [
 		"slug": "hit_spark_ice",
 		"options": {"palette": Px.PAL["ice"]},
 	},
+	# --- Boss skill replacements -------------------------------------------
+	# Dragon Claw Swipe: three claw marks rake in front of the boss.
+	{
+		"id": "melee/claw-swipe",
+		"slug": "claw_swipe",
+		"options": {},
+	},
+	# Dragon Corrosive Breath: fire breath recoloured to acid green, attached
+	# to the mouth and freed when the sweep ends.
+	{
+		"id": "fire/fire-breath",
+		"slug": "fire_breath_poison",
+		"options": {"palette": Px.PAL["poison"]},
+	},
+	# Dragon fire patch eruption: the first beat of the flame pillar, green.
+	{
+		"id": "fire/flame-pillar",
+		"slug": "flame_pillar_poison",
+		"max_frames": 30,
+		"options": {"palette": Px.PAL["poison"], "height": 70},
+	},
+	# Dragon Pounce / Lord afterimage detonation: a punchy critical hit.
+	{
+		"id": "impacts/crit-hit",
+		"slug": "crit_hit",
+		"options": {},
+	},
+	# Lord Hammer Strike: the hammer slams in front of the boss.
+	{
+		"id": "melee/hammer-smash",
+		"slug": "hammer_smash_blood",
+		"max_frames": 30,
+		"options": {"palette": Px.PAL["blood"]},
+	},
+	# Lord Corpse Summon: shadow arms claw up out of the ground.
+	{
+		"id": "shadow/grasping-hands",
+		"slug": "grasping_hands_blood",
+		"max_frames": 36,
+		"options": {"palette": Px.PAL["blood"]},
+	},
+	# Lord Blood Orb: a recirculating fireball trails the projectile.
+	{
+		"id": "fire/fireball",
+		"slug": "fireball_blood",
+		"options": {"palette": Px.PAL["blood"]},
+	},
 ]
 
 const OUT_DIR := "res://assets/fx/baked"

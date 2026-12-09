@@ -530,6 +530,11 @@ func _fire_orb() -> void:
 	parent.add_child(orb)
 	orb.global_position = origin
 	orb.launch(direction * orb_speed)
+	# A recoloured fireball gives the orb a tail; rotate it so the head leads.
+	var fx := Combat.baked_fx("fire/fireball", orb.global_position,
+		false, orb)
+	if fx != null:
+		fx.rotation = direction.angle()
 	orbed.emit(origin, direction)
 
 
@@ -587,8 +592,9 @@ func _apply_hammer() -> void:
 	if absf(dx) <= hammer_range and absf(dy) <= 60.0:
 		player.take_damage(hammer_damage, signf(dx) if dx != 0.0 else 1.0)
 	hammered.emit(hammer_damage)
-	var at := global_position + Vector2(float(facing) * 40.0, -8.0)
-	Combat.baked_fx("impacts/hit-spark", at, facing < 0, get_parent(), 2.4)
+	Combat.baked_fx("melee/hammer-smash",
+		global_position + Vector2(float(facing) * 30.0, 0.0),
+		facing < 0, get_parent(), 1.15)
 	Combat.shake(0.8)
 
 
@@ -598,6 +604,8 @@ func _spawn_corpses() -> void:
 	var parent := get_parent()
 	if parent == null:
 		return
+	Combat.baked_fx("shadow/grasping-hands", global_position, false,
+		parent, 1.1, 1.5)
 	var offsets := [-96.0, -64.0, -32.0, 32.0, 64.0, 96.0]
 	var spawned := 0
 	for i in summon_count:

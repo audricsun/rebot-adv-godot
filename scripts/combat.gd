@@ -63,16 +63,18 @@ func burst(pos: Vector2, color := Color("ff8a28"), amount := 10, speed := 110.0)
 
 
 ## Play a pre-baked pixelfx sheet (baked by tools/bake_fx.gd).
+## Returns the effect node so callers can follow it or free it early.
 func baked_fx(id: String, pos: Vector2, flip := false, parent: Node = null,
-		speed := 1.0, fx_scale := 1.0) -> void:
+		speed := 1.0, fx_scale := 1.0) -> Node2D:
 	var info: Dictionary = BakedData.FX.get(id, {})
 	if info.is_empty():
-		return
+		return null
 	var host: Node = parent if parent != null else get_tree().current_scene
 	if host == null:
-		return
-	var fx := BAKED_SCENE.instantiate()
+		return null
+	var fx = BAKED_SCENE.instantiate()
 	host.add_child(fx)
 	fx.global_position = pos
 	fx.setup(info.texture, int(info.frames), float(info.fps), bool(info.loop),
 		info.origin, flip, speed, fx_scale)
+	return fx

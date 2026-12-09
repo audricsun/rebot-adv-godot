@@ -85,6 +85,7 @@ var _hazards: Array[Node] = []
 var _pounce_line: Line2D
 var _pounce_glow: Line2D
 var _claw_arc: Line2D
+var _breath_fx: Node2D
 
 
 func _ready() -> void:
@@ -190,9 +191,8 @@ func _apply_claw() -> void:
 			hit = true
 	clawed.emit(claw_damage)
 	_hide_attack_visuals()
-	Combat.baked_fx("impacts/hit-spark",
-		global_position + Vector2(float(facing) * 34.0, -24.0),
-		facing < 0, get_parent(), 2.0)
+	Combat.baked_fx("melee/claw-swipe", global_position, facing < 0,
+		get_parent(), 1.0, 0.9)
 	Combat.shake(0.45)
 	Sfx.play("swing", -5.0)
 	if hit:
@@ -297,13 +297,23 @@ func _erupt_fires() -> void:
 
 
 func _emit_breath() -> void:
+	_clear_breath_fx()
 	var origin := global_position + Vector2(26.0 * facing, -28.0)
 	var base := Vector2(float(facing), 0.0)
 	var dirs: Array = []
 	for i in breath_count:
 		var offset := (float(i) - float(breath_count - 1) * 0.5) * 10.0
 		dirs.append(base.rotated(deg_to_rad(offset)))
+	# One loop of the breath lasts about as long as the sweep; the node is a
+	# child of the dragon so the cone follows the moving mouth.
+	_breath_fx = Combat.baked_fx("fire/fire-breath", origin, facing < 0, self, 1.7)
 	breathed.emit(origin, dirs)
+
+
+func _clear_breath_fx() -> void:
+	if _breath_fx != null and is_instance_valid(_breath_fx):
+		_breath_fx.queue_free()
+	_breath_fx = null
 
 
 # ---------------------------------------------------------------------------
@@ -364,8 +374,7 @@ func _check_pounce_hit() -> void:
 	var dir := signf(dx) if absf(dx) > 0.01 else float(facing)
 	player.take_damage(pounce_damage, dir)
 	pounced.emit(pounce_damage)
-	Combat.baked_fx("impacts/hit-spark", centre, facing < 0,
-		get_parent(), 2.2)
+	Combat.baked_fx("impacts/crit-hit", centre, facing < 0, get_parent(), 1.25)
 	Combat.hitstop(0.05)
 	Combat.shake(0.55)
 	Sfx.play("hit", -4.0)
@@ -395,6 +404,7 @@ func _enter_hover() -> void:
 	_attack_cd = attack_interval
 	_pounce_launched = false
 	_erupt_pending = false
+	_clear_breath_fx()
 	_hide_attack_visuals()
 	_set_contact(true)
 
@@ -440,6 +450,7 @@ func _enter_recover(seconds: float, erupt := false) -> void:
 	_attack_cd = maxf(_attack_cd, seconds)
 	_erupt_pending = erupt
 	_erupt_timer = fire_erupt_delay
+	_clear_breath_fx()
 	_hide_attack_visuals()
 	_play(&"fly", true)
 	if erupt:
@@ -541,6 +552,7 @@ func _clear_hazards() -> void:
 
 
 func _die() -> void:
+	_clear_breath_fx()
 	_clear_hazards()
 	await super._die()
 
