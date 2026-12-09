@@ -1,0 +1,6 @@
+Per-character licence summary (source: each folder's credits.csv)
+
+Rifleman: 7 layers — GPL 3.0×6, OGA-BY 3.0×5, CC-BY-SA 3.0×4, CC0×1; share-alike/GPL on 6/7 layers (base body+head are CC-BY-SA 3.0 + GPL 3.0 in every character).
+Helmeted knight: 9 layers — OGA-BY 3.0×9, CC-BY-SA 3.0×7, GPL 3.0×7, CC-BY 3.0×1, CC-BY 4.0×1, GPL 2.0×1; share-alike/GPL on 8/9 layers (base body+head are CC-BY-SA 3.0 + GPL 3.0 in every character).
+Hooded caster: 7 layers — OGA-BY 3.0×5, GPL 3.0×5, CC-BY-SA 3.0×4, CC0×1; share-alike/GPL on 6/7 layers (base body+head are CC-BY-SA 3.0 + GPL 3.0 in every character).
+Armoured brute: 9 layers — CC-BY-SA 3.0×9, GPL 3.0×9, OGA-BY 3.0×7; share-alike/GPL on 9/9 layers (base body+head are CC-BY-SA 3.0 + GPL 3.0 in every character).

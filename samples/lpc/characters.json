@@ -1,0 +1,174 @@
+{
+ "01-rifleman": {
+  "label": "Rifleman (crossbow / trench coat)",
+  "attack_row": "thrust",
+  "hash": "sex=male&body=Body_Color_light&head=Human_Male_light&hat=Leather_Cap_black&jacket=Trench_coat_dark_gray&legs=Long_Pants_charcoal&shoes=Revised_Shoes_black&weapon=Crossbow_crossbow",
+  "params": [
+   [
+    "sex",
+    "male"
+   ],
+   [
+    "body",
+    "Body_Color_light"
+   ],
+   [
+    "head",
+    "Human_Male_light"
+   ],
+   [
+    "hat",
+    "Leather_Cap_black"
+   ],
+   [
+    "jacket",
+    "Trench_coat_dark_gray"
+   ],
+   [
+    "legs",
+    "Long_Pants_charcoal"
+   ],
+   [
+    "shoes",
+    "Revised_Shoes_black"
+   ],
+   [
+    "weapon",
+    "Crossbow_crossbow"
+   ]
+  ]
+ },
+ "02-knight": {
+  "label": "Helmeted knight (plate + greathelm)",
+  "attack_row": "slash",
+  "hash": "sex=male&body=Body_Color_light&head=Human_Male_light&armour=Plate_steel&arms=Armour_steel&hat=Greathelm_steel&legs=Armour_steel&shoes=Armour_steel&shield=Revised_Heater_Shield_Base_walnut&weapon=Longsword_longsword",
+  "params": [
+   [
+    "sex",
+    "male"
+   ],
+   [
+    "body",
+    "Body_Color_light"
+   ],
+   [
+    "head",
+    "Human_Male_light"
+   ],
+   [
+    "armour",
+    "Plate_steel"
+   ],
+   [
+    "arms",
+    "Armour_steel"
+   ],
+   [
+    "hat",
+    "Greathelm_steel"
+   ],
+   [
+    "legs",
+    "Armour_steel"
+   ],
+   [
+    "shoes",
+    "Armour_steel"
+   ],
+   [
+    "shield",
+    "Revised_Heater_Shield_Base_walnut"
+   ],
+   [
+    "weapon",
+    "Longsword_longsword"
+   ]
+  ]
+ },
+ "03-caster": {
+  "label": "Hooded caster (hood + dress + staff)",
+  "attack_row": "spellcast",
+  "hash": "sex=male&body=Body_Color_light&head=Human_Male_light&hat=Hood_black&jacket=Frock_coat_black&legs=Long_Pants_charcoal&shoes=Revised_Shoes_black&weapon=Simple_staff_simple",
+  "params": [
+   [
+    "sex",
+    "male"
+   ],
+   [
+    "body",
+    "Body_Color_light"
+   ],
+   [
+    "head",
+    "Human_Male_light"
+   ],
+   [
+    "hat",
+    "Hood_black"
+   ],
+   [
+    "jacket",
+    "Frock_coat_black"
+   ],
+   [
+    "legs",
+    "Long_Pants_charcoal"
+   ],
+   [
+    "shoes",
+    "Revised_Shoes_black"
+   ],
+   [
+    "weapon",
+    "Simple_staff_simple"
+   ]
+  ]
+ },
+ "04-brute": {
+  "label": "Heavy armoured brute (horned + waraxe)",
+  "attack_row": "slash",
+  "hash": "sex=male&body=Body_Color_light&head=Human_Male_light&armour=Plate_steel&arms=Armour_steel&shoulders=Pauldrons_charcoal&hat=Horned_helmet_steel&legs=Armour_steel&shoes=Armour_steel&weapon=Waraxe_waraxe",
+  "params": [
+   [
+    "sex",
+    "male"
+   ],
+   [
+    "body",
+    "Body_Color_light"
+   ],
+   [
+    "head",
+    "Human_Male_light"
+   ],
+   [
+    "armour",
+    "Plate_steel"
+   ],
+   [
+    "arms",
+    "Armour_steel"
+   ],
+   [
+    "shoulders",
+    "Pauldrons_charcoal"
+   ],
+   [
+    "hat",
+    "Horned_helmet_steel"
+   ],
+   [
+    "legs",
+    "Armour_steel"
+   ],
+   [
+    "shoes",
+    "Armour_steel"
+   ],
+   [
+    "weapon",
+    "Waraxe_waraxe"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "01-rifleman": {
+  "label": "Rifleman (crossbow / trench coat)",
+  "attack_row": "thrust",
+  "ms_load_render": 1621,
+  "ms_export": 1386,
+  "ms_total": 3007,
+  "files": {
+   "png": "character-spritesheet.png",
+   "csv": "credits.csv",
+   "txt": "credits.txt"
+  },
+  "selections": {
+   "body": "Body Color (light) [body]",
+   "head": "Human Male (light) [heads_human_male]",
+   "hat": "Leather Cap (black) [hat_cap_leather]",
+   "jacket": "Trench coat (dark gray) [torso_jacket_trench]",
+   "legs": "Long Pants (charcoal) [legs_pants2]",
+   "shoes": "Revised Shoes (black) [feet_shoes_revised]",
+   "weapon": "Crossbow (crossbow) [weapon_ranged_crossbow]"
+  },
+  "bodyType": "male",
+  "errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ "02-knight": {
+  "label": "Helmeted knight (plate + greathelm)",
+  "attack_row": "slash",
+  "ms_load_render": 1928,
+  "ms_export": 2079,
+  "ms_total": 4007,
+  "files": {
+   "png": "character-spritesheet.png",
+   "csv": "credits.csv",
+   "txt": "credits.txt"
+  },
+  "selections": {
+   "body": "Body Color (light) [body]",
+   "head": "Human Male (light) [heads_human_male]",
+   "armour": "Plate (steel) [torso_armour_plate]",
+   "arms": "Armour (steel) [arms_armour]",
+   "hat": "Greathelm (steel) [hat_helmet_greathelm]",
+   "legs": "Armour (steel) [legs_armour]",
+   "shoes": "Armour (steel) [feet_armour]",
+   "shield": "Revised Heater Shield Base (walnut) [shield_heater_revised_wood]",
+   "weapon": "Longsword (longsword) [weapon_sword_longsword]"
+  },
+  "bodyType": "male",
+  "errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load image: spritesheets/shield/heater/revised/wood/bg/thrust.png",
+   "Failed to load image: spritesheets/shield/heater/revised/wood/bg/slash.png",
+   "Failed to load image: spritesheets/shield/heater/revised/wood/bg/hurt.png",
+   "Failed to load image: spritesheets/shield/heater/revised/wood/bg/climb.png",
+   "Failed to load image: spritesheets/legs/armour/plate/male/run.png",
+   "Failed to load image: spritesheets/shield/heater/revised/wood/bg/slash.png",
+   "Failed to load image: spritesheets/shield/heater/revised/wood/bg/slash.png",
+   "Failed to load image: spritesheets/shield/heater/revised/wood/bg/thrust.png"
+  ]
+ },
+ "03-caster": {
+  "label": "Hooded caster (hood + dress + staff)",
+  "attack_row": "spellcast",
+  "ms_load_render": 1548,
+  "ms_export": 1355,
+  "ms_total": 2903,
+  "files": {
+   "png": "character-spritesheet.png",
+   "csv": "credits.csv",
+   "txt": "credits.txt"
+  },
+  "selections": {
+   "body": "Body Color (light) [body]",
+   "head": "Human Male (light) [heads_human_male]",
+   "hat": "Hood (black) [hat_hood_cloth]",
+   "jacket": "Frock coat (black) [torso_jacket_frock]",
+   "legs": "Long Pants (charcoal) [legs_pants2]",
+   "shoes": "Revised Shoes (black) [feet_shoes_revised]",
+   "weapon": "Simple staff (simple) [weapon_magic_simple]"
+  },
+  "bodyType": "male",
+  "errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ "04-brute": {
+  "label": "Heavy armoured brute (horned + waraxe)",
+  "attack_row": "slash",
+  "ms_load_render": 1675,
+  "ms_export": 1621,
+  "ms_total": 3296,
+  "files": {
+   "png": "character-spritesheet.png",
+   "csv": "credits.csv",
+   "txt": "credits.txt"
+  },
+  "selections": {
+   "body": "Body Color (light) [body]",
+   "head": "Human Male (light) [heads_human_male]",
+   "armour": "Plate (steel) [torso_armour_plate]",
+   "arms": "Armour (steel) [arms_armour]",
+   "shoulders": "Pauldrons (charcoal) [shoulders_pauldrons]",
+   "hat": "Horned helmet (steel) [hat_helmet_horned]",
+   "legs": "Armour (steel) [legs_armour]",
+   "shoes": "Armour (steel) [feet_armour]",
+   "weapon": "Waraxe (waraxe) [weapon_blunt_waraxe]"
+  },
+  "bodyType": "male",
+  "errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load image: spritesheets/weapon/blunt/waraxe/behind/hurt/waraxe.png",
+   "Failed to load image: spritesheets/legs/armour/plate/male/run.png"
+  ]
+ }
+}
