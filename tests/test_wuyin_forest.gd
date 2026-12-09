@@ -45,6 +45,8 @@ func _initialize() -> void:
 
 		var fog := level.get_node_or_null("Fog")
 		check(fog != null, "level has a fog layer")
+		check(level.get_node_or_null("HUD/PlayerHUD") != null,
+			"forest HUD includes the booster/ammo panel")
 		check(fog != null and fog.get(&"max_alpha") != null,
 			"fog layer is configured")
 

@@ -58,6 +58,8 @@ func _check_arena(path: String, boss_name: String, boss_id: String) -> void:
 		"boss HUD is bound to the boss")
 	var health := arena.get_node_or_null("HUD/Health")
 	check(health != null, "player health/defence HUD exists")
+	check(arena.get_node_or_null("HUD/PlayerHUD") != null,
+		"player booster/ammo HUD exists")
 	var victory := arena.get_node_or_null("HUD/Victory") as Label
 	check(victory != null and not victory.visible, "victory banner starts hidden")
 

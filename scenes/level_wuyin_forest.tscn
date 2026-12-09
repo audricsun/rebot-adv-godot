@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/environment/backdrop_level01.png" id="1_backdrop"]
 [ext_resource type="PackedScene" path="res://scenes/platform.tscn" id="2_platform"]
@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="17_pause"]
 [ext_resource type="Script" path="res://scripts/fog_layer.gd" id="18_fog"]
 [ext_resource type="Script" path="res://scripts/water_zone.gd" id="19_water"]
+[ext_resource type="PackedScene" path="res://scenes/player_hud.tscn" id="20_hud"]
 
 [node name="LevelWuyinForest" type="Node2D"]
 
@@ -173,29 +174,8 @@ mouse_filter = 2
 script = ExtResource("15_health")
 player_path = NodePath("../../Player")
 
-[node name="Shotgun" type="Label" parent="HUD"]
-offset_left = 6.0
-offset_top = 232.0
-offset_right = 200.0
-offset_bottom = 239.0
-theme_override_colors/font_color = Color(0.37, 0.76, 0.96, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_font_sizes/font_size = 6
-text = "K SHOTGUN  READY"
-
-[node name="Missile" type="Label" parent="HUD"]
-offset_left = 6.0
-offset_top = 239.0
-offset_right = 200.0
-offset_bottom = 246.0
-theme_override_colors/font_color = Color(0.37, 0.76, 0.96, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_font_sizes/font_size = 6
-text = "U MISSILE  READY"
+[node name="PlayerHUD" parent="HUD" instance=ExtResource("20_hud")]
+player_path = NodePath("../../Player")
 
 [node name="Label" type="Label" parent="HUD"]
 offset_left = 44.0
