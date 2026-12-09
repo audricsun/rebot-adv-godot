@@ -114,8 +114,8 @@ func _start_pillar() -> void:
 	_area.monitoring = true
 
 	pillar_started.emit()
-	Combat.baked_fx("spawn/poof", global_position + Vector2(0.0, -10.0),
-		false, get_parent(), 1.3, 0.7)
+	Combat.baked_fx("fire/flame-pillar", global_position, false,
+		get_parent(), 1.6, 0.9)
 	Combat.shake(0.12)
 	Sfx.play("explosion", -12.0)
 	queue_redraw()

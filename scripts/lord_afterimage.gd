@@ -54,7 +54,7 @@ func _explode() -> void:
 			var dir := signf(centre_of_body.x - centre.x)
 			target.call(&"take_damage", damage, 1.0 if dir == 0.0 else dir)
 	if get_node_or_null("/root/Combat"):
-		Combat.burst(centre, Color("ff3040"), 10, 120.0)
+		Combat.baked_fx("impacts/crit-hit", centre, false, get_parent(), 1.3, 0.85)
 		Combat.shake(0.3)
 	exploded.emit(global_position)
 
@@ -75,9 +75,3 @@ func _draw() -> void:
 			var y := -18.0 - float(i) * 22.0
 			draw_line(Vector2(-28.0, y), Vector2(-44.0, y + 6.0),
 				Color(1.0, 0.35, 0.35, 0.45 * (1.0 - k)))
-	else:
-		var k := clampf(_burst / flash_time, 0.0, 1.0)
-		var r := lerpf(6.0, radius, ease(k, 0.4))
-		draw_circle(Vector2(0.0, -42.0), r, Color(0.95, 0.25, 0.2, 0.55 * (1.0 - k)))
-		draw_arc(Vector2(0.0, -42.0), r, 0.0, TAU, 20,
-			Color(1.0, 0.55, 0.45, 0.9 * (1.0 - k)), 2.0)

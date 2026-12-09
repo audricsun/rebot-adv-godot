@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/boss_arena.gd" id="1_arena"]
 [ext_resource type="Texture2D" path="res://assets/environment/backdrop_level01.png" id="2_backdrop"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/boss_hud.gd" id="5_bosshud"]
 [ext_resource type="Script" path="res://scripts/health_hud.gd" id="6_health"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" path="res://scenes/player_hud.tscn" id="8_hud"]
 
 [node name="BossArena" type="Node2D"]
 script = ExtResource("1_arena")
@@ -91,11 +92,14 @@ mouse_filter = 2
 script = ExtResource("6_health")
 player_path = NodePath("../../Player")
 
+[node name="PlayerHUD" parent="HUD" instance=ExtResource("8_hud")]
+player_path = NodePath("../../Player")
+
 [node name="Hint" type="Label" parent="HUD"]
-offset_left = 5.0
-offset_top = 238.0
+offset_left = 80.0
+offset_top = 226.0
 offset_right = 443.0
-offset_bottom = 248.0
+offset_bottom = 234.0
 theme_override_colors/font_color = Color(0.45, 0.7, 0.88, 0.85)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
 theme_override_constants/shadow_offset_x = 1

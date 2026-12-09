@@ -119,6 +119,47 @@ func _initialize() -> void:
 	check(player.is_on_floor(), "lands again")
 	check(sprite.animation in [&"idle", &"land", &"run"], "settles after landing")
 
+	# --- booster / double jump -------------------------------------------
+	Input.action_release(&"jump")
+	for i in 20:
+		await physics_frame
+	check(player.is_on_floor(), "grounded before the booster test")
+	check(is_equal_approx(player.booster_fuel(), player.booster_fuel_capacity()),
+		"booster tank starts full")
+
+	Input.action_press(&"jump")
+	for i in 5:
+		await physics_frame
+	check(player.jumps_used() == 1, "first jump counts as one")
+	Input.action_release(&"jump")
+	for i in 2:
+		await physics_frame
+
+	Input.action_press(&"jump")
+	for i in 4:
+		await physics_frame
+	check(player.jumps_used() == 2, "second press triggers the double jump")
+	check(player.booster_active(), "double jump lights the booster")
+	var fuel_before: float = player.booster_fuel()
+	for i in 10:
+		await physics_frame
+	check(player.booster_fuel() < fuel_before, "booster burns fuel while held")
+	check(player.velocity.y < 0.0, "booster keeps the robot rising")
+
+	var guard := 0
+	while player.booster_fuel() > 0.0 and guard < 240:
+		await physics_frame
+		guard += 1
+	check(player.booster_depleted(), "empty tank starts the refill cooldown")
+	check(player.booster_refill_left() > 0.0, "refill cooldown is running")
+	check(not player.booster_active(), "booster stops when the tank is empty")
+	for i in int(ceil(player.booster_refill_time * 60.0)) + 12:
+		await physics_frame
+	check(not player.booster_depleted(), "refill cooldown ends")
+	check(is_equal_approx(player.booster_fuel(), player.booster_fuel_capacity()),
+		"tank refills automatically")
+	Input.action_release(&"jump")
+
 	# --- pit respawn ------------------------------------------------------
 	floor_body.collision_layer = 0  # so the body can actually fall past the pit line
 	player.global_position = Vector2(500.0, 420.0)

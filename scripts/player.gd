@@ -24,6 +24,18 @@ const MISSILE := preload("res://scenes/missile.tscn")
 @export var land_hold := 0.10
 @export var respawn_y := 380.0
 
+@export_group("Booster")
+## Second jump turns the booster on; holding jump then burns fuel to keep rising.
+@export var max_jumps := 2
+@export var booster_jump_velocity := -250.0
+@export var booster_fuel_max := 100.0
+@export var booster_drain := 48.0
+@export var booster_thrust := 1200.0
+## Cap on the upward speed the booster can produce (negative = up).
+@export var booster_max_rise := 105.0
+## Seconds from an empty tank until it is automatically refilled.
+@export var booster_refill_time := 3.0
+
 @export_group("Identity")
 ## Row in data/character_stats.json. The sheet overrides the stats below.
 @export var character_id: StringName = &"player"
@@ -83,6 +95,12 @@ var _missile_pod_cd: Array[float] = []
 var _skill_left := 0.0
 var _skill_clip := &""
 
+var _jumps := 0
+var _boosting := false
+var _fuel := 0.0
+var _fuel_cd := 0.0
+var _fuel_locked := false
+
 
 func _ready() -> void:
 	add_to_group("player")
@@ -94,6 +112,7 @@ func _ready() -> void:
 	_shotgun_ammo = shotgun_ammo_max
 	for i in missile_pods:
 		_missile_pod_cd.append(0.0)
+	_fuel = booster_fuel_max
 	attack_shape.set_deferred("disabled", true)
 	_play(&"idle", true)
 
@@ -119,6 +138,7 @@ func _physics_process(delta: float) -> void:
 	if _dead:
 		return
 
+	_update_booster(delta)
 	_scan_npcs()
 	_shotgun_cd = maxf(_shotgun_cd - delta, 0.0)
 	if _shotgun_reload > 0.0:
@@ -155,7 +175,8 @@ func _physics_process(delta: float) -> void:
 		_fire_missile()
 	if Input.is_action_just_pressed(&"jump"):
 		_buffer = jump_buffer_time
-	if Input.is_action_just_released(&"jump") and velocity.y < 0.0:
+	if Input.is_action_just_released(&"jump") and velocity.y < 0.0 \
+			and _jumps < max_jumps:
 		velocity.y *= jump_cut
 
 	var dir := Input.get_axis(&"move_left", &"move_right")
@@ -163,6 +184,9 @@ func _physics_process(delta: float) -> void:
 	# --- vertical ---------------------------------------------------------
 	if is_on_floor():
 		_coyote = coyote_time
+		if velocity.y >= 0.0:
+			_jumps = 0
+			_boosting = false
 	else:
 		velocity.y = minf(velocity.y + gravity * delta, max_fall_speed)
 		_coyote = maxf(_coyote - delta, 0.0)
@@ -181,12 +205,22 @@ func _physics_process(delta: float) -> void:
 	attack_area.position.x = 14.0 * _facing
 
 	# --- jump -------------------------------------------------------------
-	if _buffer > 0.0 and _coyote > 0.0:
-		velocity.y = jump_velocity
-		_buffer = 0.0
-		_coyote = 0.0
-		_land = 0.0
-		Sfx.play("jump", -7.0)
+	if _buffer > 0.0:
+		if _coyote > 0.0:
+			velocity.y = jump_velocity
+			_jumps = 1
+			_boosting = false
+			_buffer = 0.0
+			_coyote = 0.0
+			_land = 0.0
+			Sfx.play("jump", -7.0)
+		elif _jumps < max_jumps:
+			_air_jump()
+			_buffer = 0.0
+		elif _fuel > 0.0 and not _fuel_locked:
+			# Tapping jump again in the air re-lights the booster.
+			_boosting = true
+			_buffer = 0.0
 
 	# --- attack hit window ------------------------------------------------
 	if _attack_left > 0.0:
@@ -207,6 +241,46 @@ func _physics_process(delta: float) -> void:
 
 	if global_position.y > respawn_y:
 		respawn()
+
+
+func _air_jump() -> void:
+	_jumps += 1
+	velocity.y = minf(velocity.y, booster_jump_velocity)
+	_land = 0.0
+	_play(&"jump", true)
+	Sfx.play("jump", -6.0)
+	Combat.burst(global_position + Vector2(0.0, -10.0),
+		Color("8be2ff"), 6, 80.0)
+	# The second jump lights the booster while there is fuel to burn.
+	if _jumps >= max_jumps and _fuel > 0.0 and not _fuel_locked:
+		_boosting = true
+
+
+## Burn fuel while jump is held, and refill after the tank empties.
+func _update_booster(delta: float) -> void:
+	if _fuel_cd > 0.0:
+		_fuel_cd = maxf(_fuel_cd - delta, 0.0)
+		if _fuel_cd <= 0.0:
+			_fuel = booster_fuel_max
+			_fuel_locked = false
+
+	if _boosting:
+		if not Input.is_action_pressed(&"jump") or _fuel_locked:
+			_boosting = false
+		else:
+			_fuel = maxf(_fuel - booster_drain * delta, 0.0)
+			# Accelerate up to the cap without clipping a faster double-jump kick.
+			var thrusted := maxf(velocity.y - booster_thrust * delta,
+				-booster_max_rise)
+			velocity.y = minf(velocity.y, thrusted)
+			if _fuel <= 0.0:
+				_fuel_locked = true
+				_fuel_cd = booster_refill_time
+				_boosting = false
+
+	# Touching down tops the tank up unless the empty tank is still cooling.
+	if is_on_floor() and not _boosting and not _fuel_locked:
+		_fuel = booster_fuel_max
 
 
 func _update_clip() -> void:
@@ -400,6 +474,7 @@ func _respawn_full() -> void:
 	defense = _defense.current
 	_dead = false
 	_invuln = 1.2
+	_reset_booster()
 	sprite.visible = true
 	sprite.modulate.a = 1.0
 	_play(&"idle", true)
@@ -410,7 +485,51 @@ func respawn() -> void:
 	global_position = _spawn
 	velocity = Vector2.ZERO
 	_land = 0.0
+	_reset_booster()
 	_play(&"idle", true)
+
+
+func _reset_booster() -> void:
+	_jumps = 0
+	_boosting = false
+	_fuel = booster_fuel_max
+	_fuel_cd = 0.0
+	_fuel_locked = false
+
+
+## Booster fuel remaining (0..booster_fuel_max).
+func booster_fuel() -> float:
+	return _fuel
+
+
+## Booster tank size.
+func booster_fuel_capacity() -> float:
+	return booster_fuel_max
+
+
+## 0..1 fuel remaining, for the HUD.
+func booster_fuel_ratio() -> float:
+	return _fuel / maxf(booster_fuel_max, 0.001)
+
+
+## True while the player is burning fuel to rise.
+func booster_active() -> bool:
+	return _boosting
+
+
+## True while an empty tank is waiting out its refill cooldown.
+func booster_depleted() -> bool:
+	return _fuel_locked
+
+
+## Seconds until an empty tank refills (0 = not waiting).
+func booster_refill_left() -> float:
+	return _fuel_cd
+
+
+## Jumps used since leaving the ground (0 on the floor).
+func jumps_used() -> int:
+	return _jumps
 
 
 ## Remaining defence, for the HUD and tests.

@@ -19,7 +19,8 @@ Open the folder in Godot 4.7 and press **F5** — you land on the title screen
 **BOSS: LORD** jump straight into the two sealed boss arenas.
 
 **In game** — `A`/`D` or arrows to move, `Space`/`W`/`Up` to jump (hold for
-height), `J` / gamepad **X** to attack, **`K` / LB** for the shotgun,
+height), **jump a second time in the air and keep holding to fire the booster**,
+`J` / gamepad **X** to attack, **`K` / LB** for the shotgun,
 **`U` / RB** for the homing missile, `E` / gamepad **Y** to talk to the scavenger,
 **`Esc` to pause**. Gamepad: left stick + A to jump.
 
@@ -62,7 +63,9 @@ the level.
   sprite sheets, so there is no runtime bake and no first-hit hitch. The FX
   playground still runs the live library.
 - **Player** (`scripts/player.gd`) — acceleration/friction, coyote time, jump
-  buffering, variable jump height, landing squash, pit respawn. **100 HP plus a
+  buffering, variable jump height, landing squash, pit respawn, and a
+  **double-jump booster** that burns fuel while jump is held and refills 3 s
+  after the tank empties. **100 HP plus a
   depletable 200-point 防御 pool**, 0.85 s i-frames with a blink, knockback,
   death → respawn.
 - **Melee** — 26×18 hitbox in front, active 0.06–0.17 s into the swing, **40
@@ -121,8 +124,10 @@ the level.
 - **Music** — 24 s seamless ambient loop on a Music bus that survives scene
   changes and pause.
 - **HUD** — 100 HP **health bar** with a 200-point **defence bar** beneath it,
-  `K` **shell count / reload timer**, `U` **ready pods / next recharge**,
-  **FPS + frame time** (right, colour-coded), clip/velocity debug readout.
+  **shotgun shell and missile-pod icons** (dim slots for spent ammo, reload and
+  recharge timers) and a bottom-centre **booster fuel gauge** with a 3 s refill
+  countdown, plus **FPS + frame time** (right, colour-coded) and the
+  clip/velocity debug readout.
 - **Level** — 1280×360, solid ground, three pits, nine **one-way** ledges, generated
   dungeon backdrop, smoothed follow camera with limits. Population: 9 hand-placed
   enemies (3 crawlers, 2 flyers, 2 firearm mutants, 1 dungeon worm, 1 rotting
