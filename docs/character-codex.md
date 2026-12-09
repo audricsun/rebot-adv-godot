@@ -1,7 +1,12 @@
 # 角色图鉴 / Character Codex
 
-主菜单新增 **CHARACTER CODEX** 入口，场景为 `scenes/character_codex.tscn`，
+主菜单新增 **角色图鉴** 入口，场景为 `scenes/character_codex.tscn`，
 脚本为 `scripts/character_codex.gd`。
+
+主菜单与图鉴均使用中文界面。字体主题为 `resources/cjk_theme.tres`：
+优先使用系统 CJK 字体（macOS: Hiragino Sans GB / STHeiti，Windows: 微软雅黑，
+其他平台回退到 Arial Unicode MS 等）。正式发行时建议改为随包分发的 CJK 字体，
+避免目标系统缺字。
 
 ## 功能
 
@@ -26,8 +31,8 @@
 
 ## 入口与操作
 
-- 主菜单：`CHARACTER CODEX`
-- 返回：`BACK` 按钮或 `Esc`
+- 主菜单：`角色图鉴`
+- 返回：`返回` 按钮或 `Esc`
 - 预览第一个技能：`J` / `Enter`
 - 技能按钮支持鼠标点击
 

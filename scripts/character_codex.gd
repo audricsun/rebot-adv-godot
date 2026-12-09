@@ -63,46 +63,46 @@ const SKILL_EFFECTS := {
 ## Regular-row skills and player abilities. `effects` can hold a sequence.
 const SKILLS := {
 	"player": [
-		{"name": "Melee Strike", "effects": ["melee/sword-slash"], "clip": "attack"},
-		{"name": "Shotgun", "effects": ["projectiles/muzzle-shotgun"], "clip": "shotgun"},
-		{"name": "Homing Missile", "effects": ["projectiles/homing-missile"], "clip": "missile"},
-		{"name": "Double-Tap Dash", "effects": ["moves/dash-strike"]},
-		{"name": "Overload", "effects": ["lightning/charge-up", "lightning/thunderclap"], "delay": 0.7},
-		{"name": "Grenade", "effects": ["explosions/grenade"]},
-		{"name": "Booster", "effects": ["scifi/jetpack"], "loop": true},
+		{"name": "近战攻击", "effects": ["melee/sword-slash"], "clip": "attack"},
+		{"name": "霰弹枪", "effects": ["projectiles/muzzle-shotgun"], "clip": "shotgun"},
+		{"name": "追踪导弹", "effects": ["projectiles/homing-missile"], "clip": "missile"},
+		{"name": "双击冲锋", "effects": ["moves/dash-strike"]},
+		{"name": "超载爆炸", "effects": ["lightning/charge-up", "lightning/thunderclap"], "delay": 0.7},
+		{"name": "手雷", "effects": ["explosions/grenade"]},
+		{"name": "喷射背包", "effects": ["scifi/jetpack"], "loop": true},
 	],
-	"crawler": [{"name": "Charge", "effects": ["melee/claw-swipe"]}],
-	"flyer": [{"name": "Dive", "effects": ["moves/dash-strike"]}],
-	"firearm_mutant": [{"name": "Acid Shot", "effects": ["projectiles/muzzle-smg"], "clip": "fire"}],
-	"scavenger": [{"name": "Trade", "effects": ["ui/coin-collect"]}],
-	"dungeon_worm": [{"name": "Bite", "effects": ["melee/claw-swipe"]}],
-	"corpse": [{"name": "Acid Spit", "effects": ["projectiles/plasma-shot"], "clip": "spit"}],
-	"skeleton": [{"name": "Rusty Slash", "effects": ["melee/sword-slash"]}],
+	"crawler": [{"name": "冲撞", "effects": ["melee/claw-swipe"]}],
+	"flyer": [{"name": "俯冲", "effects": ["moves/dash-strike"]}],
+	"firearm_mutant": [{"name": "酸液射击", "effects": ["projectiles/muzzle-smg"], "clip": "fire"}],
+	"scavenger": [{"name": "交易", "effects": ["ui/coin-collect"]}],
+	"dungeon_worm": [{"name": "撕咬", "effects": ["melee/claw-swipe"]}],
+	"corpse": [{"name": "酸液喷吐", "effects": ["projectiles/plasma-shot"], "clip": "spit"}],
+	"skeleton": [{"name": "锈刀斩", "effects": ["melee/sword-slash"]}],
 	"minotaur": [
-		{"name": "Heavy Cleave", "effects": ["melee/heavy-cleave"]},
-		{"name": "Axe Throw", "effects": ["projectiles/cannonball"]},
+		{"name": "重斧劈砍", "effects": ["melee/heavy-cleave"]},
+		{"name": "投掷战斧", "effects": ["projectiles/cannonball"]},
 	],
 	"zeus_guard_spear": [
-		{"name": "Shield Up", "effects": ["impacts/shield-block"]},
-		{"name": "Spear Throw", "effects": ["melee/thrust"]},
+		{"name": "举盾", "effects": ["impacts/shield-block"]},
+		{"name": "投掷长枪", "effects": ["melee/thrust"]},
 	],
 	"zeus_guard_blade": [
-		{"name": "Double Slash", "effects": ["melee/double-slash"]},
-		{"name": "Sword Wave", "effects": ["projectiles/energy-disc"]},
+		{"name": "双刀斩", "effects": ["melee/double-slash"]},
+		{"name": "剑气波", "effects": ["projectiles/energy-disc"]},
 	],
 	"creation_stone": [
-		{"name": "Drop Fruit", "effects": ["nature/leaf-storm"]},
-		{"name": "Heal Perch", "effects": ["holy/heal"]},
+		{"name": "掉落果实", "effects": ["nature/leaf-storm"]},
+		{"name": "草丛回血", "effects": ["holy/heal"]},
 	],
 	"mist_treant": [
-		{"name": "Reveal", "effects": ["nature/leaf-storm"]},
-		{"name": "Vine Lash", "effects": ["nature/vine-whip"]},
+		{"name": "现形", "effects": ["nature/leaf-storm"]},
+		{"name": "藤蔓抽击", "effects": ["nature/vine-whip"]},
 	],
 	"cloud_carp": [
-		{"name": "Ride Splash", "effects": ["water/splash"]},
-		{"name": "Water Ripples", "effects": ["water/ripples"], "loop": true},
+		{"name": "骑乘水花", "effects": ["water/splash"]},
+		{"name": "水面波纹", "effects": ["water/ripples"], "loop": true},
 	],
-	"mutant_archer": [{"name": "Aimed Shot", "effects": ["moves/arrow-shot"], "clip": "fire"}],
+	"mutant_archer": [{"name": "瞄准射击", "effects": ["moves/arrow-shot"], "clip": "fire"}],
 }
 
 ## Optional frame-track warming (off by default; full baking is expensive).
@@ -153,9 +153,9 @@ func _build_ui() -> void:
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
-	_title = _label("CHARACTER CODEX", Vector2(8, 4), Vector2(220, 12), 10,
+	_title = _label("角色图鉴", Vector2(8, 4), Vector2(220, 12), 10,
 		Color(0.75, 0.9, 1.0))
-	var back := _button("BACK", Vector2(386, 4), Vector2(56, 13))
+	var back := _button("返回", Vector2(386, 4), Vector2(56, 13))
 	back.pressed.connect(_back)
 
 	var list_panel := _panel(Rect2(4, 20, 112, 228))
@@ -180,7 +180,7 @@ func _build_ui() -> void:
 	_preview_root = Node2D.new()
 	_preview_root.position = Vector2(195, 160)
 	add_child(_preview_root)
-	var preview_hint := _label("PREVIEW", Vector2(124, 23), Vector2(80, 10), 6,
+	var preview_hint := _label("预览", Vector2(124, 23), Vector2(80, 10), 6,
 		Color(0.45, 0.65, 0.78, 0.8))
 	preview_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
@@ -188,16 +188,16 @@ func _build_ui() -> void:
 		Color(0.75, 0.86, 0.95))
 	_stats_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_stats_label.clip_text = true
-	_desc_label = _label("", Vector2(276, 140), Vector2(168, 30), 5,
+	_desc_label = _label("", Vector2(276, 140), Vector2(168, 34), 6,
 		Color(0.52, 0.66, 0.76))
 	_desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_desc_label.clip_text = true
 
-	_label("SKILLS", Vector2(120, 174), Vector2(80, 10), 7,
+	_label("技能", Vector2(120, 174), Vector2(80, 10), 7,
 		Color(0.6, 0.78, 0.9))
 	var skill_scroll := ScrollContainer.new()
 	skill_scroll.position = Vector2(120, 184)
-	skill_scroll.size = Vector2(324, 58)
+	skill_scroll.size = Vector2(324, 50)
 	skill_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(skill_scroll)
 	_skill_box = VBoxContainer.new()
@@ -205,8 +205,8 @@ func _build_ui() -> void:
 	_skill_box.add_theme_constant_override("separation", 1)
 	skill_scroll.add_child(_skill_box)
 
-	_label("Click a skill to play its effect.  ESC BACK", Vector2(120, 242),
-		Vector2(324, 8), 5, Color(0.38, 0.5, 0.6))
+	_label("点击技能播放效果。  ESC 返回", Vector2(120, 238),
+		Vector2(324, 10), 6, Color(0.38, 0.5, 0.6))
 
 
 func _panel(rect: Rect2) -> ColorRect:
@@ -249,7 +249,7 @@ func _populate_list() -> void:
 	for id in _ids:
 		var name := id
 		if stats:
-			name = String(stats.call(&"display_name", id))
+			name = String(stats.call(&"display_name_zh", id))
 		var button := Button.new()
 		button.text = name
 		button.custom_minimum_size = Vector2(0, 14)
@@ -352,16 +352,20 @@ func _update_stats(id: String) -> void:
 		_stats_label.text = id
 		return
 	var row: Dictionary = stats.call(&"entry", id)
-	var hp_text := "INF" if bool(stats.call(&"has_infinite_health", id)) \
+	var hp_text := "无限" if bool(stats.call(&"has_infinite_health", id)) \
 		else str(int(stats.call(&"health", id)))
-	var role := String(stats.call(&"role", id)).replace("_", " ").to_upper()
-	var zh := String(row.get("name_zh", ""))
-	var font := ThemeDB.fallback_font
-	if zh.is_empty() or (font != null and not font.has_char(zh.unicode_at(0))):
-		zh = ""
-	_stats_label.text = "%s\n%s\nHP %s   DEF %d\nMELEE %d   RANGED %d\nSPEED %d   %s" % [
-		String(stats.call(&"display_name", id)).to_upper(),
+	var role_names := {
+		"player": "主角", "enemy": "敌人", "boss": "Boss",
+		"mini_boss": "小 Boss", "npc": "NPC", "mount": "坐骑",
+		"scene": "场景",
+	}
+	var role_key := String(stats.call(&"role", id))
+	var role := String(role_names.get(role_key, role_key))
+	var zh := String(stats.call(&"display_name_zh", id))
+	var en := String(stats.call(&"display_name", id))
+	_stats_label.text = "%s  /  %s\n生命 %s   防御 %d\n近战 %d   远程 %d\n速度 %d   %s" % [
 		zh,
+		en,
 		hp_text,
 		int(stats.call(&"defense", id)),
 		int(stats.call(&"melee_attack", id)),
@@ -369,7 +373,11 @@ func _update_stats(id: String) -> void:
 		int(stats.call(&"speed_rating", id)),
 		role,
 	]
-	var appearance := String(row.get("appearance_en", ""))
+	var appearance := String(row.get("appearance_zh", ""))
+	if appearance.is_empty():
+		appearance = String(row.get("notes_zh", ""))
+	if appearance.is_empty():
+		appearance = String(row.get("appearance_en", ""))
 	if appearance.is_empty():
 		appearance = String(row.get("notes_en", ""))
 	_desc_label.text = appearance
@@ -382,7 +390,7 @@ func _build_skills(id: String) -> void:
 	for i in list.size():
 		var skill: Dictionary = list[i]
 		var button := Button.new()
-		button.text = String(skill.get("name", "Skill"))
+		button.text = String(skill.get("name", "技能"))
 		button.custom_minimum_size = Vector2(0, 14)
 		button.add_theme_font_size_override("font_size", 6)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -405,12 +413,12 @@ func _skills_for(id: String) -> Array:
 			var effect := String(SKILL_EFFECTS.get(
 				String(skill.get("id", "")), "impacts/hit-spark"))
 			out.append({
-				"name": String(skill.get("name_en", skill.get("name_zh", "Skill"))),
+				"name": String(skill.get("name_zh", skill.get("name_en", "技能"))),
 				"effects": [effect],
 				"clip": String(SKILL_CLIPS.get(String(skill.get("id", "")), "")),
 			})
 	if out.is_empty():
-		out.append({"name": "No skill data", "effects": ["impacts/hit-spark"]})
+		out.append({"name": "暂无技能数据", "effects": ["impacts/hit-spark"]})
 	return out
 
 

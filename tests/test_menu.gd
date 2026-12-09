@@ -38,10 +38,10 @@ func _initialize() -> void:
 	check(playground != null, "playground button exists")
 	check(dragon != null, "dragon boss button exists")
 	check(lord != null, "lord boss button exists")
-	check(start != null and start.text.to_upper().contains("START"),
-		"start button says START")
-	check(quit != null and quit.text.to_upper().contains("QUIT"),
-		"quit button says QUIT")
+	check(start != null and start.text.contains("开始"),
+		"start button says 开始游戏")
+	check(quit != null and quit.text.contains("退出"),
+		"quit button says 退出游戏")
 	check(start != null and start.has_focus(), "start button starts focused")
 	check(start != null and not start.pressed.get_connections().is_empty(),
 		"start button is wired")
@@ -53,8 +53,8 @@ func _initialize() -> void:
 		"dragon boss button is wired")
 	check(lord != null and not lord.pressed.get_connections().is_empty(),
 		"lord boss button is wired")
-	check(title != null and title.text.to_upper().contains("ROBOT"),
-		"title says Robot Adventure")
+	check(title != null and title.text.contains("机器人"),
+		"title says 机器人冒险")
 	check(ProjectSettings.get_setting("application/run/main_scene")
 		== "res://scenes/main_menu.tscn", "menu is the main scene")
 

@@ -34,6 +34,7 @@ const WARM_FX := [
 ]
 
 var _ambient: Array[Node] = []
+var _cull_radius := 620.0
 
 
 func _ready() -> void:
@@ -47,6 +48,37 @@ func _ready() -> void:
 		_spawn_arena()
 	else:
 		_spawn_forest()
+	call_deferred("_update_culling")
+
+
+func _process(_delta: float) -> void:
+	_update_culling()
+
+
+## Only keep the ambient loops near the camera running. Without this, a dozen
+## 10–12 second loops all bake their first frames at once when the map opens.
+func _update_culling() -> void:
+	var cam := get_viewport().get_camera_2d()
+	if cam == null:
+		var owner := get_parent()
+		if owner:
+			cam = owner.get_node_or_null("Camera2D") as Camera2D
+	if cam == null:
+		return
+	for node in _ambient:
+		if not is_instance_valid(node) or not (node is Node2D):
+			continue
+		var n := node as Node2D
+		var near := absf(n.global_position.x - cam.global_position.x) <= _cull_radius
+		if near:
+			if not n.is_processing():
+				n.visible = true
+				n.set_process(true)
+				if n.has_method(&"play"):
+					n.call(&"play")
+		else:
+			n.visible = false
+			n.set_process(false)
 
 
 func _spawn_forest() -> void:
