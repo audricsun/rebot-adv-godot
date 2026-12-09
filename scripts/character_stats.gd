@@ -129,6 +129,27 @@ func defense(id: StringName) -> int:
 	return maxi(int(entry(id).get("defense", 0)), 0)
 
 
+## Fraction of incoming damage ignored (0..1), for enemies without a pool.
+func damage_reduction(id: StringName) -> float:
+	return clampf(float(entry(id).get("damage_reduction", 0.0)), 0.0, 1.0)
+
+
+## Extra reduction while a shield is raised (0..1).
+func shield_damage_reduction(id: StringName) -> float:
+	return clampf(float(entry(id).get("shield_damage_reduction", 0.0)),
+		0.0, 1.0)
+
+
+## Scene units that can be hit but never lose health.
+func invulnerable(id: StringName) -> bool:
+	return bool(entry(id).get("invulnerable", false))
+
+
+## Boss phase-two threshold as a fraction of max HP (0 means no phases).
+func phase_threshold(id: StringName) -> float:
+	return clampf(float(entry(id).get("phase_threshold", 0.0)), 0.0, 1.0)
+
+
 func melee_attack(id: StringName) -> int:
 	return maxi(int(entry(id).get("melee_attack", 0)), 0)
 

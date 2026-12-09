@@ -209,6 +209,10 @@ scenes/
   boss_arena.tscn              reusable sealed boss room + locked camera
   boss_arena_dragon.tscn       dragon arena instance
   boss_arena_lord.tscn         lord arena instance
+  level_wuyin_forest.tscn      second map with water, fog and 8 regulars
+  boss_arena_tree_king.tscn    Tree King arena with floating platforms
+  tree_king.tscn               6000 HP / two-phase boss
+  level_next_placeholder.tscn  "TO BE CONTINUED" after the boss door
   platform.tscn                solid / one-way slab
 scripts/
   main_menu.gd                 title screen wiring + title pulse
@@ -237,6 +241,17 @@ scripts/
   corpse.gd                    shambler + acid spit
   corrosive_dragon.gd          hover / dive / acid-fan mini-boss
   binding_lord.gd              boss state machine + Hammer Strike / Corpse Summon
+  skeleton.gd / minotaur.gd    Wuyin basic + axe-throwing brute
+  zeus_guard.gd                spear shield / blade wave variants
+  mist_treant.gd               camo treant + fruit
+  mutant_archer.gd             3-second red-line aim
+  cloud_carp.gd                water-only rideable mount
+  creation_stone.gd            invulnerable fruit / heal point
+  tree_king.gd                 two-phase boss + 5 skills
+  simple_projectile.gd         shared axe/spear/wave/fruit/arrow projectile
+  tree_king_*.gd               light wave / bomb / root spike / black claw
+  fog_layer.gd / water_zone.gd forest fog and water volumes
+  scene_door.gd                interactable portal
   boss_arena.gd                arena wiring, victory flow, boss spawn
   boss_hud.gd                  boss HP + defence bar
   combat.gd                    hit-stop, shake, sparks (autoload)
@@ -312,6 +327,21 @@ godot --headless --path . --script res://tests/test_lord_skills.gd
 # arenas: inherited scenes, locked camera, boss HUD, victory banner
 godot --headless --path . --script res://tests/test_boss_arena.gd
 
+# 雾隐森林: regular roster, mounts, creation stone, archer, guards
+godot --headless --path . --script res://tests/test_wuyin_enemies.gd
+godot --headless --path . --script res://tests/test_cloud_carp.gd
+godot --headless --path . --script res://tests/test_creation_stone.gd
+godot --headless --path . --script res://tests/test_zeus_guard.gd
+godot --headless --path . --script res://tests/test_mutant_archer.gd
+godot --headless --path . --script res://tests/test_wuyin_forest.gd
+godot --headless --path . --script res://tests/test_wuyin_playthrough.gd
+godot --headless --path . --script res://tests/test_player_mount.gd
+godot --headless --path . --script res://tests/test_fog_water.gd
+
+# Tree King: 6000 HP, 30 defence, phase 2, 5 skills, victory door
+godot --headless --path . --script res://tests/test_tree_king.gd
+godot --headless --path . --script res://tests/test_tree_king_playthrough.gd
+
 # skills: 7-shell magazine + auto reload, 3 missile pods, homing + splash
 godot --headless --path . --script res://tests/test_skills.gd
 
@@ -379,6 +409,39 @@ is in `docs/pixelfx-catalog.md`. Keep its LICENSE/NOTICE with the build.
 When you have time, fill in `docs/future-plans-questionnaire.md` — vision, run
 structure, combat, art/audio, platforms, production and priorities. Answer the
 ranking in section 9 first if you only have a few minutes.
+
+## 雾隐森林 / Mist-Hidden Forest
+
+The second map is a brighter, quieter forest with intermittent fog, a water
+route and a multi-phase boss. Enter it from the main menu's **WUYIN FOREST**
+button.
+
+- **骨头人 / Skeleton** — 20 HP, 160 defence, rusty blade.
+- **牛头人 / Minotaur** — 200 HP, throws its blood axe for 10.
+- **宙斯护卫·枪 / Spear Guard** — shield reduces damage by 80% and stops it
+  attacking; hurls a returning spear for 20.
+- **宙斯护卫·刀 / Blade Guard** — always takes 20% less damage; fires a
+  30-damage sword wave.
+- **创世石 / Creation Stone** — invulnerable floating rock. Fruit deals 20% max
+  HP and instantly kills normal/elite monsters; sit in the grass on top to heal
+  1 HP/s (not invulnerable).
+- **雾影树人 / Mist Treant** — disguises as a tree, reveals when you get close
+  or hit it.
+- **穿云鲤 / Cloud Carp** — water-only mount. Press `I` nearby to ride.
+- **变异弓手 / Mutant Archer** — aims for 3 seconds and paints a red line;
+  step off the line to dodge.
+- **树人之王 / Tree King** — 6000 HP, 30 defence, two phases. Light Wave 130,
+  Claw 10, Bombs 40, Root Spikes 60 after a 3-second tell, and a phase-two
+  Black Claw for 100. Defeat it to open the door to the next (placeholder) map.
+
+Run the focused checks:
+
+```bash
+godot --headless --path . --script res://tests/test_wuyin_enemies.gd
+godot --headless --path . --script res://tests/test_wuyin_forest.gd
+godot --headless --path . --script res://tests/test_tree_king.gd
+godot --headless --path . --script res://tests/test_boss_arena.gd
+```
 
 ## Next
 

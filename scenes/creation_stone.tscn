@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/creation_stone.gd" id="1_stone"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(96, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_heal"]
+size = Vector2(54, 34)
+
+[node name="CreationStone" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_stone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -55)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Stone" type="Polygon2D" parent="Visual"]
+color = Color(0.42, 0.45, 0.52, 1)
+polygon = PackedVector2Array(-48, 0, -45, -46, -31, -84, -9, -106, 16, -110, 38, -92, 48, -58, 50, -20, 45, 0)
+
+[node name="StoneShade" type="Polygon2D" parent="Visual"]
+color = Color(0.3, 0.33, 0.4, 1)
+polygon = PackedVector2Array(8, -108, 26, -102, 42, -72, 47, -34, 45, 0, 22, 0, 14, -40, 2, -74)
+
+[node name="Grass" type="Polygon2D" parent="Visual"]
+color = Color(0.32, 0.62, 0.3, 1)
+polygon = PackedVector2Array(-34, -98, -26, -110, -16, -102, -6, -114, 4, -104, 16, -116, 27, -104, 38, -110, 40, -96, -32, -94)
+
+[node name="HealZone" type="Area2D" parent="."]
+position = Vector2(0, -122)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HealZone"]
+shape = SubResource("RectangleShape2D_heal")

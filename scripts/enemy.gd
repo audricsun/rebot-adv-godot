@@ -11,6 +11,10 @@ signal died
 @export var damage := 1
 ## Depletable defence pool; damage hits this before HP.
 @export var max_defense := 0
+## Fraction of incoming damage ignored (0..1). Percentage armour, not a pool.
+@export var damage_reduction := 0.0
+## Scene units (e.g. the Creation Stone) can be hit but never lose HP.
+@export var invulnerable := false
 @export var gravity := 980.0
 ## Offset from the node origin to the body centre, used for sparks.
 @export var hurt_offset := Vector2(0.0, -18.0)
@@ -47,6 +51,9 @@ func _apply_character_stats() -> void:
 	max_hp = int(stats.health(character_id))
 	damage = int(stats.melee_attack(character_id))
 	max_defense = int(stats.defense(character_id))
+	damage_reduction = clampf(float(stats.damage_reduction(character_id)),
+		0.0, 1.0)
+	invulnerable = bool(stats.invulnerable(character_id))
 
 
 func _physics_process(delta: float) -> void:
@@ -96,8 +103,18 @@ func current_clip() -> StringName:
 func take_damage(amount: int, from_dir: float) -> void:
 	if dead:
 		return
+	if invulnerable:
+		# Still flash and spark so the hit registers, but no HP is lost.
+		_stun = 0.12
+		_play(&"hurt", true)
+		Sfx.play("enemy_hurt", -8.0)
+		Combat.burst(hit_point(), Color("e0a54a"), 3, 55.0)
+		return
+	var incoming := amount
+	if damage_reduction > 0.0:
+		incoming = maxi(1, roundi(float(amount) * (1.0 - damage_reduction)))
 	# 防御 is a depletable pool: soak damage first, then the overflow hits HP.
-	var overflow := _defense.absorb(amount)
+	var overflow := _defense.absorb(incoming)
 	defense = _defense.current
 	_stun = 0.16
 	velocity = Vector2(from_dir * 130.0, -80.0 if gravity > 0.0 else 0.0)

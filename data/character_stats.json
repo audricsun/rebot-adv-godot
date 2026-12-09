@@ -211,6 +211,188 @@
           "description": "The eye enlarges and fires a red orb; the orb explosion deals 100 damage."
         }
       ]
+    },
+    {
+      "id": "skeleton",
+      "name_zh": "骨头人",
+      "name_en": "Skeleton",
+      "role": "enemy",
+      "melee_attack": 20,
+      "defense": 160,
+      "ranged_attack": 0,
+      "speed": 20,
+      "health": 20,
+      "appearance_zh": "一具骷髅，手持一把生锈的铁刀。",
+      "appearance_en": "A skeleton holding a rusty iron blade.",
+      "notes_zh": "防御力被打完就永久消失。",
+      "notes_en": "Depletable defence; once broken it is gone permanently.",
+      "defense_break": "permanent"
+    },
+    {
+      "id": "minotaur",
+      "name_zh": "牛头人",
+      "name_en": "Minotaur",
+      "role": "enemy",
+      "melee_attack": 50,
+      "defense": 100,
+      "ranged_attack": 10,
+      "speed": 20,
+      "health": 200,
+      "appearance_zh": "牛头人身，穿粗糙铠甲，黑色裤子系红色腰带，手持一把沾血的大斧。",
+      "appearance_en": "A bull-headed brute in rough armour, black trousers with a red belt, carrying a blood-stained great axe.",
+      "notes_zh": "远程攻击是扔出斧头，命中造成 10 伤害；防御值暂定 100。",
+      "notes_en": "Ranged attack throws the axe for 10 damage; defence provisionally 100."
+    },
+    {
+      "id": "zeus_guard_spear",
+      "name_zh": "宙斯护卫·枪",
+      "name_en": "Zeus Guard (Spear)",
+      "role": "enemy",
+      "melee_attack": 30,
+      "defense": 0,
+      "ranged_attack": 20,
+      "speed": 20,
+      "health": 260,
+      "shield_damage_reduction": 0.8,
+      "appearance_zh": "步行骑士，身穿镶金铠甲，披着画有十字架的披风；一手持画有金色十字架的大盾，一手持金头长枪，戴西式骑士头盔，不露脸。",
+      "appearance_en": "A foot knight in gold-inlaid armour and a cross-emblazoned cape; a large shield with a golden cross in one hand, a golden-tipped spear in the other, face hidden by a western helm.",
+      "notes_zh": "举盾时自身不能攻击，受到的伤害减少 80%；没有防御池。",
+      "notes_en": "While shielding he cannot attack and takes 80% less damage; no depletable defence pool."
+    },
+    {
+      "id": "zeus_guard_blade",
+      "name_zh": "宙斯护卫·刀",
+      "name_en": "Zeus Guard (Blades)",
+      "role": "enemy",
+      "melee_attack": 60,
+      "defense": 0,
+      "ranged_attack": 30,
+      "speed": 20,
+      "health": 200,
+      "damage_reduction": 0.2,
+      "appearance_zh": "穿着与宙斯护卫·枪相同，肌肉更明显，双手各持一把镶金大宝剑。",
+      "appearance_en": "Same uniform as the spear guard but more muscular, wielding two gold-inlaid greatswords.",
+      "notes_zh": "常驻减伤 20%，向前挥砍会发射 30 伤害的剑气波；没有防御池。",
+      "notes_en": "Always takes 20% less damage; forward slash fires a 30-damage sword wave; no depletable defence pool."
+    },
+    {
+      "id": "creation_stone",
+      "name_zh": "创世石",
+      "name_en": "Creation Stone",
+      "role": "scene",
+      "melee_attack": 0,
+      "defense": 0,
+      "ranged_attack": 0,
+      "speed": 0,
+      "health": null,
+      "invulnerable": true,
+      "appearance_zh": "一块漂浮在场景中的巨大石头，顶部有草丛；不主动攻击。",
+      "appearance_en": "A huge floating stone with grass on top; it does not attack.",
+      "notes_zh": "可被攻击但不掉血；靠近时随机掉落剧情果实，果实造成 20% 最大生命伤害，砸中怪物直接秒杀；玩家可坐在顶部草丛每秒回 1 血，回血时不无敌。",
+      "notes_en": "Can be hit but takes no damage. Drops plot fruit when the player is near; fruit deals 20% max HP and instantly kills monsters. The player can sit in the grass on top to heal 1 HP/s and is not invulnerable while healing."
+    },
+    {
+      "id": "mist_treant",
+      "name_zh": "雾影树人",
+      "name_en": "Mist Treant",
+      "role": "enemy",
+      "melee_attack": 20,
+      "defense": 0,
+      "ranged_attack": 10,
+      "speed": 20,
+      "health": 100,
+      "appearance_zh": "树人，身上长着黑色树枝，只能看见两只黄色眼睛；不攻击时和一棵普通树一样。",
+      "appearance_en": "A treant covered in black branches with only two yellow eyes visible; when idle it looks like an ordinary tree.",
+      "notes_zh": "玩家靠近或受到攻击后现形；近战 20，甩头扔果实 10。",
+      "notes_en": "Reveals itself when the player comes close or it is hit; 20 melee, 10 ranged fruit."
+    },
+    {
+      "id": "cloud_carp",
+      "name_zh": "穿云鲤",
+      "name_en": "Cloud Carp",
+      "role": "mount",
+      "melee_attack": 1,
+      "defense": 0,
+      "ranged_attack": 0,
+      "speed": 20,
+      "health": 50,
+      "appearance_zh": "一条看着吉祥的鲤鱼，鳍和尾巴由云构成，眼睛红色；只能在水里移动。",
+      "appearance_en": "An auspicious koi whose fins and tail are made of cloud, with red eyes; it can only move in water.",
+      "notes_zh": "靠近后按 I 骑乘；骑乘后可在雾隐森林的水中移动，不能出水。血量暂定 50。",
+      "notes_en": "Press I nearby to ride; while riding the player can move through the forest water but cannot leave it. Health provisionally 50."
+    },
+    {
+      "id": "mutant_archer",
+      "name_zh": "变异弓手",
+      "name_en": "Mutant Archer",
+      "role": "enemy",
+      "melee_attack": 10,
+      "defense": 0,
+      "ranged_attack": 30,
+      "speed": 30,
+      "health": 100,
+      "appearance_zh": "衣服破破烂烂，看不见脸，手持生锈的铁弓，身后披着黑色破烂披风。",
+      "appearance_en": "Tattered clothes, no visible face, a rusty iron bow and a ragged black cape.",
+      "notes_zh": "远距离瞄准玩家，停顿 3 秒并在弹道上显示红线；离开红线即可躲开。近战用弓砸造成 10。",
+      "notes_en": "Aims from far away for 3 seconds and draws a red line along the shot; step off the line to dodge. Bow strike deals 10 melee."
+    },
+    {
+      "id": "tree_king",
+      "name_zh": "树人之王",
+      "name_en": "Tree King",
+      "role": "boss",
+      "melee_attack": 10,
+      "defense": 30,
+      "ranged_attack": 130,
+      "speed": 25,
+      "health": 6000,
+      "appearance_zh": "整体像一棵巨大的树，约 5 个玩家高；后背长满草叶，尾巴也像树；一只手被改造成钢铁大炮，另一只手是木质尖爪；地包天，眼睛黄色，胸口有树根拧成的漩涡。",
+      "appearance_en": "A giant tree-like king about five players tall, with grass covering its back and a tree-like tail. One arm is a steel cannon, the other a sharp wooden claw. It has an underbite, yellow eyes, and a vortex of twisted roots in its chest.",
+      "notes_zh": "血量降到 50% 进入二阶段，胸口漩涡打开并伸出大黑爪。防御 30，被打完就永久消失。",
+      "notes_en": "Enters phase 2 at 50% HP; the chest vortex opens and a huge black claw emerges. Defence is a 30-point pool that is gone permanently once broken.",
+      "defense_break": "permanent",
+      "phase_threshold": 0.5,
+      "skills": [
+        {
+          "id": "light_wave",
+          "name_zh": "光波",
+          "name_en": "Light Wave",
+          "damage": 130,
+          "description": "Crouches at one end, aims the cannon across the arena and fires a low horizontal wave; jump onto a floating platform to avoid it."
+        },
+        {
+          "id": "claw_grab",
+          "name_zh": "爪击",
+          "name_en": "Claw Grab",
+          "damage": 10,
+          "description": "Short-range wooden claw strike."
+        },
+        {
+          "id": "bomb_spit",
+          "name_zh": "炸弹",
+          "name_en": "Bomb Spit",
+          "damage": 40,
+          "count": 4,
+          "description": "Puts its mouth to the ground and spits bombs that land at random spots and explode for 40."
+        },
+        {
+          "id": "root_spikes",
+          "name_zh": "树根突刺",
+          "name_en": "Root Spikes",
+          "damage": 60,
+          "count": 4,
+          "telegraph_s": 3,
+          "description": "Puts a hand into the ground; four holes open at random spots and after 3 seconds giant roots thrust upward for 60 damage."
+        },
+        {
+          "id": "black_claw",
+          "name_zh": "黑爪",
+          "name_en": "Black Claw",
+          "damage": 100,
+          "phase": 2,
+          "description": "Phase 2 only: the chest vortex opens and a huge black claw randomly grabs at the arena for 100 damage."
+        }
+      ]
     }
   ]
 }

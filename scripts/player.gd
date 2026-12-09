@@ -88,6 +88,9 @@ var _invuln := 0.0
 var _knockback := 0.0
 var _dead := false
 var _near_npc: Node2D = null
+var _near_mount: Node2D = null
+var _mount: Node2D = null
+var _riding := false
 var _shotgun_cd := 0.0
 var _shotgun_ammo := 0
 var _shotgun_reload := 0.0
@@ -140,6 +143,7 @@ func _physics_process(delta: float) -> void:
 
 	_update_booster(delta)
 	_scan_npcs()
+	_scan_mounts()
 	_shotgun_cd = maxf(_shotgun_cd - delta, 0.0)
 	if _shotgun_reload > 0.0:
 		_shotgun_reload = maxf(_shotgun_reload - delta, 0.0)
@@ -151,6 +155,10 @@ func _physics_process(delta: float) -> void:
 	_invuln = maxf(_invuln - delta, 0.0)
 	_hurt_left = maxf(_hurt_left - delta, 0.0)
 	_knockback = maxf(_knockback - delta, 0.0)
+
+	if _riding:
+		_process_riding(delta)
+		return
 
 	if _attack_left > 0.0:
 		_attack_left = maxf(_attack_left - delta, 0.0)
@@ -167,6 +175,8 @@ func _physics_process(delta: float) -> void:
 		_start_attack()
 	if Input.is_action_just_pressed(&"interact"):
 		_try_interact()
+	if Input.is_action_just_pressed(&"mount"):
+		_toggle_mount()
 	if Input.is_action_just_pressed(&"skill_shotgun") and shotgun_ready() \
 			and _skill_left <= 0.0 and _hurt_left <= 0.0 and _attack_left <= 0.0:
 		_fire_shotgun()
@@ -420,6 +430,106 @@ func _try_interact() -> void:
 
 func near_npc() -> bool:
 	return _near_npc != null
+
+
+# --- mounts --------------------------------------------------------------
+
+func _scan_mounts() -> void:
+	_near_mount = null
+	if _riding:
+		return
+	var best := interact_range + 18.0
+	for node in get_tree().get_nodes_in_group(&"mounts"):
+		if node is Node2D and node.has_method(&"mount"):
+			var d := (node as Node2D).global_position.distance_to(global_position)
+			if d < best:
+				best = d
+				_near_mount = node as Node2D
+
+
+func _toggle_mount() -> void:
+	if _riding:
+		dismount()
+	elif _near_mount and _near_mount.has_method(&"mount"):
+		mount_on(_near_mount)
+
+
+## Called by the carp (or a test) to put the hero on a mount.
+func mount_on(mount_node: Node2D) -> void:
+	if mount_node == null or not is_instance_valid(mount_node):
+		return
+	if _riding and _mount == mount_node:
+		return
+	_mount = mount_node
+	_riding = true
+	_near_mount = null
+	velocity = Vector2.ZERO
+	_attack_left = 0.0
+	_set_attack_area(false)
+	mount_node.call(&"mount", self)
+	_play(&"idle", true)
+
+
+## Leave the current mount. The mount clears its own rider reference.
+func dismount() -> void:
+	if _mount == null:
+		_riding = false
+		return
+	var old := _mount
+	_mount = null
+	_riding = false
+	if is_instance_valid(old):
+		old.call(&"dismount")
+		if is_instance_valid(old):
+			global_position = old.global_position + Vector2(0.0, -14.0)
+	velocity = Vector2.ZERO
+
+
+func dismount_from(mount_node: Node2D) -> void:
+	if _mount == mount_node:
+		dismount()
+
+
+func _process_riding(delta: float) -> void:
+	if _mount == null or not is_instance_valid(_mount):
+		_riding = false
+		_mount = null
+		return
+	if Input.is_action_just_pressed(&"mount"):
+		dismount()
+		return
+
+	var dir := Input.get_axis(&"move_left", &"move_right")
+	if absf(dir) > 0.01:
+		_facing = 1 if dir > 0.0 else -1
+	if _mount.has_method(&"move_rider"):
+		_mount.call(&"move_rider", dir, delta)
+	if Input.is_action_just_pressed(&"jump") and _mount.has_method(&"jump_rider"):
+		_mount.call(&"jump_rider")
+
+	global_position = _mount.global_position + Vector2(0.0, -16.0)
+	velocity = Vector2.ZERO
+	sprite.flip_h = _facing < 0
+	_play(&"idle")
+
+
+func is_riding() -> bool:
+	return _riding
+
+
+func current_mount() -> Node2D:
+	return _mount if is_instance_valid(_mount) else null
+
+
+func near_mount() -> bool:
+	return _near_mount != null
+
+
+## Restore health without touching the defence pool.
+func heal(amount: float) -> void:
+	if amount <= 0.0:
+		return
+	health = mini(max_health, health + int(ceil(amount)))
 
 
 # --- damage --------------------------------------------------------------

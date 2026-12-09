@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/boss_arena.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://scenes/tree_king.tscn" id="2_boss"]
+[ext_resource type="PackedScene" path="res://scenes/scene_door.tscn" id="3_door"]
+[ext_resource type="PackedScene" path="res://scenes/platform.tscn" id="4_platform"]
+
+[node name="BossArenaTreeKing" instance=ExtResource("1_base")]
+boss_scene = ExtResource("2_boss")
+spawn_door = true
+door_scene = ExtResource("3_door")
+door_position = Vector2(224, 200)
+
+[node name="HighLedgeA" parent="Platforms" instance=ExtResource("4_platform")]
+position = Vector2(24, 144)
+size = Vector2(84, 12)
+one_way = true
+
+[node name="HighLedgeB" parent="Platforms" instance=ExtResource("4_platform")]
+position = Vector2(182, 116)
+size = Vector2(84, 12)
+one_way = true
+
+[node name="HighLedgeC" parent="Platforms" instance=ExtResource("4_platform")]
+position = Vector2(340, 144)
+size = Vector2(84, 12)
+one_way = true
