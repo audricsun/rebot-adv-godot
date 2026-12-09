@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/boss_arena.tscn" id="1_base"]
 [ext_resource type="PackedScene" path="res://scenes/tree_king.tscn" id="2_boss"]
 [ext_resource type="PackedScene" path="res://scenes/scene_door.tscn" id="3_door"]
 [ext_resource type="PackedScene" path="res://scenes/platform.tscn" id="4_platform"]
+[ext_resource type="Script" path="res://scripts/wuyin_fx_environment.gd" id="5_envfx"]
 
 [node name="BossArenaTreeKing" instance=ExtResource("1_base")]
 boss_scene = ExtResource("2_boss")
@@ -25,3 +26,7 @@ one_way = true
 position = Vector2(340, 144)
 size = Vector2(84, 12)
 one_way = true
+
+[node name="EnvironmentFX" type="Node2D" parent="."]
+script = ExtResource("5_envfx")
+arena = true

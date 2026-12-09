@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/environment/backdrop_level01.png" id="1_backdrop"]
 [ext_resource type="PackedScene" path="res://scenes/platform.tscn" id="2_platform"]
@@ -20,6 +20,7 @@
 [ext_resource type="Script" path="res://scripts/fog_layer.gd" id="18_fog"]
 [ext_resource type="Script" path="res://scripts/water_zone.gd" id="19_water"]
 [ext_resource type="PackedScene" path="res://scenes/player_hud.tscn" id="20_hud"]
+[ext_resource type="Script" path="res://scripts/wuyin_fx_environment.gd" id="21_envfx"]
 
 [node name="LevelWuyinForest" type="Node2D"]
 
@@ -66,19 +67,29 @@ size = Vector2(100, 12)
 one_way = true
 
 [node name="WaterLedgeL" parent="Platforms" instance=ExtResource("2_platform")]
-position = Vector2(1150, 252)
+position = Vector2(1120, 272)
 size = Vector2(70, 12)
 one_way = true
 
 [node name="WaterLedgeC" parent="Platforms" instance=ExtResource("2_platform")]
-position = Vector2(1300, 176)
-size = Vector2(110, 12)
+position = Vector2(1210, 224)
+size = Vector2(70, 12)
 one_way = true
 
 [node name="WaterLedgeR" parent="Platforms" instance=ExtResource("2_platform")]
-position = Vector2(1480, 252)
+position = Vector2(1300, 176)
 size = Vector2(70, 12)
 one_way = true
+
+[node name="StonePerchLedge" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(1380, 140)
+size = Vector2(70, 12)
+one_way = true
+
+[node name="WaterBridge" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(1200, 320)
+size = Vector2(320, 24)
+z_index = 1
 
 [node name="Ledge5" parent="Platforms" instance=ExtResource("2_platform")]
 position = Vector2(1640, 270)
@@ -114,7 +125,7 @@ position = Vector2(60, 320)
 z_index = 1
 
 [node name="CreationStone" parent="." instance=ExtResource("11_stone")]
-position = Vector2(1300, 286)
+position = Vector2(1500, 250)
 
 [node name="Enemies" type="Node2D" parent="."]
 
@@ -157,6 +168,9 @@ limit_bottom = 360
 limit_smoothed = true
 script = ExtResource("13_camera")
 target_path = NodePath("../Player")
+
+[node name="EnvironmentFX" type="Node2D" parent="."]
+script = ExtResource("21_envfx")
 
 [node name="Fog" type="CanvasLayer" parent="."]
 script = ExtResource("18_fog")

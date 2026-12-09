@@ -7,6 +7,7 @@ extends CharacterBody2D
 ## underside, so the node origin sits exactly on the ground.
 
 const MISSILE := preload("res://scenes/missile.tscn")
+const GRENADE := preload("res://scenes/grenade.tscn")
 
 @export_group("Movement")
 @export var run_speed := 118.0
@@ -66,6 +67,23 @@ const MISSILE := preload("res://scenes/missile.tscn")
 @export var missile_direct_damage := 40
 @export var missile_splash_damage := 20
 
+@export_group("Abilities")
+## Fixed-distance double-tap dash.
+@export var dash_speed := 520.0
+@export var dash_time := 0.16
+@export var dash_cooldown := 0.65
+## Second tap must land inside this window to count as a double tap.
+@export var double_tap_window := 0.28
+## I-key overload: charge first, then a radial thunderclap.
+@export var overload_radius := 95.0
+@export var overload_damage := 80
+@export var overload_charge_time := 0.7
+@export var overload_cooldown := 6.0
+## H-key lobbed grenade.
+@export var grenade_damage := 60
+@export var grenade_radius := 70.0
+@export var grenade_cooldown := 2.5
+
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var attack_area: Area2D = $AttackArea
 @onready var attack_shape: CollisionShape2D = $AttackArea/CollisionShape2D
@@ -98,6 +116,22 @@ var _missile_pod_cd: Array[float] = []
 var _skill_left := 0.0
 var _skill_clip := &""
 
+var _dash_left := 0.0
+var _dash_cd := 0.0
+var _dash_dir := 1
+var _dash_count := 0
+var _tap_left := 0.0
+var _tap_right := 0.0
+
+var _overload_charge := 0.0
+var _overload_cd := 0.0
+var _overload_count := 0
+
+var _grenade_cd := 0.0
+var _grenade_count := 0
+
+var _jetpack_fx: Node2D = null
+
 var _jumps := 0
 var _boosting := false
 var _fuel := 0.0
@@ -118,6 +152,7 @@ func _ready() -> void:
 	_fuel = booster_fuel_max
 	attack_shape.set_deferred("disabled", true)
 	_play(&"idle", true)
+	_play_spawn_beam.call_deferred()
 
 
 ## Pull health/attack/speed/defence from the designer sheet. A missing autoload
@@ -142,6 +177,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	_update_booster(delta)
+	_update_jetpack_fx()
 	_scan_npcs()
 	_scan_mounts()
 	_shotgun_cd = maxf(_shotgun_cd - delta, 0.0)
@@ -155,6 +191,13 @@ func _physics_process(delta: float) -> void:
 	_invuln = maxf(_invuln - delta, 0.0)
 	_hurt_left = maxf(_hurt_left - delta, 0.0)
 	_knockback = maxf(_knockback - delta, 0.0)
+	_dash_cd = maxf(_dash_cd - delta, 0.0)
+	_dash_left = maxf(_dash_left - delta, 0.0)
+	_tap_left = maxf(_tap_left - delta, 0.0)
+	_tap_right = maxf(_tap_right - delta, 0.0)
+	_overload_cd = maxf(_overload_cd - delta, 0.0)
+	_grenade_cd = maxf(_grenade_cd - delta, 0.0)
+	_update_overload(delta)
 
 	if _riding:
 		_process_riding(delta)
@@ -176,7 +219,13 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed(&"interact"):
 		_try_interact()
 	if Input.is_action_just_pressed(&"mount"):
-		_toggle_mount()
+		if _riding or _near_mount != null:
+			_toggle_mount()
+		else:
+			_start_overload()
+	if Input.is_action_just_pressed(&"grenade") and _grenade_cd <= 0.0 \
+			and _hurt_left <= 0.0:
+		_throw_grenade()
 	if Input.is_action_just_pressed(&"skill_shotgun") and shotgun_ready() \
 			and _skill_left <= 0.0 and _hurt_left <= 0.0 and _attack_left <= 0.0:
 		_fire_shotgun()
@@ -190,6 +239,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y *= jump_cut
 
 	var dir := Input.get_axis(&"move_left", &"move_right")
+	_handle_dash_taps()
 
 	# --- vertical ---------------------------------------------------------
 	if is_on_floor():
@@ -203,7 +253,9 @@ func _physics_process(delta: float) -> void:
 	_buffer = maxf(_buffer - delta, 0.0)
 
 	# --- horizontal -------------------------------------------------------
-	if _knockback > 0.0:
+	if _dash_left > 0.0:
+		velocity.x = _dash_dir * dash_speed
+	elif _knockback > 0.0:
 		pass  # knockback owns velocity.x for a beat
 	elif absf(dir) > 0.01:
 		velocity.x = move_toward(velocity.x, dir * run_speed, acceleration * delta)
@@ -291,6 +343,201 @@ func _update_booster(delta: float) -> void:
 	# Touching down tops the tank up unless the empty tank is still cooling.
 	if is_on_floor() and not _boosting and not _fuel_locked:
 		_fuel = booster_fuel_max
+
+
+# --- abilities -----------------------------------------------------------
+
+## Left/right double taps arm a dash. A tap that lands inside the previous
+## tap's window in the same direction counts; riding is handled before this.
+func _handle_dash_taps() -> void:
+	if Input.is_action_just_pressed(&"move_left"):
+		if _tap_left > 0.0:
+			_tap_left = 0.0
+			_try_dash(-1)
+		else:
+			_tap_left = double_tap_window
+	if Input.is_action_just_pressed(&"move_right"):
+		if _tap_right > 0.0:
+			_tap_right = 0.0
+			_try_dash(1)
+		else:
+			_tap_right = double_tap_window
+
+
+func _try_dash(direction: int) -> void:
+	if _hurt_left > 0.0 or _dash_cd > 0.0 or _dash_left > 0.0:
+		return
+	if direction == 0:
+		return
+	_dash_dir = direction
+	_dash_left = dash_time
+	_dash_cd = dash_cooldown
+	_dash_count += 1
+	_facing = direction
+	velocity.x = float(direction) * dash_speed
+	_play_fx("moves/dash-strike", global_position + Vector2(0.0, -18.0),
+		direction < 0)
+
+
+## Fixed distance covered by one dash, useful for HUD/tests.
+func dash_distance() -> float:
+	return dash_speed * dash_time
+
+
+func is_dashing() -> bool:
+	return _dash_left > 0.0
+
+
+func dash_count() -> int:
+	return _dash_count
+
+
+func dash_cooldown_left() -> float:
+	return _dash_cd
+
+
+## I is the mount key when a mount is near; otherwise it starts the overload.
+func _start_overload() -> void:
+	if _overload_cd > 0.0 or _overload_charge > 0.0 or _hurt_left > 0.0:
+		return
+	_overload_charge = overload_charge_time
+	_overload_cd = overload_cooldown
+	_overload_count += 1
+	_play_fx("lightning/charge-up", global_position + Vector2(0.0, -18.0),
+		_facing < 0)
+	Sfx.play("laser_charge", -5.0)
+
+
+## Charge-up runs down on the physics clock; no await survives a scene change.
+func _update_overload(delta: float) -> void:
+	if _overload_charge <= 0.0:
+		return
+	_overload_charge = maxf(_overload_charge - delta, 0.0)
+	if _overload_charge <= 0.0:
+		_resolve_overload()
+
+
+func _resolve_overload() -> void:
+	_play_fx("lightning/thunderclap", global_position + Vector2(0.0, -18.0),
+		_facing < 0)
+	var hits := _damage_enemies_in_radius(global_position, overload_radius,
+		overload_damage)
+	Sfx.play("explosion", -4.0)
+	if hits > 0:
+		Combat.hitstop(0.05)
+		Combat.shake(0.45)
+		Combat.burst(global_position + Vector2(0.0, -18.0),
+			Color("b98cff"), 14, 150.0)
+
+
+func overload_ready() -> bool:
+	return _overload_cd <= 0.0 and _overload_charge <= 0.0
+
+
+func overload_pending() -> bool:
+	return _overload_charge > 0.0
+
+
+func overload_cooldown_left() -> float:
+	return _overload_cd
+
+
+func overload_count() -> int:
+	return _overload_count
+
+
+func _throw_grenade() -> void:
+	_grenade_cd = grenade_cooldown
+	_grenade_count += 1
+	var grenade = GRENADE.instantiate()
+	var host := get_parent()
+	if host == null:
+		host = self
+	host.add_child(grenade)
+	grenade.global_position = global_position + Vector2(10.0 * _facing, -20.0)
+	grenade.set(&"damage", grenade_damage)
+	grenade.set(&"radius", grenade_radius)
+	if grenade.has_method(&"launch"):
+		grenade.call(&"launch", Vector2(float(_facing) * 150.0, -180.0))
+	Sfx.play("swing", -7.0)
+
+
+func grenade_ready() -> bool:
+	return _grenade_cd <= 0.0
+
+
+func grenade_cooldown_left() -> float:
+	return _grenade_cd
+
+
+func grenade_count() -> int:
+	return _grenade_count
+
+
+## Damage every live enemy whose origin sits inside the radius.
+func _damage_enemies_in_radius(centre: Vector2, radius: float, amount: int) -> int:
+	var hits := 0
+	for enemy in get_tree().get_nodes_in_group(&"enemies"):
+		if not is_instance_valid(enemy) or not (enemy is Node2D) \
+				or not enemy.has_method(&"take_damage"):
+			continue
+		var body := enemy as Node2D
+		if body.global_position.distance_to(centre) > radius:
+			continue
+		var dir := signf(body.global_position.x - centre.x)
+		enemy.call(&"take_damage", amount, 1.0 if dir == 0.0 else dir)
+		hits += 1
+	return hits
+
+
+func _play_spawn_beam() -> void:
+	_play_fx("spawn/respawn-beam", global_position + Vector2(0.0, -10.0))
+
+
+## Spawn a library effect when the autoload is present, silently skip otherwise.
+func _play_fx(id: String, pos: Vector2, flip := false, fx_scale := 1.0) -> void:
+	var fx := get_node_or_null("/root/FxLib")
+	if fx == null:
+		return
+	fx.call(&"play", id, pos, get_parent(), flip, fx_scale, {}, 6)
+
+
+## Keep a single jetpack loop alive for exactly as long as the booster burns.
+func _update_jetpack_fx() -> void:
+	if not _boosting:
+		_stop_jetpack_fx()
+		return
+	var fx := get_node_or_null("/root/FxLib")
+	if fx == null:
+		return
+	var anchor := global_position + Vector2(-3.0 * _facing, -6.0)
+	if _jetpack_fx == null or not is_instance_valid(_jetpack_fx):
+		var host := get_parent()
+		if host == null:
+			host = self
+		var created = fx.call(&"loop_effect", "scifi/jetpack", anchor, host,
+			_facing < 0, 0.75, {}, -1)
+		_jetpack_fx = created as Node2D
+		if _jetpack_fx == null:
+			return
+	_jetpack_fx.global_position = anchor
+	_jetpack_fx.set(&"flip", _facing < 0)
+
+
+func _stop_jetpack_fx() -> void:
+	if _jetpack_fx != null and is_instance_valid(_jetpack_fx):
+		_jetpack_fx.queue_free()
+	_jetpack_fx = null
+
+
+## True while the booster loop effect exists (for tests/debug).
+func jetpack_fx_active() -> bool:
+	return _jetpack_fx != null and is_instance_valid(_jetpack_fx) \
+		and not _jetpack_fx.is_queued_for_deletion()
+
+
+func _exit_tree() -> void:
+	_stop_jetpack_fx()
 
 
 func _update_clip() -> void:
@@ -465,6 +712,8 @@ func mount_on(mount_node: Node2D) -> void:
 	_near_mount = null
 	velocity = Vector2.ZERO
 	_attack_left = 0.0
+	_dash_left = 0.0
+	_overload_charge = 0.0
 	_set_attack_area(false)
 	mount_node.call(&"mount", self)
 	_play(&"idle", true)
@@ -543,6 +792,7 @@ func take_damage(amount: int, from_dir: float) -> void:
 	_invuln = invuln_time
 	_hurt_left = hurt_time
 	_attack_left = 0.0
+	_dash_left = 0.0
 	_set_attack_area(false)
 	_knockback = 0.18
 	velocity = Vector2(from_dir * 150.0, -170.0)
@@ -565,6 +815,7 @@ func take_damage(amount: int, from_dir: float) -> void:
 
 func _die() -> void:
 	_dead = true
+	_stop_jetpack_fx()
 	Sfx.play("explosion", -7.0)
 	sprite.visible = false
 	sprite.modulate.a = 1.0
@@ -588,6 +839,7 @@ func _respawn_full() -> void:
 	sprite.visible = true
 	sprite.modulate.a = 1.0
 	_play(&"idle", true)
+	_play_spawn_beam()
 
 
 ## Drop the robot back on its spawn point (pit death), no health cost.
@@ -602,6 +854,7 @@ func respawn() -> void:
 func _reset_booster() -> void:
 	_jumps = 0
 	_boosting = false
+	_stop_jetpack_fx()
 	_fuel = booster_fuel_max
 	_fuel_cd = 0.0
 	_fuel_locked = false

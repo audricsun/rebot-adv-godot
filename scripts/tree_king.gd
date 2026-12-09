@@ -111,6 +111,7 @@ func _ready() -> void:
 	character_id = &"tree_king"
 	super._ready()
 	add_to_group(&"bosses")
+	died.connect(_play_death_fx)
 
 	var stats := get_node_or_null("/root/CharacterStats")
 	if stats and stats.has(character_id):
@@ -168,6 +169,8 @@ func _check_phase() -> void:
 		_black_claw_cd = minf(_black_claw_cd, 1.0)
 		Combat.shake(0.6)
 		Combat.burst(hit_point(), Color(0.55, 0.1, 0.65), 12, 90.0)
+		_fx("shadow/dark-explosion", global_position + Vector2(0.0, -40.0),
+			false, 1.1)
 		phase_changed.emit(phase)
 		queue_redraw()
 
@@ -402,6 +405,8 @@ func _wave_direction() -> float:
 
 func _apply_claw() -> void:
 	claw_count += 1
+	_fx("melee/claw-swipe", global_position + Vector2(0.0, -36.0),
+		facing < 0, 1.0)
 	if player:
 		var dx: float = player.global_position.x - global_position.x
 		var dy: float = player.global_position.y - global_position.y
@@ -514,6 +519,20 @@ func _face_towards(x: float) -> void:
 		return
 	facing = 1 if x > global_position.x else -1
 	sprite.flip_h = facing < 0
+
+
+func _play_death_fx() -> void:
+	_fx("spawn/shatter-death", global_position + Vector2(0.0, -36.0),
+		false, 1.1)
+
+
+func _fx(id: String, pos: Vector2, flip := false, fx_scale := 1.0) -> Node2D:
+	if not is_inside_tree():
+		return null
+	var lib := get_node_or_null("/root/FxLib")
+	if lib == null:
+		return null
+	return lib.call(&"play", id, pos, get_parent(), flip, fx_scale, {}, 6) as Node2D
 
 
 func _draw() -> void:

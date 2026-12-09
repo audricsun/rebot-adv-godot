@@ -19,6 +19,8 @@ const SHELL_RED := Color("#d42a30")
 const METAL := Color("#9aa6ba")
 const MISSILE_TIP := Color("#ff5a50")
 const READY_TINT := Color(0.9, 0.96, 1.0, 1.0)
+const GRENADE_TINT := Color("#7fc45f")
+const OVERLOAD_TINT := Color("#b98cff")
 
 var _player: Node = null
 var _snap: Array = []
@@ -53,6 +55,9 @@ func _snapshot() -> Array:
 		int(_player.call(&"missile_ready_count")),
 		int(_player.call(&"missile_pod_count")),
 		snappedf(float(_player.call(&"missile_next_recharge")), 0.1),
+		snappedf(_ability_value(&"grenade_cooldown_left"), 0.1),
+		snappedf(_ability_value(&"overload_cooldown_left"), 0.1),
+		_ability_flag(&"overload_pending"),
 	]
 
 
@@ -62,6 +67,7 @@ func _draw() -> void:
 	_draw_fuel()
 	_draw_shotgun()
 	_draw_missiles()
+	_draw_abilities()
 
 
 # --- booster gauge -------------------------------------------------------
@@ -173,3 +179,85 @@ func _missile(r: Rect2, ready: bool) -> void:
 		Vector2(x + w * 0.5, y), Vector2(x + w - 1.0, y + 4.0),
 		Vector2(x + 1.0, y + 4.0)]), MISSILE_TIP)
 	draw_rect(Rect2(x + 2.0, y + 5.0, 1.0, h - 6.0), READY_TINT)
+
+
+# --- abilities (grenade H / overload I) ----------------------------------
+
+func _ability_value(method: StringName) -> float:
+	if _player != null and _player.has_method(method):
+		return float(_player.call(method))
+	return 0.0
+
+
+func _ability_flag(method: StringName) -> bool:
+	if _player != null and _player.has_method(method):
+		return bool(_player.call(method))
+	return false
+
+
+func _export_value(prop: StringName, fallback: float) -> float:
+	var value = _player.get(prop)
+	return fallback if value == null else float(value)
+
+
+func _draw_abilities() -> void:
+	if _player.has_method(&"grenade_cooldown_left"):
+		_draw_ability_row(size.y - 24.0, "H",
+			_ability_value(&"grenade_cooldown_left"),
+			_export_value(&"grenade_cooldown", 2.5), GRENADE_TINT, 0, false)
+	if _player.has_method(&"overload_cooldown_left"):
+		_draw_ability_row(size.y - 11.0, "I",
+			_ability_value(&"overload_cooldown_left"),
+			_export_value(&"overload_cooldown", 6.0), OVERLOAD_TINT, 1,
+			_ability_flag(&"overload_pending"))
+
+
+func _draw_ability_row(y: float, key: String, left: float, total: float,
+		tint: Color, icon: int, pending: bool) -> void:
+	var x := size.x - 88.0
+	var ready := left <= 0.0
+	var shade := tint if ready else EMPTY
+
+	if _font != null:
+		draw_string(_font, Vector2(x, y + 8.0), key,
+			HORIZONTAL_ALIGNMENT_LEFT, -1.0, 6, LABEL)
+
+	var r := Rect2(x + 8.0, y, 5.0, 9.0)
+	if icon == 0:
+		_grenade_icon(r, shade)
+	else:
+		_bolt_icon(r, shade)
+
+	if _font != null:
+		var text := "RDY"
+		if pending:
+			text = "CHG"
+		elif not ready:
+			text = "%.1fs" % left
+		draw_string(_font, Vector2(x + 17.0, y + 8.0), text,
+			HORIZONTAL_ALIGNMENT_LEFT, -1.0, 6, tint if ready else LABEL)
+
+	var k := 1.0 - clampf(left / maxf(total, 0.001), 0.0, 1.0)
+	draw_rect(Rect2(x + 8.0, y + 10.0, 30.0, 1.0), PANEL_BACK)
+	if k > 0.0:
+		draw_rect(Rect2(x + 8.0, y + 10.0, 30.0 * k, 1.0), tint)
+
+
+func _grenade_icon(r: Rect2, tint: Color) -> void:
+	var x := r.position.x
+	var y := r.position.y
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(x + 1.0, y + 3.0), Vector2(x + 4.0, y + 3.0),
+		Vector2(x + 5.0, y + 6.0), Vector2(x + 3.0, y + 9.0),
+		Vector2(x + 1.0, y + 9.0), Vector2(x, y + 6.0)]), tint)
+	draw_rect(Rect2(x + 1.0, y, 3.0, 3.0), METAL)
+
+
+func _bolt_icon(r: Rect2, tint: Color) -> void:
+	var x := r.position.x
+	var y := r.position.y
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(x + 3.0, y), Vector2(x + 5.0, y),
+		Vector2(x + 2.0, y + 4.0), Vector2(x + 4.0, y + 4.0),
+		Vector2(x, y + 9.0), Vector2(x + 2.0, y + 5.0),
+		Vector2(x, y + 5.0)]), tint)

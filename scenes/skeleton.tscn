@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/skeleton.gd" id="1_skeleton"]
-[ext_resource type="SpriteFrames" path="res://resources/corpse_sprite_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://resources/lpc_skeleton_sprite_frames.tres" id="2_frames"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(22, 40)
@@ -22,13 +22,12 @@ shape = SubResource("RectangleShape2D_body")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
-modulate = Color(0.85, 0.9, 0.96, 1)
-scale = Vector2(0.9, 0.9)
+scale = Vector2(1.1, 1.1)
 sprite_frames = ExtResource("2_frames")
 animation = &"idle"
 autoplay = "idle"
 centered = true
-offset = Vector2(0, -27)
+offset = Vector2(0, -32)
 
 [node name="ContactArea" type="Area2D" parent="."]
 collision_layer = 0

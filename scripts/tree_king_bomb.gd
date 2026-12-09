@@ -31,6 +31,7 @@ func explode() -> void:
 		return
 	_done = true
 	_apply_damage()
+	_fx("explosions/grenade", global_position, false, 1.0)
 	exploded.emit(global_position, damage)
 	queue_free()
 
@@ -43,6 +44,15 @@ func _apply_damage() -> void:
 		if centre.distance_to(global_position) <= radius:
 			var dir := signf(centre.x - global_position.x)
 			node.call(&"take_damage", damage, 1.0 if dir == 0.0 else dir)
+
+
+func _fx(id: String, pos: Vector2, flip := false, fx_scale := 1.0) -> Node2D:
+	if not is_inside_tree():
+		return null
+	var lib := get_node_or_null("/root/FxLib")
+	if lib == null:
+		return null
+	return lib.call(&"play", id, pos, get_parent(), flip, fx_scale, {}, 6) as Node2D
 
 
 func _draw() -> void:

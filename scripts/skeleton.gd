@@ -14,6 +14,7 @@ extends Enemy
 
 var _dir := -1.0
 var _turn_cd := 0.0
+var _attack_cd := 0.0
 
 @onready var _floor_ahead: RayCast2D = get_node_or_null("FloorAhead") as RayCast2D
 @onready var _wall_ahead: RayCast2D = get_node_or_null("WallAhead") as RayCast2D
@@ -32,6 +33,7 @@ func _ready() -> void:
 
 func _ai(delta: float) -> void:
 	_turn_cd = maxf(_turn_cd - delta, 0.0)
+	_attack_cd = maxf(_attack_cd - delta, 0.0)
 
 	var chasing := false
 	if player:
@@ -41,6 +43,15 @@ func _ai(delta: float) -> void:
 			chasing = true
 			if absf(dx) > 6.0:
 				_dir = signf(dx)
+
+	# Close-range swing: purely cosmetic, the shared contact area keeps the
+	# 20 contact damage unchanged.
+	if chasing and _attack_cd <= 0.0 \
+			and absf(player.global_position.x - global_position.x) <= 30.0 \
+			and absf(player.global_position.y - global_position.y) <= 30.0:
+		_attack_cd = 1.1
+		_fx("melee/sword-slash", global_position + Vector2(0.0, -24.0),
+			_dir < 0.0, 1.0)
 
 	_update_probes()
 	if _turn_cd <= 0.0 and (is_on_wall()
@@ -54,6 +65,15 @@ func _ai(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, target, accel * delta)
 	sprite.flip_h = _dir < 0.0
 	_play(&"walk" if absf(velocity.x) > 3.0 else &"idle")
+
+
+func _fx(id: String, pos: Vector2, flip := false, fx_scale := 1.0) -> Node2D:
+	if not is_inside_tree():
+		return null
+	var lib := get_node_or_null("/root/FxLib")
+	if lib == null:
+		return null
+	return lib.call(&"play", id, pos, get_parent(), flip, fx_scale, {}, 6) as Node2D
 
 
 func _update_probes() -> void:

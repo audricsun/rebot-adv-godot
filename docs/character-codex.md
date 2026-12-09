@@ -1,0 +1,46 @@
+# 角色图鉴 / Character Codex
+
+主菜单新增 **CHARACTER CODEX** 入口，场景为 `scenes/character_codex.tscn`，
+脚本为 `scripts/character_codex.gd`。
+
+## 功能
+
+- 左侧列表展示 `CharacterStats` 中的全部角色行（18 个），包括旧地牢角色与
+  雾隐森林新角色。
+- 中间展示角色外形：
+  - 雾隐森林的 7 个人形单位使用 `resources/lpc_*_sprite_frames.tres`
+    （来自 `samples/lpc/wuyin-forest/` 的 LPC 概念稿）；
+  - 其余角色复用游戏内 SpriteFrames；
+  - 创世石使用代码绘制的漂浮巨石 + 草丛。
+- 右侧展示：
+  - 英文名 / 中文名
+  - 角色定位（enemy / boss / npc / mount / scene / player）
+  - 血量、防御、近战、远程、速度
+  - 外观或备注文本
+- 下方技能列表：
+  - 有设计表 `skills` 的 Boss 直接读取技能行（腐蚀之龙、禁锢之主、树人之王）。
+  - 其他角色使用 `SKILLS` 映射表补齐可预览技能。
+  - 点击技能按钮会在预览区释放对应 pixelfx 效果；多段技能（玩家超载）会先
+    播放 Charge Up，再播放 Thunderclap。
+  - 方向性效果根据需求翻转；循环效果预览 2.5 秒后自动释放。
+
+## 入口与操作
+
+- 主菜单：`CHARACTER CODEX`
+- 返回：`BACK` 按钮或 `Esc`
+- 预览第一个技能：`J` / `Enter`
+- 技能按钮支持鼠标点击
+
+## 效果预加载
+
+- 图鉴打开时调用 `FxLib.preload_all()`，保证 244 个效果脚本已就绪。
+- 对非循环技能效果调用 `FxLib.warm_effects()`，避免第一次点击时烘焙卡顿。
+
+## 测试
+
+```bash
+godot --headless --path . --script res://tests/test_character_codex.gd
+```
+
+测试覆盖：18 个角色全部列出、树人之王 5 个技能、玩家技能、创世石自定义
+外形、技能效果 ID、超载两段效果、主菜单入口。

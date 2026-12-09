@@ -31,6 +31,7 @@ func _process(delta: float) -> void:
 		_struck = true
 		_active_left = active_time
 		_apply_damage()
+		_fx("shadow/grasping-hands", global_position, false, 1.0)
 
 
 func _apply_damage() -> void:
@@ -49,7 +50,17 @@ func force_strike() -> void:
 	_struck = true
 	_active_left = active_time
 	_apply_damage()
+	_fx("shadow/grasping-hands", global_position, false, 1.0)
 	queue_redraw()
+
+
+func _fx(id: String, pos: Vector2, flip := false, fx_scale := 1.0) -> Node2D:
+	if not is_inside_tree():
+		return null
+	var lib := get_node_or_null("/root/FxLib")
+	if lib == null:
+		return null
+	return lib.call(&"play", id, pos, get_parent(), flip, fx_scale, {}, 6) as Node2D
 
 
 func _draw() -> void:

@@ -13,6 +13,23 @@ var _life := 0.0
 var _done := false
 
 
+func _ready() -> void:
+	_attach_beam()
+
+
+## Arcane beam rides along with the wave (child node) and is freed with it.
+func _attach_beam() -> void:
+	if not is_inside_tree():
+		return
+	var lib := get_node_or_null("/root/FxLib")
+	if lib == null:
+		return
+	var beam := lib.call(&"loop_effect", "arcane/arcane-beam", global_position,
+		self, direction < 0.0, 1.0, {}, 5) as Node2D
+	if beam:
+		beam.position = Vector2.ZERO
+
+
 func _process(delta: float) -> void:
 	if _done:
 		return

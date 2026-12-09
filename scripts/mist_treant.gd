@@ -52,6 +52,8 @@ func reveal() -> void:
 	revealed = true
 	sprite.modulate = _base_modulate
 	_play(&"idle", true)
+	_fx_loop("nature/leaf-storm", global_position + Vector2(0.0, -40.0),
+		1.6, false, 1.0)
 
 
 ## Hit by the player or a projectile: a treant cannot stay hidden.
@@ -97,6 +99,8 @@ func _ai(delta: float) -> void:
 				velocity.x = 0.0
 				sprite.flip_h = _facing < 0
 				_play(&"spit", true)
+				_fx("nature/vine-whip", global_position + Vector2(0.0, -28.0),
+					_facing < 0, 1.0)
 				return
 
 	_update_probes()
@@ -149,6 +153,36 @@ func _throw_fruit() -> void:
 	parent.add_child(fruit)
 	fruit.global_position = origin
 	fruit.launch(Vector2(vx, vy))
+	_fx_loop("nature/leaf-storm", origin, 1.2, false, 0.9)
+
+
+func _fx(id: String, pos: Vector2, flip := false, fx_scale := 1.0) -> Node2D:
+	if not is_inside_tree():
+		return null
+	var lib := get_node_or_null("/root/FxLib")
+	if lib == null:
+		return null
+	return lib.call(&"play", id, pos, get_parent(), flip, fx_scale, {}, 6) as Node2D
+
+
+## Leaf storm is a loop, so give it a short lifetime with a child Timer.
+func _fx_loop(id: String, pos: Vector2, duration: float, flip := false,
+		fx_scale := 1.0) -> Node2D:
+	if not is_inside_tree():
+		return null
+	var lib := get_node_or_null("/root/FxLib")
+	if lib == null:
+		return null
+	var fx := lib.call(&"loop_effect", id, pos, get_parent(), flip,
+		fx_scale, {}, 5) as Node2D
+	if fx != null and duration > 0.0:
+		var timer := Timer.new()
+		timer.one_shot = true
+		timer.wait_time = duration
+		fx.add_child(timer)
+		timer.timeout.connect(fx.queue_free)
+		timer.start()
+	return fx
 
 
 func _update_probes() -> void:

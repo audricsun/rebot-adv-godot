@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/mutant_archer.gd" id="1_archer"]
-[ext_resource type="SpriteFrames" path="res://resources/firearm_mutant_sprite_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://resources/lpc_mutant_archer_sprite_frames.tres" id="2_frames"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(20, 42)
@@ -23,12 +23,12 @@ shape = SubResource("RectangleShape2D_body")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
-modulate = Color(0.82, 0.72, 0.9, 1)
+scale = Vector2(1.15, 1.15)
 sprite_frames = ExtResource("2_frames")
 animation = &"idle"
 autoplay = "idle"
 centered = true
-offset = Vector2(0, -27)
+offset = Vector2(0, -32)
 
 [node name="Muzzle" type="Marker2D" parent="."]
 position = Vector2(18, -34)

@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/minotaur.gd" id="1_minotaur"]
-[ext_resource type="SpriteFrames" path="res://resources/corpse_sprite_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://resources/lpc_minotaur_sprite_frames.tres" id="2_frames"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(34, 48)
@@ -22,13 +22,12 @@ shape = SubResource("RectangleShape2D_body")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
-modulate = Color(1, 0.72, 0.6, 1)
-scale = Vector2(1.25, 1.25)
+scale = Vector2(1.35, 1.35)
 sprite_frames = ExtResource("2_frames")
 animation = &"idle"
 autoplay = "idle"
 centered = true
-offset = Vector2(0, -36)
+offset = Vector2(0, -32)
 
 [node name="ContactArea" type="Area2D" parent="."]
 collision_layer = 0

@@ -4,12 +4,14 @@ extends Control
 
 const LEVEL := "res://scenes/level_01.tscn"
 const WUYIN := "res://scenes/level_wuyin_forest.tscn"
+const CODEX := "res://scenes/character_codex.tscn"
 const PLAYGROUND := "res://scenes/fx_playground.tscn"
 const DRAGON_ARENA := "res://scenes/boss_arena_dragon.tscn"
 const LORD_ARENA := "res://scenes/boss_arena_lord.tscn"
 
 @onready var start_button: Button = $Buttons/StartButton
 @onready var wuyin_button: Button = $Buttons/WuyinButton
+@onready var codex_button: Button = $Buttons/CodexButton
 @onready var playground_button: Button = $Buttons/PlaygroundButton
 @onready var dragon_button: Button = $Buttons/DragonButton
 @onready var lord_button: Button = $Buttons/LordButton
@@ -23,11 +25,12 @@ var _buttons: Array[Button] = []
 
 func _ready() -> void:
 	_buttons = [start_button, playground_button, dragon_button, lord_button,
-		wuyin_button, quit_button]
+		wuyin_button, codex_button, quit_button]
 	for button in _buttons:
 		button.focus_entered.connect(_on_focus)
 	start_button.pressed.connect(_on_start)
 	wuyin_button.pressed.connect(_on_wuyin)
+	codex_button.pressed.connect(_on_codex)
 	playground_button.pressed.connect(_on_playground)
 	dragon_button.pressed.connect(_on_dragon)
 	lord_button.pressed.connect(_on_lord)
@@ -94,6 +97,11 @@ func _on_start() -> void:
 func _on_wuyin() -> void:
 	Sfx.play("ui_confirm", -6.0)
 	get_tree().change_scene_to_file(WUYIN)
+
+
+func _on_codex() -> void:
+	Sfx.play("ui_confirm", -6.0)
+	get_tree().change_scene_to_file(CODEX)
 
 
 func _on_playground() -> void:

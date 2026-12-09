@@ -15,13 +15,17 @@ Open the folder in Godot 4.7 and press **F5** — you land on the title screen
 ```
 
 **Menu** — `Up`/`Down` (or stick/d-pad) to select, `Enter`/`Space` to confirm,
-`Esc` to quit. **FX PLAYGROUND** opens the effect browser, and **BOSS: DRAGON** /
-**BOSS: LORD** jump straight into the two sealed boss arenas.
+`Esc` to quit. **WUYIN FOREST** opens the second map, **CHARACTER CODEX** shows
+all 18 characters and previews their skills, **FX PLAYGROUND** opens the effect
+browser, and **BOSS: DRAGON** / **BOSS: LORD** jump straight into the two sealed
+boss arenas.
 
-**In game** — `A`/`D` or arrows to move, `Space`/`W`/`Up` to jump (hold for
-height), **jump a second time in the air and keep holding to fire the booster**,
-`J` / gamepad **X** to attack, **`K` / LB** for the shotgun,
-**`U` / RB** for the homing missile, `E` / gamepad **Y** to talk to the scavenger,
+**In game** — `A`/`D` or arrows to move, **double-tap left/right to dash**,
+`Space`/`W`/`Up` to jump (hold for height), **jump a second time in the air and
+keep holding to fire the booster**, `J` / gamepad **X** to attack,
+**`K` / LB** for the shotgun, **`U` / RB** for the homing missile,
+**`I` for the overload blast** (or mount/dismount when next to the Cloud Carp),
+**`H` for a grenade**, `E` / gamepad **Y** to talk to the scavenger,
 **`Esc` to pause**. Gamepad: left stick + A to jump.
 
 The window auto-fits your display: `DisplayFit` picks the largest **integer**
@@ -212,6 +216,7 @@ scenes/
   level_wuyin_forest.tscn      second map with water, fog and 8 regulars
   boss_arena_tree_king.tscn    Tree King arena with floating platforms
   tree_king.tscn               6000 HP / two-phase boss
+  character_codex.tscn         all-character codex + skill effect previews
   level_next_placeholder.tscn  "TO BE CONTINUED" after the boss door
   platform.tscn                solid / one-way slab
 scripts/
@@ -258,6 +263,8 @@ scripts/
   platform.gd / camera_follow.gd / debug_hud.gd / health_hud.gd
 data/character_stats.json      designer stat sheet (source of truth)
 resources/                     SpriteFrames for every sheet
+resources/lpc_*_sprite_frames  adopted LPC concept frames (7 Wuyin units)
+samples/lpc/wuyin-forest/      LPC concept sheets + credits + licences
 assets/character/robot/        hero sheet + previews + import notes
 assets/character/enemies/      crawler/flyer sheets + previews
 assets/character/firearm_mutant/ mutant + marker + glob + docs
@@ -334,6 +341,7 @@ godot --headless --path . --script res://tests/test_creation_stone.gd
 godot --headless --path . --script res://tests/test_zeus_guard.gd
 godot --headless --path . --script res://tests/test_mutant_archer.gd
 godot --headless --path . --script res://tests/test_wuyin_forest.gd
+godot --headless --path . --script res://tests/test_wuyin_completion.gd
 godot --headless --path . --script res://tests/test_wuyin_playthrough.gd
 godot --headless --path . --script res://tests/test_player_mount.gd
 godot --headless --path . --script res://tests/test_fog_water.gd
@@ -414,7 +422,11 @@ ranking in section 9 first if you only have a few minutes.
 
 The second map is a brighter, quieter forest with intermittent fog, a water
 route and a multi-phase boss. Enter it from the main menu's **WUYIN FOREST**
-button.
+button. The seven humanoid units adopt the LPC concept sprites from
+`samples/lpc/wuyin-forest/`; Creation Stone and Cloud Carp keep their
+procedural placeholders. See `THIRD_PARTY.md` for the LPC share-alike licences.
+The main menu's **CHARACTER CODEX** previews every character and lets you click
+each skill to play its pixelfx effect.
 
 - **骨头人 / Skeleton** — 20 HP, 160 defence, rusty blade.
 - **牛头人 / Minotaur** — 200 HP, throws its blood axe for 10.
@@ -439,8 +451,12 @@ Run the focused checks:
 ```bash
 godot --headless --path . --script res://tests/test_wuyin_enemies.gd
 godot --headless --path . --script res://tests/test_wuyin_forest.gd
+godot --headless --path . --script res://tests/test_wuyin_completion.gd
 godot --headless --path . --script res://tests/test_tree_king.gd
 godot --headless --path . --script res://tests/test_boss_arena.gd
+godot --headless --path . --script res://tests/test_character_codex.gd
+godot --headless --path . --script res://tests/test_lpc_samples.gd
+godot --headless --path . --script res://tests/test_fx_library.gd
 ```
 
 ## Next

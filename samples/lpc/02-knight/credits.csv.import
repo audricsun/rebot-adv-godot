@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cff6ag877y4xw"
+
+[deps]
+
+files=["res://samples/lpc/02-knight/credits.notes.translation", "res://samples/lpc/02-knight/credits.authors.translation", "res://samples/lpc/02-knight/credits.licenses.translation", "res://samples/lpc/02-knight/credits.urls.translation"]
+
+source_file="res://samples/lpc/02-knight/credits.csv"
+dest_files=["res://samples/lpc/02-knight/credits.notes.translation", "res://samples/lpc/02-knight/credits.authors.translation", "res://samples/lpc/02-knight/credits.licenses.translation", "res://samples/lpc/02-knight/credits.urls.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

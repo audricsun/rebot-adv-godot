@@ -30,6 +30,7 @@ var _time := 0.0
 var _vy := 0.0
 var _ground_y := 0.0
 var _grounded := true
+var _ripple: Node2D
 
 @onready var sprite: AnimatedSprite2D = get_node_or_null("Sprite") as AnimatedSprite2D
 
@@ -43,6 +44,7 @@ func _ready() -> void:
 	_ground_y = global_position.y
 	_clamp_to_water()
 	_play(&"fly", true)
+	_start_ripples()
 
 
 func _process(delta: float) -> void:
@@ -69,6 +71,7 @@ func mount(player_node: Node2D) -> void:
 	_grounded = true
 	_ground_y = global_position.y
 	_play(&"fly", true)
+	_fx("water/splash", global_position + Vector2(0.0, 4.0), false, 1.0)
 
 
 func dismount() -> void:
@@ -207,3 +210,32 @@ func _play(clip: StringName, force := false) -> void:
 	if force or sprite.animation != clip:
 		if sprite.sprite_frames.has_animation(clip):
 			sprite.play(clip)
+
+
+func _start_ripples() -> void:
+	if not is_inside_tree():
+		return
+	var lib := get_node_or_null("/root/FxLib")
+	if lib == null:
+		return
+	# Parented to the carp so the trail follows it; it is not an Enemy and is
+	# never added to the enemies group.
+	_ripple = lib.call(&"loop_effect", "water/ripples", global_position, self,
+		false, 1.0, {}, -1) as Node2D
+	if _ripple:
+		_ripple.position = Vector2(0.0, 7.0)
+
+
+func _fx(id: String, pos: Vector2, flip := false, fx_scale := 1.0) -> Node2D:
+	if not is_inside_tree():
+		return null
+	var lib := get_node_or_null("/root/FxLib")
+	if lib == null:
+		return null
+	return lib.call(&"play", id, pos, get_parent(), flip, fx_scale, {}, 6) as Node2D
+
+
+func _exit_tree() -> void:
+	if _ripple and is_instance_valid(_ripple):
+		_ripple.queue_free()
+	_ripple = null

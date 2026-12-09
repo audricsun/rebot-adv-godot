@@ -40,6 +40,38 @@ func _initialize() -> void:
 		check(level.get_node_or_null("CreationStone") != null,
 			"level includes the creation stone")
 
+		# --- ambient environment art -------------------------------------
+		var envfx := level.get_node_or_null("EnvironmentFX")
+		check(envfx != null, "level has the ambient EnvironmentFX node")
+		check(envfx != null and envfx.get_script() != null
+			and String(envfx.get_script().resource_path)
+			.ends_with("scripts/wuyin_fx_environment.gd"),
+			"EnvironmentFX uses the shared ambient script")
+		var fxlib := root.get_node_or_null("FxLib")
+		check(fxlib != null, "FxLib autoload is reachable from the level")
+		if fxlib != null:
+			check(int(fxlib.call(&"loaded_count"))
+				== int(fxlib.call(&"effect_count")),
+				"loading the level preloads the whole effect library")
+
+		# --- traversable route --------------------------------------------
+		var bridge := level.get_node_or_null("Platforms/WaterBridge") as Node2D
+		check(bridge != null, "level has a walkable bridge across the water")
+		if bridge != null:
+			var span: Vector2 = bridge.get("size")
+			check(bridge.position.x <= 1200.0
+				and bridge.position.x + span.x >= 1520.0,
+				"the bridge spans the whole water gap")
+
+		var stone := level.get_node_or_null("CreationStone") as Node2D
+		var perch := level.get_node_or_null("Platforms/StonePerchLedge") as Node2D
+		check(perch != null, "level has a ledge beside the creation stone")
+		check(stone != null and perch != null
+			and absf((stone.position.y - 110.0) - perch.position.y) <= 4.0,
+			"the stone grass perch lines up with the side ledge")
+		check(stone != null and stone.position.y < 281.0,
+			"the creation stone clears head height on the walking route")
+
 		var water := get_first_in_group(level, &"water")
 		check(water != null, "level has a water volume")
 

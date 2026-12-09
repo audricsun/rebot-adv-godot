@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cgohu6vtucy4d"
+
+[deps]
+
+files=["res://samples/lpc/wuyin-forest/05-mist-treant/credits.notes.translation", "res://samples/lpc/wuyin-forest/05-mist-treant/credits.authors.translation", "res://samples/lpc/wuyin-forest/05-mist-treant/credits.licenses.translation", "res://samples/lpc/wuyin-forest/05-mist-treant/credits.urls.translation"]
+
+source_file="res://samples/lpc/wuyin-forest/05-mist-treant/credits.csv"
+dest_files=["res://samples/lpc/wuyin-forest/05-mist-treant/credits.notes.translation", "res://samples/lpc/wuyin-forest/05-mist-treant/credits.authors.translation", "res://samples/lpc/wuyin-forest/05-mist-treant/credits.licenses.translation", "res://samples/lpc/wuyin-forest/05-mist-treant/credits.urls.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

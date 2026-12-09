@@ -17,6 +17,7 @@ func _initialize() -> void:
 	check(_has_key(&"interact", KEY_E), "E is bound to interact")
 	check(_has_key(&"skill_shotgun", KEY_K), "K is bound to the shotgun")
 	check(_has_key(&"skill_missile", KEY_U), "U is bound to the missile")
+	check(_has_key(&"grenade", KEY_H), "H is bound to the grenade")
 
 	# --- SpriteFrames resource -------------------------------------------
 	var frames := load("res://resources/player_sprite_frames.tres") as SpriteFrames
@@ -74,6 +75,11 @@ func _initialize() -> void:
 	check(rect != null and rect.size == Vector2(16, 39), "hitbox is 16x39")
 	check(col.position == Vector2(0, -19.5), "hitbox bottom sits on the pivot")
 	check(player.get_node_or_null("AttackArea") != null, "attack area exists")
+	check(player.has_method(&"is_dashing"), "player exposes the dash state")
+	check(player.has_method(&"dash_cooldown_left"), "player exposes dash cooldown")
+	check(player.has_method(&"overload_ready"), "player exposes overload state")
+	check(player.has_method(&"grenade_cooldown_left"), "player exposes grenade cooldown")
+	check(player.has_method(&"jetpack_fx_active"), "player exposes jetpack effect state")
 
 	for i in 90:
 		await physics_frame

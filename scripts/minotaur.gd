@@ -106,6 +106,8 @@ func _ranged_damage() -> int:
 
 func _throw_axe() -> void:
 	throw_count += 1
+	_fx("melee/heavy-cleave", global_position + Vector2(0.0, -28.0),
+		_facing < 0, 1.0)
 	var parent := get_parent()
 	if parent == null:
 		return
@@ -124,6 +126,15 @@ func _throw_axe() -> void:
 	parent.add_child(axe)
 	axe.global_position = global_position + Vector2(11.0 * _facing, -32.0)
 	axe.launch(Vector2(float(_facing) * axe_speed, -axe_lift))
+
+
+func _fx(id: String, pos: Vector2, flip := false, fx_scale := 1.0) -> Node2D:
+	if not is_inside_tree():
+		return null
+	var lib := get_node_or_null("/root/FxLib")
+	if lib == null:
+		return null
+	return lib.call(&"play", id, pos, get_parent(), flip, fx_scale, {}, 6) as Node2D
 
 
 func _update_probes() -> void:

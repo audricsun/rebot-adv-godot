@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dkta25y6mpmbi"
+
+[deps]
+
+files=["res://samples/lpc/wuyin-forest/02-minotaur/credits.notes.translation", "res://samples/lpc/wuyin-forest/02-minotaur/credits.authors.translation", "res://samples/lpc/wuyin-forest/02-minotaur/credits.licenses.translation", "res://samples/lpc/wuyin-forest/02-minotaur/credits.urls.translation"]
+
+source_file="res://samples/lpc/wuyin-forest/02-minotaur/credits.csv"
+dest_files=["res://samples/lpc/wuyin-forest/02-minotaur/credits.notes.translation", "res://samples/lpc/wuyin-forest/02-minotaur/credits.authors.translation", "res://samples/lpc/wuyin-forest/02-minotaur/credits.licenses.translation", "res://samples/lpc/wuyin-forest/02-minotaur/credits.urls.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

@@ -125,6 +125,8 @@ func begin_shield() -> void:
 	damage_reduction = _shield_reduction
 	velocity.x = 0.0
 	_play(&"idle", true)
+	_fx("impacts/shield-block", global_position + Vector2(0.0, -26.0),
+		false, 1.0)
 	# A raised shield means no contact attack either.
 	var contact_area := get_node_or_null("ContactArea") as Area2D
 	if contact_area:
@@ -202,14 +204,51 @@ func _spawn_projectile(damage: int, color: Color, speed: float,
 
 
 func _throw_spear() -> void:
+	_fx("melee/thrust", global_position + Vector2(0.0, -26.0),
+		_facing < 0, 1.0)
 	_spawn_projectile(_ranged_damage(), Color("f2d25c"),
 		projectile_speed, true)
 
 
 func _fire_wave() -> void:
 	wave_count += 1
+	_fx("melee/double-slash", global_position + Vector2(0.0, -26.0),
+		_facing < 0, 1.0)
+	_fx_loop("projectiles/energy-disc",
+		global_position + Vector2(12.0 * _facing, -30.0),
+		0.55, _facing < 0, 0.9)
 	_spawn_projectile(_ranged_damage(), Color("ffe08a"),
 		projectile_speed * 0.82, false)
+
+
+func _fx(id: String, pos: Vector2, flip := false, fx_scale := 1.0) -> Node2D:
+	if not is_inside_tree():
+		return null
+	var lib := get_node_or_null("/root/FxLib")
+	if lib == null:
+		return null
+	return lib.call(&"play", id, pos, get_parent(), flip, fx_scale, {}, 6) as Node2D
+
+
+## Short-lived loop effect: a Timer child frees it after `duration`, so it can
+## never outlive the guard or the scene.
+func _fx_loop(id: String, pos: Vector2, duration: float, flip := false,
+		fx_scale := 1.0) -> Node2D:
+	if not is_inside_tree():
+		return null
+	var lib := get_node_or_null("/root/FxLib")
+	if lib == null:
+		return null
+	var fx := lib.call(&"loop_effect", id, pos, get_parent(), flip,
+		fx_scale, {}, 5) as Node2D
+	if fx != null and duration > 0.0:
+		var timer := Timer.new()
+		timer.one_shot = true
+		timer.wait_time = duration
+		fx.add_child(timer)
+		timer.timeout.connect(fx.queue_free)
+		timer.start()
+	return fx
 
 
 func _update_probes() -> void:
