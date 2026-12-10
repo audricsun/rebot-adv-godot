@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bywd8xfsokax3"
+
+[deps]
+
+files=["res://samples/lpc/01-rifleman/credits.notes.translation", "res://samples/lpc/01-rifleman/credits.authors.translation", "res://samples/lpc/01-rifleman/credits.licenses.translation", "res://samples/lpc/01-rifleman/credits.urls.translation"]
+
+source_file="res://samples/lpc/01-rifleman/credits.csv"
+dest_files=["res://samples/lpc/01-rifleman/credits.notes.translation", "res://samples/lpc/01-rifleman/credits.authors.translation", "res://samples/lpc/01-rifleman/credits.licenses.translation", "res://samples/lpc/01-rifleman/credits.urls.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

@@ -1,0 +1,9 @@
+[gd_resource type="Theme" load_steps=2 format=3]
+
+[sub_resource type="SystemFont" id="SystemFont_cjk"]
+font_names = PackedStringArray("Hiragino Sans GB", "STHeiti", "Microsoft YaHei", "Songti SC", "Arial Unicode MS", "Noto Sans CJK SC")
+font_weight = 400
+
+[resource]
+default_font = SubResource("SystemFont_cjk")
+default_font_size = 8

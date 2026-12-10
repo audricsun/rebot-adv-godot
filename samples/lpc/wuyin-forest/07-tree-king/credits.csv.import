@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://x0y16akyeh1n"
+
+[deps]
+
+files=["res://samples/lpc/wuyin-forest/07-tree-king/credits.notes.translation", "res://samples/lpc/wuyin-forest/07-tree-king/credits.authors.translation", "res://samples/lpc/wuyin-forest/07-tree-king/credits.licenses.translation", "res://samples/lpc/wuyin-forest/07-tree-king/credits.urls.translation"]
+
+source_file="res://samples/lpc/wuyin-forest/07-tree-king/credits.csv"
+dest_files=["res://samples/lpc/wuyin-forest/07-tree-king/credits.notes.translation", "res://samples/lpc/wuyin-forest/07-tree-king/credits.authors.translation", "res://samples/lpc/wuyin-forest/07-tree-king/credits.licenses.translation", "res://samples/lpc/wuyin-forest/07-tree-king/credits.urls.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

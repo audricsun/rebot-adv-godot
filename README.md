@@ -15,13 +15,17 @@ Open the folder in Godot 4.7 and press **F5** — you land on the title screen
 ```
 
 **Menu** — `Up`/`Down` (or stick/d-pad) to select, `Enter`/`Space` to confirm,
-`Esc` to quit. **FX PLAYGROUND** opens the effect browser, and **BOSS: DRAGON** /
-**BOSS: LORD** jump straight into the two sealed boss arenas.
+`Esc` to quit. **WUYIN FOREST** opens the second map, **CHARACTER CODEX** shows
+all 18 characters and previews their skills, **FX PLAYGROUND** opens the effect
+browser, and **BOSS: DRAGON** / **BOSS: LORD** jump straight into the two sealed
+boss arenas.
 
-**In game** — `A`/`D` or arrows to move, `Space`/`W`/`Up` to jump (hold for
-height), **jump a second time in the air and keep holding to fire the booster**,
-`J` / gamepad **X** to attack, **`K` / LB** for the shotgun,
-**`U` / RB** for the homing missile, `E` / gamepad **Y** to talk to the scavenger,
+**In game** — `A`/`D` or arrows to move, **double-tap left/right to dash**,
+`Space`/`W`/`Up` to jump (hold for height), **jump a second time in the air and
+keep holding to fire the booster**, `J` / gamepad **X** to attack,
+**`K` / LB** for the shotgun, **`U` / RB** for the homing missile,
+**`I` for the overload blast** (or mount/dismount when next to the Cloud Carp),
+**`H` for a grenade**, `E` / gamepad **Y** to talk to the scavenger,
 **`Esc` to pause**. Gamepad: left stick + A to jump.
 
 The window auto-fits your display: `DisplayFit` picks the largest **integer**
@@ -57,11 +61,13 @@ the level.
   `F` flip, `R` replay.
 - **Display** — 448×252 canvas (~70% world scale) with integer auto-fit to the
   monitor and centring; UI and gameplay share the same crisp scale.
-- **pixelfx effects** — vendored MIT library (`addons/pixelfx`, 244 effects).
-  The combat effects (shotgun muzzle, hit spark, impact poof) are baked once at
-  dev time into `assets/fx/baked/` by `tools/bake_fx.gd`; combat plays plain
-  sprite sheets, so there is no runtime bake and no first-hit hitch. The FX
-  playground still runs the live library.
+- **pixelfx effects** — vendored MIT library (`addons/pixelfx`, 244 effects)
+  plus three project-authored attacks in `addons/pixelfx/fx/custom/`.
+  Every gameplay effect used by the player, Wuyin enemies, Boss and environment
+  is baked once at dev time into `assets/fx/baked/` by `tools/bake_fx.gd`;
+  `FxLib` plays those sprite sheets first, so there is no runtime bake and no
+  first-use hitch. The FX playground and rare unbaked codex previews still use
+  the live library.
 - **Player** (`scripts/player.gd`) — acceleration/friction, coyote time, jump
   buffering, variable jump height, landing squash, pit respawn, and a
   **double-jump booster** that burns fuel while jump is held and refills 3 s
@@ -209,6 +215,11 @@ scenes/
   boss_arena.tscn              reusable sealed boss room + locked camera
   boss_arena_dragon.tscn       dragon arena instance
   boss_arena_lord.tscn         lord arena instance
+  level_wuyin_forest.tscn      second map with water, fog and 8 regulars
+  boss_arena_tree_king.tscn    Tree King arena with floating platforms
+  tree_king.tscn               6000 HP / two-phase boss
+  character_codex.tscn         all-character codex + skill effect previews
+  level_next_placeholder.tscn  "TO BE CONTINUED" after the boss door
   platform.tscn                solid / one-way slab
 scripts/
   main_menu.gd                 title screen wiring + title pulse
@@ -237,12 +248,25 @@ scripts/
   corpse.gd                    shambler + acid spit
   corrosive_dragon.gd          hover / dive / acid-fan mini-boss
   binding_lord.gd              boss state machine + Hammer Strike / Corpse Summon
+  skeleton.gd / minotaur.gd    Wuyin basic + axe-throwing brute
+  zeus_guard.gd                spear shield / blade wave variants
+  mist_treant.gd               camo treant + fruit
+  mutant_archer.gd             3-second red-line aim
+  cloud_carp.gd                water-only rideable mount
+  creation_stone.gd            invulnerable fruit / heal point
+  tree_king.gd                 two-phase boss + 5 skills
+  simple_projectile.gd         shared axe/spear/wave/fruit/arrow projectile
+  tree_king_*.gd               light wave / bomb / root spike / black claw
+  fog_layer.gd / water_zone.gd forest fog and water volumes
+  scene_door.gd                interactable portal
   boss_arena.gd                arena wiring, victory flow, boss spawn
   boss_hud.gd                  boss HP + defence bar
   combat.gd                    hit-stop, shake, sparks (autoload)
   platform.gd / camera_follow.gd / debug_hud.gd / health_hud.gd
 data/character_stats.json      designer stat sheet (source of truth)
 resources/                     SpriteFrames for every sheet
+resources/lpc_*_sprite_frames  adopted LPC concept frames (7 Wuyin units)
+samples/lpc/wuyin-forest/      LPC concept sheets + credits + licences
 assets/character/robot/        hero sheet + previews + import notes
 assets/character/enemies/      crawler/flyer sheets + previews
 assets/character/firearm_mutant/ mutant + marker + glob + docs
@@ -312,6 +336,30 @@ godot --headless --path . --script res://tests/test_lord_skills.gd
 # arenas: inherited scenes, locked camera, boss HUD, victory banner
 godot --headless --path . --script res://tests/test_boss_arena.gd
 
+# 雾隐森林: regular roster, mounts, creation stone, archer, guards
+godot --headless --path . --script res://tests/test_wuyin_enemies.gd
+godot --headless --path . --script res://tests/test_cloud_carp.gd
+godot --headless --path . --script res://tests/test_creation_stone.gd
+godot --headless --path . --script res://tests/test_zeus_guard.gd
+godot --headless --path . --script res://tests/test_mutant_archer.gd
+godot --headless --path . --script res://tests/test_wuyin_forest.gd
+godot --headless --path . --script res://tests/test_wuyin_completion.gd
+godot --headless --path . --script res://tests/test_wuyin_playthrough.gd
+godot --headless --path . --script res://tests/test_player_mount.gd
+godot --headless --path . --script res://tests/test_fog_water.gd
+godot --headless --path . --script res://tests/test_character_codex.gd
+godot --headless --path . --script res://tests/test_lpc_samples.gd
+godot --headless --path . --script res://tests/test_custom_art.gd
+godot --headless --path . --script res://tests/test_skeleton_rig.gd
+godot --headless --path . --script res://tests/test_fx_library.gd
+godot --headless --path . --script res://tests/test_custom_fx.gd
+godot --headless --path . --script res://tests/test_fx_environment.gd
+godot --headless --path . --script res://tests/test_effect_ids.gd
+
+# Tree King: 6000 HP, 30 defence, phase 2, 5 skills, victory door
+godot --headless --path . --script res://tests/test_tree_king.gd
+godot --headless --path . --script res://tests/test_tree_king_playthrough.gd
+
 # skills: 7-shell magazine + auto reload, 3 missile pods, homing + splash
 godot --headless --path . --script res://tests/test_skills.gd
 
@@ -379,6 +427,52 @@ is in `docs/pixelfx-catalog.md`. Keep its LICENSE/NOTICE with the build.
 When you have time, fill in `docs/future-plans-questionnaire.md` — vision, run
 structure, combat, art/audio, platforms, production and priorities. Answer the
 ranking in section 9 first if you only have a few minutes.
+
+## 雾隐森林 / Mist-Hidden Forest
+
+The second map is a brighter, quieter forest with intermittent fog, a water
+route and a multi-phase boss. Enter it from the main menu's **WUYIN FOREST**
+button. Skeleton, Minotaur, the two Zeus Guards and Mutant Archer use the LPC
+concept sprites from `samples/lpc/wuyin-forest/`; Mist Treant, Cloud Carp and
+Creation Stone use the project's own procedural art, and Tree King uses
+keyframes extracted from the supplied concept video. See
+`THIRD_PARTY.md` for the LPC share-alike licences. The main menu's
+**CHARACTER CODEX** previews every character and lets you click each skill to
+play its pixelfx effect.
+
+- **骨头人 / Skeleton** — 20 HP, 160 defence, rusty blade.
+- **牛头人 / Minotaur** — 200 HP, throws its blood axe for 10.
+- **宙斯护卫·枪 / Spear Guard** — shield reduces damage by 80% and stops it
+  attacking; hurls a returning spear for 20.
+- **宙斯护卫·刀 / Blade Guard** — always takes 20% less damage; fires a
+  30-damage sword wave.
+- **创世石 / Creation Stone** — invulnerable floating rock. Fruit deals 20% max
+  HP and instantly kills normal/elite monsters; sit in the grass on top to heal
+  1 HP/s (not invulnerable).
+- **雾影树人 / Mist Treant** — disguises as a tree, reveals when you get close
+  or hit it.
+- **穿云鲤 / Cloud Carp** — water-only mount. Press `I` nearby to ride.
+- **变异弓手 / Mutant Archer** — aims for 3 seconds and paints a red line;
+  step off the line to dodge.
+- **树人之王 / Tree King** — 6000 HP, 30 defence, two phases. Light Wave 130,
+  Claw 10, Bombs 40, Root Spikes 60 after a 3-second tell, and a phase-two
+  Black Claw for 100. Defeat it to open the door to the next (placeholder) map.
+
+Run the focused checks:
+
+```bash
+godot --headless --path . --script res://tests/test_wuyin_enemies.gd
+godot --headless --path . --script res://tests/test_wuyin_forest.gd
+godot --headless --path . --script res://tests/test_wuyin_completion.gd
+godot --headless --path . --script res://tests/test_tree_king.gd
+godot --headless --path . --script res://tests/test_boss_arena.gd
+godot --headless --path . --script res://tests/test_character_codex.gd
+godot --headless --path . --script res://tests/test_lpc_samples.gd
+godot --headless --path . --script res://tests/test_custom_art.gd
+godot --headless --path . --script res://tests/test_skeleton_rig.gd
+godot --headless --path . --script res://tests/test_fx_library.gd
+godot --headless --path . --script res://tests/test_custom_fx.gd
+```
 
 ## Next
 

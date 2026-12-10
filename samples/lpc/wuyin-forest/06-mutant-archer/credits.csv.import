@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cjk8qnyu5j4ip"
+
+[deps]
+
+files=["res://samples/lpc/wuyin-forest/06-mutant-archer/credits.notes.translation", "res://samples/lpc/wuyin-forest/06-mutant-archer/credits.authors.translation", "res://samples/lpc/wuyin-forest/06-mutant-archer/credits.licenses.translation", "res://samples/lpc/wuyin-forest/06-mutant-archer/credits.urls.translation"]
+
+source_file="res://samples/lpc/wuyin-forest/06-mutant-archer/credits.csv"
+dest_files=["res://samples/lpc/wuyin-forest/06-mutant-archer/credits.notes.translation", "res://samples/lpc/wuyin-forest/06-mutant-archer/credits.authors.translation", "res://samples/lpc/wuyin-forest/06-mutant-archer/credits.licenses.translation", "res://samples/lpc/wuyin-forest/06-mutant-archer/credits.urls.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

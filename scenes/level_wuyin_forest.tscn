@@ -1,0 +1,217 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/backdrop_level01.png" id="1_backdrop"]
+[ext_resource type="PackedScene" path="res://scenes/platform.tscn" id="2_platform"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/skeleton.tscn" id="4_skeleton"]
+[ext_resource type="PackedScene" path="res://scenes/minotaur.tscn" id="5_minotaur"]
+[ext_resource type="PackedScene" path="res://scenes/zeus_guard_spear.tscn" id="6_zeus_spear"]
+[ext_resource type="PackedScene" path="res://scenes/zeus_guard_blade.tscn" id="7_zeus_blade"]
+[ext_resource type="PackedScene" path="res://scenes/mist_treant.tscn" id="8_treant"]
+[ext_resource type="PackedScene" path="res://scenes/mutant_archer.tscn" id="9_archer"]
+[ext_resource type="PackedScene" path="res://scenes/cloud_carp.tscn" id="10_carp"]
+[ext_resource type="PackedScene" path="res://scenes/creation_stone.tscn" id="11_stone"]
+[ext_resource type="PackedScene" path="res://scenes/scene_door.tscn" id="12_door"]
+[ext_resource type="Script" path="res://scripts/camera_follow.gd" id="13_camera"]
+[ext_resource type="Script" path="res://scripts/debug_hud.gd" id="14_hud"]
+[ext_resource type="Script" path="res://scripts/health_hud.gd" id="15_health"]
+[ext_resource type="Script" path="res://scripts/fps_label.gd" id="16_fps"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="17_pause"]
+[ext_resource type="Script" path="res://scripts/fog_layer.gd" id="18_fog"]
+[ext_resource type="Script" path="res://scripts/water_zone.gd" id="19_water"]
+[ext_resource type="PackedScene" path="res://scenes/player_hud.tscn" id="20_hud"]
+[ext_resource type="Script" path="res://scripts/wuyin_fx_environment.gd" id="21_envfx"]
+
+[node name="LevelWuyinForest" type="Node2D"]
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+position = Vector2(1200, 180)
+scale = Vector2(2, 2)
+modulate = Color(0.55, 0.82, 0.66, 1)
+texture = ExtResource("1_backdrop")
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="GroundA" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(0, 320)
+size = Vector2(620, 40)
+
+[node name="GroundB" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(620, 320)
+size = Vector2(580, 40)
+
+[node name="GroundC" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(1520, 320)
+size = Vector2(880, 40)
+
+[node name="Ledge1" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(280, 270)
+size = Vector2(90, 12)
+one_way = true
+
+[node name="Ledge2" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(500, 226)
+size = Vector2(80, 12)
+one_way = true
+
+[node name="Ledge3" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(760, 270)
+size = Vector2(90, 12)
+one_way = true
+
+[node name="Ledge4" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(980, 220)
+size = Vector2(100, 12)
+one_way = true
+
+[node name="WaterLedgeL" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(1120, 272)
+size = Vector2(70, 12)
+one_way = true
+
+[node name="WaterLedgeC" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(1210, 224)
+size = Vector2(70, 12)
+one_way = true
+
+[node name="WaterLedgeR" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(1300, 176)
+size = Vector2(70, 12)
+one_way = true
+
+[node name="StonePerchLedge" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(1380, 140)
+size = Vector2(70, 12)
+one_way = true
+
+[node name="WaterBridge" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(1200, 320)
+size = Vector2(320, 24)
+z_index = 1
+
+[node name="Ledge5" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(1640, 270)
+size = Vector2(90, 12)
+one_way = true
+
+[node name="Ledge6" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(1840, 226)
+size = Vector2(100, 12)
+one_way = true
+
+[node name="Ledge7" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(2040, 270)
+size = Vector2(90, 12)
+one_way = true
+
+[node name="Ledge8" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(2210, 220)
+size = Vector2(110, 12)
+one_way = true
+
+[node name="Wall" parent="Platforms" instance=ExtResource("2_platform")]
+position = Vector2(2390, 150)
+size = Vector2(10, 170)
+
+[node name="Water" type="Area2D" parent="."]
+position = Vector2(1200, 286)
+script = ExtResource("19_water")
+size = Vector2(320, 74)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(60, 320)
+z_index = 1
+
+[node name="CreationStone" parent="." instance=ExtResource("11_stone")]
+position = Vector2(1500, 250)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Skeleton1" parent="Enemies" instance=ExtResource("4_skeleton")]
+position = Vector2(250, 320)
+
+[node name="Skeleton2" parent="Enemies" instance=ExtResource("4_skeleton")]
+position = Vector2(700, 320)
+
+[node name="MistTreant1" parent="Enemies" instance=ExtResource("8_treant")]
+position = Vector2(420, 320)
+
+[node name="Minotaur1" parent="Enemies" instance=ExtResource("5_minotaur")]
+position = Vector2(950, 320)
+
+[node name="ZeusSpear1" parent="Enemies" instance=ExtResource("6_zeus_spear")]
+position = Vector2(1650, 320)
+
+[node name="ZeusBlade1" parent="Enemies" instance=ExtResource("7_zeus_blade")]
+position = Vector2(1950, 320)
+
+[node name="MutantArcher1" parent="Enemies" instance=ExtResource("9_archer")]
+position = Vector2(1855, 226)
+
+[node name="CloudCarp" parent="." instance=ExtResource("10_carp")]
+position = Vector2(1360, 308)
+
+[node name="BossDoor" parent="." instance=ExtResource("12_door")]
+position = Vector2(2330, 320)
+target_scene = "res://scenes/boss_arena_tree_king.tscn"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(224, 234)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+limit_left = 0
+limit_top = 0
+limit_right = 2400
+limit_bottom = 360
+limit_smoothed = true
+script = ExtResource("13_camera")
+target_path = NodePath("../Player")
+
+[node name="EnvironmentFX" type="Node2D" parent="."]
+script = ExtResource("21_envfx")
+
+[node name="Fog" type="CanvasLayer" parent="."]
+script = ExtResource("18_fog")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("14_hud")
+player_path = NodePath("../Player")
+
+[node name="Health" type="Control" parent="HUD"]
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 53.0
+offset_bottom = 16.0
+mouse_filter = 2
+script = ExtResource("15_health")
+player_path = NodePath("../../Player")
+
+[node name="PlayerHUD" parent="HUD" instance=ExtResource("20_hud")]
+player_path = NodePath("../../Player")
+
+[node name="Label" type="Label" parent="HUD"]
+offset_left = 44.0
+offset_top = 3.0
+offset_right = 180.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0.45, 0.7, 0.88, 0.7)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 6
+text = "idle  +0 +0"
+
+[node name="FPS" type="Label" parent="HUD"]
+offset_left = 360.0
+offset_top = 4.0
+offset_right = 444.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(0.45, 0.7, 0.88, 0.8)
+theme_override_font_sizes/font_size = 6
+text = "FPS"
+horizontal_alignment = 2
+script = ExtResource("16_fps")
+
+[node name="PauseMenu" parent="." instance=ExtResource("17_pause")]

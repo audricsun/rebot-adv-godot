@@ -7,6 +7,11 @@ extends Node2D
 
 @export var boss_scene: PackedScene
 @export var return_scene := "res://scenes/main_menu.tscn"
+## When true, a cleared arena spawns `door_scene` instead of returning to the
+## menu, and the victory banner stays up so the player can walk through it.
+@export var spawn_door := false
+@export var door_scene: PackedScene
+@export var door_position := Vector2(224, 200)
 
 @onready var boss_slot: Node2D = $BossSlot
 @onready var boss_hud: Control = $HUD/BossHP
@@ -57,5 +62,16 @@ func _on_boss_died() -> void:
 	victory.text = "BOSS DEFEATED"
 	victory.visible = true
 	Sfx.play("explosion", -4.0)
+	if spawn_door and door_scene != null:
+		_spawn_victory_door()
+		return
 	await get_tree().create_timer(2.5).timeout
 	get_tree().change_scene_to_file(return_scene)
+
+
+func _spawn_victory_door() -> void:
+	var door := door_scene.instantiate() as Node2D
+	if door == null:
+		return
+	add_child(door)
+	door.position = door_position

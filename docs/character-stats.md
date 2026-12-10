@@ -1,6 +1,7 @@
 # Character stats — Abyss Dungeon
 
-Source: designer-supplied **深渊地牢 怪物属性参数表** (pasted 2026-12-08).
+Source: designer-supplied **深渊地牢 怪物属性参数表** (pasted 2026-12-08),
+plus the 雾隐森林 roster dictated on 2026-12-09.
 Machine-readable copy: [`data/character_stats.json`](../data/character_stats.json).
 
 | 名称 | Name | Role | 近战 | 防御 | 远程 | 速度 | 血量 | 备注 |
@@ -14,6 +15,15 @@ Machine-readable copy: [`data/character_stats.json`](../data/character_stats.jso
 | 腐尸 | Rotting Corpse | enemy | 10 | 0 | 10 | 10 | 30 | **new** |
 | 腐蚀之龙 | Corrosive Dragon | mini-boss | 100 | 400 | 50 | 40 | 400 | **new**; defence disappears once depleted |
 | 禁锢之主 | Lord of Binding | boss | 180 | 1000 | 100 | 25 | 4000 | **new**; defence disappears once depleted |
+| 骨头人 | Skeleton | enemy | 20 | 160 | 0 | 20 | 20 | 雾隐森林; defence permanent once broken |
+| 牛头人 | Minotaur | enemy | 50 | 100 | 10 | 20 | 200 | 雾隐森林; defence provisional |
+| 宙斯护卫·枪 | Zeus Guard (Spear) | enemy | 30 | 0 | 20 | 20 | 260 | shield: takes 80% less, cannot attack |
+| 宙斯护卫·刀 | Zeus Guard (Blades) | enemy | 60 | 0 | 30 | 20 | 200 | always takes 20% less |
+| 创世石 | Creation Stone | scene | 0 | 0 | 0 | 0 | ∞ | invulnerable; fruit / heal point |
+| 雾影树人 | Mist Treant | enemy | 20 | 0 | 10 | 20 | 100 | disguises as a tree |
+| 穿云鲤 | Cloud Carp | mount | 1 | 0 | 0 | 20 | 50 | water-only mount; HP provisional |
+| 变异弓手 | Mutant Archer | enemy | 10 | 0 | 30 | 30 | 100 | 3 s red-line aim |
+| 树人之王 | Tree King | boss | 10 | 30 | 130 | 25 | 6000 | 雾隐森林 boss; 2 phases |
 
 ## Appearance — 样貌特点
 
@@ -79,6 +89,41 @@ contact, hit or explosion, exactly as supplied by the designer.
 | 激光眼 | Laser Eye | 50 | Pick several random positions on the map and fire lasers from the eye; laser contact 50. |
 | 血色光球 | Blood Orb | 100 | The eye enlarges and fires a red orb; orb explosion 100. |
 
+## 雾隐森林 / Mist-Hidden Forest
+
+### Appearance — 样貌特点
+
+- **骨头人 / Skeleton** — 一具骷髅，手持一把生锈的铁刀。
+- **牛头人 / Minotaur** — 牛头人身，穿粗糙铠甲，黑色裤子系红色腰带，手持一把沾血的大斧。
+- **宙斯护卫·枪 / Zeus Guard (Spear)** — 步行骑士，镶金铠甲，十字架披风；一手大盾（金色十字架），一手金头长枪，戴西式骑士头盔，不露脸。
+- **宙斯护卫·刀 / Zeus Guard (Blades)** — 同款铠甲，肌肉更明显，双手各持一把镶金大宝剑。
+- **创世石 / Creation Stone** — 一块漂浮在场景中的巨大石头，顶部有草丛；不主动攻击。
+- **雾影树人 / Mist Treant** — 黑色树枝，只能看见两只黄色眼睛；不攻击时像一棵普通树。
+- **穿云鲤 / Cloud Carp** — 吉祥的鲤鱼，鳍和尾巴由云构成，红色眼睛；只能在水里移动。
+- **变异弓手 / Mutant Archer** — 破破烂烂的衣服，看不见脸；生锈的铁弓，黑色破烂披风。
+- **树人之王 / Tree King** — 约 5 个玩家高的巨树，后背长满草叶，尾巴像树；一只手是钢铁大炮，另一只是木质尖爪；地包天、黄眼，胸口有树根漩涡。
+
+### Boss skills — 树人之王
+
+| 技能 | Skill | Damage | Effect |
+|---|---|---:|---|
+| 光波 | Light Wave | 130 | Crouches at one end and fires a low horizontal wave; jump onto a floating platform to avoid it. |
+| 爪击 | Claw Grab | 10 | Short-range wooden claw strike. |
+| 炸弹 | Bomb Spit | 40 | Spits bombs that land at random spots and explode. |
+| 树根突刺 | Root Spikes | 60 | Four holes open, then after 3 seconds giant roots thrust upward. |
+| 黑爪 | Black Claw | 100 | Phase 2 only: the chest vortex opens and a huge black claw grabs at the arena. |
+
+### 雾隐森林 rules
+
+- **骨头人**、**牛头人** use a depletable defence pool; broken defence is permanent.
+- **宙斯护卫·枪** has no pool: while its shield is up it cannot attack and takes 80% less damage.
+- **宙斯护卫·刀** has no pool: it always takes 20% less damage.
+- **创世石** is invulnerable. Its fruit deals 20% max HP to the player, instantly kills normal/elite monsters, and the player can sit on top to heal 1 HP/s without becoming invulnerable.
+- **雾影树人** reveals when the player is close or it is hit.
+- **穿云鲤** is a water-only mount; press `I` nearby to ride, and it cannot leave water.
+- **变异弓手** locks a line for 3 seconds; stepping off the red line avoids the arrow.
+- **树人之王** enters phase 2 at 50% HP and unlocks Black Claw.
+
 ## How the engine maps the sheet
 
 Implemented by `CharacterStats` (`scripts/character_stats.gd`, autoload) and
@@ -95,3 +140,11 @@ Implemented by `CharacterStats` (`scripts/character_stats.gd`, autoload) and
   stays flagged in `data/character_stats.json`. Please confirm the intended HP.
 - **拾荒者 (Scavenger)** is non-combat with infinite health; its gem-for-food
   healing shop is still a planned feature (see README "Next").
+- **百分比减伤** is stored as `damage_reduction` (blade guard 0.2) or
+  `shield_damage_reduction` (spear guard 0.8). It is applied before the
+  depletable defence pool and is separate from `DefensePool`.
+- **无敌场景单位** uses `invulnerable: true` (Creation Stone): it can be hit
+  and plays feedback, but never loses health.
+- **Boss 阶段** uses `phase_threshold` (Tree King 0.5). Skill rows also carry
+  `phase: 2` for abilities that only unlock in the second phase.
+- **坐骑** uses `role: "mount"`; the Cloud Carp is not in the `enemies` group.

@@ -53,15 +53,15 @@ func _initialize() -> void:
 		settings.set_music_db(-12.0)
 
 	var hud := level.get_node_or_null("HUD")
-	check(hud != null and hud.get_node_or_null("Shotgun") != null,
-		"shotgun cooldown label exists")
+	check(hud != null and hud.get_node_or_null("PlayerHUD") != null,
+		"player booster/ammo HUD exists")
 	check(hud != null and hud.get_node_or_null("FPS") != null,
 		"FPS indicator exists")
-	check(hud != null and hud.get_node_or_null("Missile") != null,
-		"missile cooldown label exists")
 	var player = level.get_node_or_null("Player")
 	check(player != null and player.has_method(&"shotgun_cooldown_left"),
 		"player exposes shotgun cooldown")
+	check(player != null and player.has_method(&"booster_fuel_ratio"),
+		"player exposes booster fuel")
 
 	finish()
 

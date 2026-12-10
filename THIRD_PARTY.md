@@ -24,3 +24,23 @@ Combat effects are baked once at dev time by `tools/bake_fx.gd` (which uses the
 addon's `Baker`), so the game never bakes during play. The FX playground runs the
 live `PixelFx2D` library. The library is MIT; the notices above must travel with
 the build.
+
+## LPC concept sprites (雾隐森林)
+
+- **Source**: [Universal-LPC-Spritesheet-Character-Generator](https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator)
+- **Samples**: `samples/lpc/wuyin-forest/` (7 units, exported 2026-12-09)
+- **Generator state**: `characters.json`, per-unit `selections.json`
+- **Licences**: per-layer credits are in each unit's `credits.txt` /
+  `credits.csv`. The set is predominantly **CC-BY-SA 3.0** and **GPL 3.0**;
+  the Troll head layer is **CC-BY 3.0**. See
+  `samples/lpc/wuyin-forest/license-summary.txt` and
+  `samples/lpc/wuyin-forest/README.md`.
+- **Used by**: skeleton, minotaur, Zeus Guard (spear/blade) and Mutant Archer,
+  via `resources/lpc_*_sprite_frames.tres`.
+- **Not covered**: Creation Stone, Cloud Carp, Mist Treant and Tree King;
+  they use the project's own procedural art.
+- **Important**: derivative art distributed with the game must comply with
+  the share-alike terms of the LPC layers. These samples are concept/placeholder
+  art, not a licence-free replacement for the project's own palette.
+- **Credits**: `samples/lpc/wuyin-forest/0x-*/credits.txt` and
+  `samples/lpc/NOTICE.md`.

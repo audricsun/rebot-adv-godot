@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c1og8iv3uwwbo"
+
+[deps]
+
+files=["res://samples/lpc/04-brute/credits.notes.translation", "res://samples/lpc/04-brute/credits.authors.translation", "res://samples/lpc/04-brute/credits.licenses.translation", "res://samples/lpc/04-brute/credits.urls.translation"]
+
+source_file="res://samples/lpc/04-brute/credits.csv"
+dest_files=["res://samples/lpc/04-brute/credits.notes.translation", "res://samples/lpc/04-brute/credits.authors.translation", "res://samples/lpc/04-brute/credits.licenses.translation", "res://samples/lpc/04-brute/credits.urls.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
