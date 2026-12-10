@@ -7,14 +7,15 @@
 ## 1. 加载与播放
 
 - `FxLib`（`scripts/fx_library.gd`，autoload）负责访问 244 个效果。
-- 进入雾隐森林或树人之王竞技场时，`scripts/wuyin_fx_environment.gd`
-  会调用：
-  - `FxLib.preload_all()`：一次性加载全部 244 个效果脚本；
-  - 生成环境循环效果。
-- `warm_frames` 是可选的帧烘焙开关，默认关闭：实测把全部短效果烘焙到
-  `PixelFx2D` 缓存需要数十秒，会拖慢场景加载。需要零首次释放卡顿时，
-  可只对少量高频效果调用 `FxLib.warm_effect()`；`PixelFx2D` 本身会在首次
-  播放后缓存该效果。
+- **游戏内会出现的战斗/环境效果已经在开发期烘焙成 PNG 序列**：
+  - 生成工具：`tools/bake_fx.gd`；
+  - 输出：`assets/fx/baked/*.png` + `scripts/baked_fx_data.gd`；
+  - `FxLib.play()` / `loop_effect()` 优先走 `Combat.baked_fx()`，运行时不再
+    逐帧模拟，也不会在第一次释放技能时卡顿。
+- 进入场景时仍调用 `FxLib.preload_all()` 加载全部 244 个效果脚本；
+  环境循环只保留镜头附近的实例（`wuyin_fx_environment.gd` 做距离裁剪）。
+- `warm_frames` 只用于尚未离线烘焙的效果（例如图鉴里临时点开的冷门效果），
+  默认关闭。
 - 单次效果：`FxLib.play(id, pos, parent, flip, scale, options, z)`。
 - 循环效果：`FxLib.loop_effect(...)`，由调用方负责释放。
 - 所有调用都通过 `get_node_or_null("/root/FxLib")` 保护，测试环境缺少

@@ -62,10 +62,11 @@ the level.
 - **Display** — 448×252 canvas (~70% world scale) with integer auto-fit to the
   monitor and centring; UI and gameplay share the same crisp scale.
 - **pixelfx effects** — vendored MIT library (`addons/pixelfx`, 244 effects).
-  The combat effects (shotgun muzzle, hit spark, impact poof) are baked once at
-  dev time into `assets/fx/baked/` by `tools/bake_fx.gd`; combat plays plain
-  sprite sheets, so there is no runtime bake and no first-hit hitch. The FX
-  playground still runs the live library.
+  Every gameplay effect used by the player, Wuyin enemies, Boss and environment
+  is baked once at dev time into `assets/fx/baked/` by `tools/bake_fx.gd`;
+  `FxLib` plays those sprite sheets first, so there is no runtime bake and no
+  first-use hitch. The FX playground and rare unbaked codex previews still use
+  the live library.
 - **Player** (`scripts/player.gd`) — acceleration/friction, coyote time, jump
   buffering, variable jump height, landing squash, pit respawn, and a
   **double-jump booster** that burns fuel while jump is held and refills 3 s

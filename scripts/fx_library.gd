@@ -8,8 +8,48 @@ extends Node
 ## short effects used by a level, avoiding the first-play bake hitch.
 
 const Registry := preload("res://addons/pixelfx/fx/registry.gd")
+
+## Effects that can be triggered during a run. The loading screen bakes capped
+## frame tracks for these once, so gameplay never pays the first-play cost.
+const GAMEPLAY_FX := [
+	"spawn/respawn-beam",
+	"moves/dash-strike",
+	"lightning/charge-up",
+	"lightning/thunderclap",
+	"explosions/grenade",
+	"scifi/jetpack",
+	"projectiles/muzzle-shotgun",
+	"projectiles/homing-missile",
+	"melee/sword-slash",
+	"melee/heavy-cleave",
+	"projectiles/cannonball",
+	"impacts/shield-block",
+	"melee/thrust",
+	"melee/double-slash",
+	"projectiles/energy-disc",
+	"nature/leaf-storm",
+	"nature/vine-whip",
+	"moves/arrow-shot",
+	"projectiles/arrow",
+	"water/ripples",
+	"water/splash",
+	"holy/heal",
+	"shadow/dark-explosion",
+	"arcane/arcane-beam",
+	"melee/claw-swipe",
+	"nature/earth-spike",
+	"shadow/grasping-hands",
+	"explosions/big-explosion",
+	"spawn/shatter-death",
+	"weather/fog",
+	"weather/fireflies",
+	"weather/falling-leaves",
+	"fire/campfire",
+	"fire/torch",
+]
 const PixelFx2DNode := preload("res://addons/pixelfx/nodes/pixel_fx_2d.gd")
 const Baker := preload("res://addons/pixelfx/bake/baker.gd")
+const BakedData := preload("res://scripts/baked_fx_data.gd")
 
 var _scripts: Dictionary = {}
 var _loaded_all := false
@@ -60,6 +100,24 @@ func _spawn(id: String, pos: Vector2, parent: Node, flip: bool,
 		z: int) -> Node2D:
 	if id.is_empty():
 		return null
+	var host: Node = parent
+	if host == null:
+		host = get_tree().current_scene
+	if host == null:
+		host = self
+
+	# Offline-baked sheets are the fast path: no CPU simulation or first-play
+	# baking during the run. The tool is tools/bake_fx.gd.
+	if BakedData.FX.has(id) and options.is_empty():
+		var combat := get_node_or_null("/root/Combat")
+		if combat != null:
+			var baked = combat.call(&"baked_fx", id, pos, flip, host,
+				1.0, fx_scale)
+			if baked != null:
+				baked.z_index = z
+				return baked as Node2D
+
+	# Fallback for effects that have not been baked yet (codex previews, etc.).
 	var fx = PixelFx2DNode.new()
 	fx.effect = id
 	fx.flip = flip
@@ -67,11 +125,6 @@ func _spawn(id: String, pos: Vector2, parent: Node, flip: bool,
 	fx.options = options
 	fx.free_when_done = free_when_done
 	fx.z_index = z
-	var host: Node = parent
-	if host == null:
-		host = get_tree().current_scene
-	if host == null:
-		host = self
 	host.add_child(fx)
 	fx.global_position = pos
 	return fx
@@ -79,7 +132,8 @@ func _spawn(id: String, pos: Vector2, parent: Node, flip: bool,
 
 ## Bake every frame of a short one-shot effect and store it in PixelFx2D's
 ## shared cache. Long loops are skipped by the caller's curated list.
-func warm_effect(id: String, flip := false, options: Dictionary = {}) -> bool:
+func warm_effect(id: String, flip := false, options: Dictionary = {},
+		max_frames := 0) -> bool:
 	if not _scripts.has(id):
 		preload_all()
 	var script: Script = _scripts.get(id) as Script
@@ -94,6 +148,8 @@ func warm_effect(id: String, flip := false, options: Dictionary = {}) -> bool:
 		_warmed[key] = true
 		return true
 	var track = Baker.track(script, opts, "")
+	if max_frames > 0:
+		track.n = mini(track.n, max_frames)
 	for i in track.n:
 		track.get_textures(i)
 	PixelFx2DNode._cache[key] = track
@@ -101,12 +157,12 @@ func warm_effect(id: String, flip := false, options: Dictionary = {}) -> bool:
 	return true
 
 
-func warm_effects(ids: PackedStringArray) -> int:
+func warm_effects(ids: PackedStringArray, max_frames := 0) -> int:
 	var count := 0
 	for id in ids:
-		if warm_effect(String(id), false):
+		if warm_effect(String(id), false, {}, max_frames):
 			count += 1
-		if warm_effect(String(id), true):
+		if warm_effect(String(id), true, {}, max_frames):
 			count += 1
 	return count
 

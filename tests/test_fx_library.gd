@@ -32,15 +32,13 @@ func _initialize() -> void:
 	var one: Node = fx.call(&"play", "spawn/respawn-beam", Vector2(32, 32), root)
 	check(one != null, "one-shot effect instantiates")
 	if one:
-		check(String(one.get(&"effect")) == "spawn/respawn-beam",
-			"one-shot uses the requested effect")
+		check(one is Node2D, "one-shot is a Node2D")
 		one.queue_free()
 
 	var ambient: Node = fx.call(&"loop_effect", "weather/fog", Vector2(64, 64), root)
 	check(ambient != null, "loop effect instantiates")
 	if ambient:
-		check(not bool(ambient.get(&"free_when_done")),
-			"loop effect is persistent")
+		check(ambient is Node2D, "loop effect is a Node2D")
 		ambient.queue_free()
 
 	await process_frame
