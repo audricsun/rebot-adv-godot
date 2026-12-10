@@ -21,7 +21,9 @@
   - 树人之王使用用户提供视频的关键帧：
     `resources/tree_king_video_sprite_frames.tres`；
   - 其余角色复用游戏内 SpriteFrames；
-  - 创世石使用代码绘制的漂浮巨石 + 草丛。
+  - 创世石使用代码绘制的漂浮巨石 + 草丛；
+  - **骨头人**在预览区使用 `scenes/rig/skeleton_rig.tscn` 的骨骼版，
+    自动循环 idle → run → attack → death，可直接观察骨骼摆动、挥刀和倒地。
 - 右侧展示：
   - 英文名 / 中文名
   - 角色定位（enemy / boss / npc / mount / scene / player）

@@ -4,6 +4,7 @@ extends Control
 
 const MENU := "res://scenes/main_menu.tscn"
 const Registry := preload("res://addons/pixelfx/fx/registry.gd")
+const SKELETON_RIG := preload("res://scenes/rig/skeleton_rig.tscn")
 
 ## Preview art. Most rows reuse the in-game placeholder frames; the creation
 ## stone draws its own floating rock.
@@ -116,6 +117,9 @@ var _skill_box: VBoxContainer
 var _stats_label: Label
 var _desc_label: Label
 var _preview_root: Node2D
+var _preview_label: Label
+var _rig_player: AnimationPlayer
+var _rig_token := 0
 var _effect_anchor := Vector2(175, 160)
 var _preview_sprite: AnimatedSprite2D
 var _title: Label
@@ -187,9 +191,9 @@ func _build_ui() -> void:
 	_preview_root = Node2D.new()
 	_preview_root.position = Vector2(75, 140)
 	preview_clip.add_child(_preview_root)
-	var preview_hint := _label("预览", Vector2(124, 23), Vector2(80, 10), 6,
+	_preview_label = _label("预览", Vector2(124, 23), Vector2(80, 10), 6,
 		Color(0.45, 0.65, 0.78, 0.8))
-	preview_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_preview_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	_stats_label = _label("", Vector2(276, 22), Vector2(168, 118), 6,
 		Color(0.75, 0.86, 0.95))
@@ -298,6 +302,10 @@ func select_character(id: String) -> void:
 
 func _clear_preview() -> void:
 	_preview_token += 1
+	_rig_token += 1
+	if _rig_player and is_instance_valid(_rig_player):
+		_rig_player.stop()
+	_rig_player = null
 	for node in _preview_effects:
 		if is_instance_valid(node):
 			node.queue_free()
@@ -308,6 +316,11 @@ func _clear_preview() -> void:
 
 
 func _build_preview(id: String) -> void:
+	if _preview_label:
+		_preview_label.text = "骨骼预览" if id == "skeleton" else "预览"
+	if id == "skeleton":
+		_build_skeleton_rig()
+		return
 	if id == "creation_stone":
 		_build_stone_preview()
 		return
@@ -352,6 +365,40 @@ func _build_stone_preview() -> void:
 	grass.color = Color(0.32, 0.62, 0.3)
 	grass.scale = Vector2(1.05, 1.05)
 	_preview_root.add_child(grass)
+
+
+func _build_skeleton_rig() -> void:
+	var rig := SKELETON_RIG.instantiate() as Node2D
+	if rig == null:
+		return
+	rig.scale = Vector2(0.09, 0.09)
+	rig.position = Vector2(-47, -68)
+	_preview_root.add_child(rig)
+	_rig_player = rig.get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if _rig_player == null:
+		return
+	_rig_player.play(&"idle")
+	_cycle_rig(_rig_token)
+
+
+func _cycle_rig(token: int) -> void:
+	while token == _rig_token and is_instance_valid(_rig_player):
+		_rig_player.play(&"idle")
+		await get_tree().create_timer(1.6).timeout
+		if token != _rig_token or not is_instance_valid(_rig_player):
+			return
+		_rig_player.play(&"run")
+		await get_tree().create_timer(1.1).timeout
+		if token != _rig_token or not is_instance_valid(_rig_player):
+			return
+		_rig_player.play(&"attack")
+		await get_tree().create_timer(0.9).timeout
+		if token != _rig_token or not is_instance_valid(_rig_player):
+			return
+		_rig_player.play(&"death")
+		await get_tree().create_timer(1.7).timeout
+
+
 
 
 func _add_preview_equipment(id: String, sprite: AnimatedSprite2D) -> void:
@@ -535,6 +582,10 @@ func _on_skill_pressed(index: int) -> void:
 
 func skill_count() -> int:
 	return _skill_box.get_child_count()
+
+
+func rig_preview_active() -> bool:
+	return _rig_player != null and is_instance_valid(_rig_player)
 
 
 func last_effect_id() -> String:

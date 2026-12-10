@@ -350,6 +350,7 @@ godot --headless --path . --script res://tests/test_fog_water.gd
 godot --headless --path . --script res://tests/test_character_codex.gd
 godot --headless --path . --script res://tests/test_lpc_samples.gd
 godot --headless --path . --script res://tests/test_custom_art.gd
+godot --headless --path . --script res://tests/test_skeleton_rig.gd
 godot --headless --path . --script res://tests/test_fx_library.gd
 godot --headless --path . --script res://tests/test_custom_fx.gd
 godot --headless --path . --script res://tests/test_fx_environment.gd
@@ -468,6 +469,7 @@ godot --headless --path . --script res://tests/test_boss_arena.gd
 godot --headless --path . --script res://tests/test_character_codex.gd
 godot --headless --path . --script res://tests/test_lpc_samples.gd
 godot --headless --path . --script res://tests/test_custom_art.gd
+godot --headless --path . --script res://tests/test_skeleton_rig.gd
 godot --headless --path . --script res://tests/test_fx_library.gd
 godot --headless --path . --script res://tests/test_custom_fx.gd
 ```

@@ -38,6 +38,10 @@ func _initialize() -> void:
 	check(String(codex.call(&"last_effect_id")) == "arcane/arcane-beam",
 		"light wave preview uses the arcane beam effect")
 
+	codex.call(&"select_character", "skeleton")
+	await process_frame
+	check(bool(codex.call(&"rig_preview_active")),
+		"skeleton preview uses the bone rig")
 	codex.call(&"select_character", "player")
 	await process_frame
 	check(int(codex.call(&"skill_count")) >= 7,

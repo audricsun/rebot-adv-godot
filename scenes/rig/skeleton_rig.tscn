@@ -1,0 +1,330 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/character/skeleton/rig/parts/torso.png" id="tex_torso"]
+[ext_resource type="Texture2D" path="res://assets/character/skeleton/rig/parts/head.png" id="tex_head"]
+[ext_resource type="Texture2D" path="res://assets/character/skeleton/rig/parts/arm_near_upper.png" id="tex_arm_near_upper"]
+[ext_resource type="Texture2D" path="res://assets/character/skeleton/rig/parts/arm_near_lower.png" id="tex_arm_near_lower"]
+[ext_resource type="Texture2D" path="res://assets/character/skeleton/rig/parts/leg_far_upper.png" id="tex_leg_far_upper"]
+[ext_resource type="Texture2D" path="res://assets/character/skeleton/rig/parts/leg_far_lower.png" id="tex_leg_far_lower"]
+[ext_resource type="Texture2D" path="res://assets/character/skeleton/rig/parts/leg_near_upper.png" id="tex_leg_near_upper"]
+[ext_resource type="Texture2D" path="res://assets/character/skeleton/rig/parts/leg_near_lower.png" id="tex_leg_near_lower"]
+
+[sub_resource type="Animation" id="anim_idle"]
+resource_name = "idle"
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig/torso/head:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = { "times": PackedFloat32Array(0, 1.2, 2.4), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(0, -0.035, 0) }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig/torso/arm_near_upper:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = { "times": PackedFloat32Array(0, 1.2, 2.4), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(0, 0.04, 0) }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rig/torso/arm_near_upper/arm_near_lower:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = { "times": PackedFloat32Array(0, 1.2, 2.4), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(0, 0.03, 0) }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rig/torso:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = { "times": PackedFloat32Array(0, 1.2, 2.4), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedVector2Array(526, 560, 526, 553, 526, 560) }
+
+[sub_resource type="Animation" id="anim_run"]
+resource_name = "run"
+length = 0.7
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig/torso:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = { "times": PackedFloat32Array(0, 0.35, 0.7), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(0.12, 0.16, 0.12) }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig/torso/head:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = { "times": PackedFloat32Array(0, 0.35, 0.7), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(-0.1, -0.06, -0.1) }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rig/torso/arm_near_upper:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = { "times": PackedFloat32Array(0, 0.35, 0.7), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(-0.45, 0.5, -0.45) }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rig/torso/arm_near_upper/arm_near_lower:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = { "times": PackedFloat32Array(0, 0.35, 0.7), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(-0.18, 0.22, -0.18) }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rig/torso/leg_far_upper:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = { "times": PackedFloat32Array(0, 0.35, 0.7), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(0.5, -0.44, 0.5) }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rig/torso/leg_far_upper/leg_far_lower:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = { "times": PackedFloat32Array(0, 0.35, 0.7), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(-0.45, 0.15, -0.45) }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Rig/torso/leg_near_upper:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = { "times": PackedFloat32Array(0, 0.35, 0.7), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(-0.44, 0.5, -0.44) }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Rig/torso/leg_near_upper/leg_near_lower:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = { "times": PackedFloat32Array(0, 0.35, 0.7), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(0.18, -0.48, 0.18) }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Rig/torso:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = { "times": PackedFloat32Array(0, 0.175, 0.35, 0.525, 0.7), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": PackedVector2Array(526, 560, 526, 549, 526, 560, 526, 549, 526, 560) }
+
+[sub_resource type="Animation" id="anim_attack"]
+resource_name = "attack"
+length = 0.8
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig/torso:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = { "times": PackedFloat32Array(0, 0.25, 0.45, 0.8), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": PackedFloat32Array(0, -0.1, 0.14, 0) }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig/torso/head:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = { "times": PackedFloat32Array(0, 0.25, 0.45, 0.8), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": PackedFloat32Array(0, 0.05, -0.04, 0) }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rig/torso/arm_near_upper:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = { "times": PackedFloat32Array(0, 0.25, 0.45, 0.8), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": PackedFloat32Array(0, -0.95, 0.6, 0) }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rig/torso/arm_near_upper/arm_near_lower:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = { "times": PackedFloat32Array(0, 0.25, 0.45, 0.8), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": PackedFloat32Array(0, -0.3, 0.25, 0) }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rig/torso/leg_far_upper:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = { "times": PackedFloat32Array(0, 0.25, 0.45, 0.8), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": PackedFloat32Array(0, -0.08, 0.12, 0) }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rig/torso/leg_near_upper:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = { "times": PackedFloat32Array(0, 0.25, 0.45, 0.8), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": PackedFloat32Array(0, 0.08, -0.07, 0) }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Rig/torso:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = { "times": PackedFloat32Array(0, 0.25, 0.45, 0.8), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": PackedVector2Array(526, 560, 520, 566, 532, 556, 526, 560) }
+
+[sub_resource type="Animation" id="anim_death"]
+resource_name = "death"
+length = 1.6
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig/torso:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = { "times": PackedFloat32Array(0, 0.3, 0.95, 1.6), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": PackedFloat32Array(0, 0.22, -1.2, -1.38) }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig/torso/head:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = { "times": PackedFloat32Array(0, 0.95, 1.6), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(0, 0.12, 0.2) }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rig/torso/arm_near_upper:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = { "times": PackedFloat32Array(0, 0.95, 1.6), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(0, -0.35, -0.45) }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Rig/torso/arm_near_upper/arm_near_lower:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = { "times": PackedFloat32Array(0, 0.95, 1.6), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(0, 0.15, 0.25) }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Rig/torso/leg_far_upper:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = { "times": PackedFloat32Array(0, 0.95, 1.6), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(0, -0.18, -0.22) }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Rig/torso/leg_far_upper/leg_far_lower:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = { "times": PackedFloat32Array(0, 0.95, 1.6), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(0, 0.2, 0.28) }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Rig/torso/leg_near_upper:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = { "times": PackedFloat32Array(0, 0.95, 1.6), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(0, 0.16, 0.2) }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Rig/torso/leg_near_upper/leg_near_lower:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = { "times": PackedFloat32Array(0, 0.95, 1.6), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(0, -0.22, -0.3) }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Rig/torso:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = { "times": PackedFloat32Array(0, 0.95, 1.6), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedVector2Array(526, 560, 520, 600, 516, 618) }
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".:modulate:a")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = { "times": PackedFloat32Array(0, 1.05, 1.6), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": PackedFloat32Array(1, 1, 0) }
+
+[sub_resource type="AnimationLibrary" id="anim_library"]
+_data = {
+&"idle": SubResource("anim_idle"),
+&"run": SubResource("anim_run"),
+&"attack": SubResource("anim_attack"),
+&"death": SubResource("anim_death")
+}
+
+[node name="SkeletonRig" type="Node2D"]
+scale = Vector2(0.0625, 0.0625)
+
+[node name="Rig" type="Node2D" parent="."]
+
+[node name="torso" type="Node2D" parent="Rig"]
+position = Vector2(526, 560)
+
+[node name="torso_sprite" type="Sprite2D" parent="Rig/torso"]
+position = Vector2(-134, -269)
+texture_filter = 1
+texture = ExtResource("tex_torso")
+centered = false
+
+[node name="head" type="Node2D" parent="Rig/torso"]
+position = Vector2(6, -264)
+
+[node name="head_sprite" type="Sprite2D" parent="Rig/torso/head"]
+position = Vector2(-87, -166)
+texture_filter = 1
+texture = ExtResource("tex_head")
+centered = false
+
+[node name="arm_near_upper" type="Node2D" parent="Rig/torso"]
+position = Vector2(59, -215)
+
+[node name="arm_near_upper_sprite" type="Sprite2D" parent="Rig/torso/arm_near_upper"]
+position = Vector2(-39, -39)
+texture_filter = 1
+texture = ExtResource("tex_arm_near_upper")
+centered = false
+
+[node name="arm_near_lower" type="Node2D" parent="Rig/torso/arm_near_upper"]
+position = Vector2(27, 153)
+
+[node name="arm_near_lower_sprite" type="Sprite2D" parent="Rig/torso/arm_near_upper/arm_near_lower"]
+position = Vector2(-46, -122)
+texture_filter = 1
+texture = ExtResource("tex_arm_near_lower")
+centered = false
+
+[node name="leg_far_upper" type="Node2D" parent="Rig/torso"]
+position = Vector2(-78, 22)
+
+[node name="leg_far_upper_sprite" type="Sprite2D" parent="Rig/torso/leg_far_upper"]
+position = Vector2(-63, -36)
+texture_filter = 1
+texture = ExtResource("tex_leg_far_upper")
+centered = false
+
+[node name="leg_far_lower" type="Node2D" parent="Rig/torso/leg_far_upper"]
+position = Vector2(-30, 148)
+
+[node name="leg_far_lower_sprite" type="Sprite2D" parent="Rig/torso/leg_far_upper/leg_far_lower"]
+position = Vector2(-88, -30)
+texture_filter = 1
+texture = ExtResource("tex_leg_far_lower")
+centered = false
+
+[node name="leg_near_upper" type="Node2D" parent="Rig/torso"]
+position = Vector2(36, 20)
+
+[node name="leg_near_upper_sprite" type="Sprite2D" parent="Rig/torso/leg_near_upper"]
+position = Vector2(-59, -34)
+texture_filter = 1
+texture = ExtResource("tex_leg_near_upper")
+centered = false
+
+[node name="leg_near_lower" type="Node2D" parent="Rig/torso/leg_near_upper"]
+position = Vector2(38, 152)
+
+[node name="leg_near_lower_sprite" type="Sprite2D" parent="Rig/torso/leg_near_upper/leg_near_lower"]
+position = Vector2(-41, -36)
+texture_filter = 1
+texture = ExtResource("tex_leg_near_lower")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("anim_library")
+}

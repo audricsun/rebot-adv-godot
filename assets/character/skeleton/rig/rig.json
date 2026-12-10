@@ -1,0 +1,145 @@
+{
+  "source": "skeleton-concept.png",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "parts": [
+    {
+      "name": "torso",
+      "file": "parts/torso.png",
+      "offset": [
+        392,
+        291
+      ],
+      "size": [
+        223,
+        415
+      ],
+      "pivot": [
+        526,
+        560
+      ],
+      "parent": null
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "offset": [
+        445,
+        130
+      ],
+      "size": [
+        172,
+        192
+      ],
+      "pivot": [
+        532,
+        296
+      ],
+      "parent": "torso"
+    },
+    {
+      "name": "arm_near_upper",
+      "file": "parts/arm_near_upper.png",
+      "offset": [
+        546,
+        306
+      ],
+      "size": [
+        87,
+        226
+      ],
+      "pivot": [
+        585,
+        345
+      ],
+      "parent": "torso"
+    },
+    {
+      "name": "arm_near_lower",
+      "file": "parts/arm_near_lower.png",
+      "offset": [
+        566,
+        376
+      ],
+      "size": [
+        299,
+        284
+      ],
+      "pivot": [
+        612,
+        498
+      ],
+      "parent": "arm_near_upper"
+    },
+    {
+      "name": "leg_far_upper",
+      "file": "parts/leg_far_upper.png",
+      "offset": [
+        385,
+        546
+      ],
+      "size": [
+        87,
+        202
+      ],
+      "pivot": [
+        448,
+        582
+      ],
+      "parent": "torso"
+    },
+    {
+      "name": "leg_far_lower",
+      "file": "parts/leg_far_lower.png",
+      "offset": [
+        330,
+        700
+      ],
+      "size": [
+        120,
+        247
+      ],
+      "pivot": [
+        418,
+        730
+      ],
+      "parent": "leg_far_upper"
+    },
+    {
+      "name": "leg_near_upper",
+      "file": "parts/leg_near_upper.png",
+      "offset": [
+        503,
+        546
+      ],
+      "size": [
+        134,
+        175
+      ],
+      "pivot": [
+        562,
+        580
+      ],
+      "parent": "torso"
+    },
+    {
+      "name": "leg_near_lower",
+      "file": "parts/leg_near_lower.png",
+      "offset": [
+        559,
+        696
+      ],
+      "size": [
+        122,
+        231
+      ],
+      "pivot": [
+        600,
+        732
+      ],
+      "parent": "leg_near_upper"
+    }
+  ]
+}
