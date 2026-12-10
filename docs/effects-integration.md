@@ -6,7 +6,7 @@
 
 ## 1. 加载与播放
 
-- `FxLib`（`scripts/fx_library.gd`，autoload）负责访问 244 个效果。
+- `FxLib`（`scripts/fx_library.gd`，autoload）负责访问 244 个库效果和 3 个自写攻击效果。
 - **游戏内会出现的战斗/环境效果已经在开发期烘焙成 PNG 序列**：
   - 生成工具：`tools/bake_fx.gd`；
   - 输出：`assets/fx/baked/*.png` + `scripts/baked_fx_data.gd`；
@@ -42,8 +42,8 @@
 | 牛头人 | 投斧蓄力/投出 | `melee/heavy-cleave`、`projectiles/cannonball` |
 | 宙斯护卫·枪 | 举盾 | `impacts/shield-block` |
 | 宙斯护卫·枪 | 投枪 | `melee/thrust` |
-| 宙斯护卫·刀 | 双刀斩 / 剑气 | `melee/double-slash`、`projectiles/energy-disc` |
-| 雾影树人 | 现形 / 近战 / 果实 | `nature/leaf-storm`、`nature/vine-whip` |
+| 宙斯护卫·刀 | 双刀斩 / 剑气 | `melee/double-slash`、`custom/prismatic-cleave` |
+| 雾影树人 | 现形 / 近战 / 果实 | `nature/leaf-storm`、`custom/thorn-lash` |
 | 变异弓手 | 放箭 | `moves/arrow-shot`、`projectiles/arrow` |
 | 穿云鲤 | 水面待机 / 骑乘 | `water/ripples`（循环）、`water/splash` |
 | 创世石 | 掉落果实 / 回血 | `nature/leaf-storm`、`holy/heal` |
@@ -51,7 +51,7 @@
 | 树人之王 | 光波 | `arcane/arcane-beam` |
 | 树人之王 | 爪击 | `melee/claw-swipe` |
 | 树人之王 | 炸弹 | `explosions/grenade` |
-| 树人之王 | 树根突刺 | `nature/earth-spike` |
+| 树人之王 | 树根突刺 | `custom/root-eruption` |
 | 树人之王 | 黑爪 | `shadow/grasping-hands` |
 | 树人之王 | 死亡 | `explosions/big-explosion` |
 
@@ -67,7 +67,19 @@
 | 营地/遗迹 | `fire/campfire`、`fire/torch` | 静态火光 |
 | Boss 竞技场 | `weather/fog`、`weather/fireflies`、`weather/falling-leaves`、`nature/leaf-storm` | 场地氛围 |
 
-## 5. 角色图鉴与精灵
+## 5. 自写攻击效果
+
+在 `addons/pixelfx/fx/custom/` 基于库的 `Px` 绘制原理新增：
+
+| 效果 ID | 用途 | 表现 |
+|---|---|---|
+| `custom/thorn-lash` | 雾影树人近战 | 带刺藤蔓抽击、叶片与荆棘飞散 |
+| `custom/prismatic-cleave` | 宙斯护卫·刀剑气 | 金/青/玫三色新月剑气 |
+| `custom/root-eruption` | 树人之王树根突刺 | 地面裂开、四根巨根依次冲出 |
+
+这些效果同样通过 `tools/bake_fx.gd` 离线烘焙，运行时走 `Combat.baked_fx()`。
+
+## 6. 角色图鉴与精灵
 
 - 主菜单 **CHARACTER CODEX** 使用同一套效果库：点击技能按钮会播放对应效果。
 - 雾隐森林的 7 个人形单位已切换到
@@ -76,7 +88,7 @@
 - LPC 素材的授权与署名见 `THIRD_PARTY.md` 和
   `samples/lpc/wuyin-forest/license-summary.txt`。
 
-## 6. 测试
+## 7. 测试
 
 - `tests/test_fx_library.gd`：244 个效果全部加载、预热、单次/循环播放。
 - `tests/test_fx_environment.gd`：环境节点生成与全量加载。

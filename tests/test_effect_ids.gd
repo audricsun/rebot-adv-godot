@@ -46,6 +46,9 @@ const USED := [
 	"weather/falling-leaves",
 	"fire/campfire",
 	"fire/torch",
+	"custom/thorn-lash",
+	"custom/prismatic-cleave",
+	"custom/root-eruption",
 ]
 
 var failed := 0

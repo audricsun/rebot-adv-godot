@@ -61,7 +61,8 @@ the level.
   `F` flip, `R` replay.
 - **Display** — 448×252 canvas (~70% world scale) with integer auto-fit to the
   monitor and centring; UI and gameplay share the same crisp scale.
-- **pixelfx effects** — vendored MIT library (`addons/pixelfx`, 244 effects).
+- **pixelfx effects** — vendored MIT library (`addons/pixelfx`, 244 effects)
+  plus three project-authored attacks in `addons/pixelfx/fx/custom/`.
   Every gameplay effect used by the player, Wuyin enemies, Boss and environment
   is baked once at dev time into `assets/fx/baked/` by `tools/bake_fx.gd`;
   `FxLib` plays those sprite sheets first, so there is no runtime bake and no
@@ -350,6 +351,7 @@ godot --headless --path . --script res://tests/test_character_codex.gd
 godot --headless --path . --script res://tests/test_lpc_samples.gd
 godot --headless --path . --script res://tests/test_custom_art.gd
 godot --headless --path . --script res://tests/test_fx_library.gd
+godot --headless --path . --script res://tests/test_custom_fx.gd
 godot --headless --path . --script res://tests/test_fx_environment.gd
 godot --headless --path . --script res://tests/test_effect_ids.gd
 
@@ -467,6 +469,7 @@ godot --headless --path . --script res://tests/test_character_codex.gd
 godot --headless --path . --script res://tests/test_lpc_samples.gd
 godot --headless --path . --script res://tests/test_custom_art.gd
 godot --headless --path . --script res://tests/test_fx_library.gd
+godot --headless --path . --script res://tests/test_custom_fx.gd
 ```
 
 ## Next

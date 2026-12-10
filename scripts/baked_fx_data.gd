@@ -288,4 +288,25 @@ const FX := {
 		"loop": true,
 		"origin": Vector2(36, 94),
 	},
+	"custom/thorn-lash": {
+		"texture": preload("res://assets/fx/baked/custom_thorn_lash.png"),
+		"frames": 25,
+		"fps": 30.0,
+		"loop": false,
+		"origin": Vector2(30, 100),
+	},
+	"custom/prismatic-cleave": {
+		"texture": preload("res://assets/fx/baked/custom_prismatic_cleave.png"),
+		"frames": 22,
+		"fps": 30.0,
+		"loop": false,
+		"origin": Vector2(60, 130),
+	},
+	"custom/root-eruption": {
+		"texture": preload("res://assets/fx/baked/custom_root_eruption.png"),
+		"frames": 30,
+		"fps": 30.0,
+		"loop": false,
+		"origin": Vector2(130, 190),
+	},
 }

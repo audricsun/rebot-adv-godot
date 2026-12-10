@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 		_struck = true
 		_active_left = active_time
 		_apply_damage()
-		_fx("nature/earth-spike", global_position, false, 1.0)
+		_fx("custom/root-eruption", global_position, false, 1.0)
 
 
 func _apply_damage() -> void:
@@ -52,7 +52,7 @@ func force_strike() -> void:
 	_struck = true
 	_active_left = active_time
 	_apply_damage()
-	_fx("nature/earth-spike", global_position, false, 1.0)
+	_fx("custom/root-eruption", global_position, false, 1.0)
 	queue_redraw()
 
 

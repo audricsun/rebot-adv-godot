@@ -214,9 +214,9 @@ func _fire_wave() -> void:
 	wave_count += 1
 	_fx("melee/double-slash", global_position + Vector2(0.0, -26.0),
 		_facing < 0, 1.0)
-	_fx_loop("projectiles/energy-disc",
+	_fx("custom/prismatic-cleave",
 		global_position + Vector2(12.0 * _facing, -30.0),
-		0.55, _facing < 0, 0.9)
+		_facing < 0, 0.9)
 	_spawn_projectile(_ranged_damage(), Color("ffe08a"),
 		projectile_speed * 0.82, false)
 

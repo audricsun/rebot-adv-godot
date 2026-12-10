@@ -56,7 +56,7 @@ const SKILL_EFFECTS := {
 	"light_wave": "arcane/arcane-beam",
 	"claw_grab": "melee/claw-swipe",
 	"bomb_spit": "explosions/grenade",
-	"root_spikes": "nature/earth-spike",
+	"root_spikes": "custom/root-eruption",
 	"black_claw": "shadow/grasping-hands",
 }
 
@@ -88,7 +88,7 @@ const SKILLS := {
 	],
 	"zeus_guard_blade": [
 		{"name": "双刀斩", "effects": ["melee/double-slash"]},
-		{"name": "剑气波", "effects": ["projectiles/energy-disc"]},
+		{"name": "剑气波", "effects": ["custom/prismatic-cleave"]},
 	],
 	"creation_stone": [
 		{"name": "掉落果实", "effects": ["nature/leaf-storm"]},
@@ -96,7 +96,7 @@ const SKILLS := {
 	],
 	"mist_treant": [
 		{"name": "现形", "effects": ["nature/leaf-storm"]},
-		{"name": "藤蔓抽击", "effects": ["nature/vine-whip"]},
+		{"name": "藤蔓抽击", "effects": ["custom/thorn-lash"]},
 	],
 	"cloud_carp": [
 		{"name": "骑乘水花", "effects": ["water/splash"]},
@@ -116,6 +116,7 @@ var _skill_box: VBoxContainer
 var _stats_label: Label
 var _desc_label: Label
 var _preview_root: Node2D
+var _effect_anchor := Vector2(175, 160)
 var _preview_sprite: AnimatedSprite2D
 var _title: Label
 var _last_effect_id := ""
@@ -177,9 +178,15 @@ func _build_ui() -> void:
 	preview_fill.size = Vector2(144, 144)
 	preview_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(preview_fill)
+	var preview_clip := Control.new()
+	preview_clip.position = Vector2(120, 20)
+	preview_clip.size = Vector2(150, 150)
+	preview_clip.clip_contents = true
+	preview_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(preview_clip)
 	_preview_root = Node2D.new()
-	_preview_root.position = Vector2(195, 160)
-	add_child(_preview_root)
+	_preview_root.position = Vector2(75, 140)
+	preview_clip.add_child(_preview_root)
 	var preview_hint := _label("预览", Vector2(124, 23), Vector2(80, 10), 6,
 		Color(0.45, 0.65, 0.78, 0.8))
 	preview_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -568,13 +575,13 @@ func _play_effect(effect_id: String) -> void:
 	var node: Node
 	if is_loop:
 		node = fxlib.call(&"loop_effect", effect_id,
-			_preview_root.global_position, _preview_root, false, 0.65, {}, 8)
+			_effect_anchor, _preview_root, false, 0.4, {}, 8)
 		if node != null:
 			_preview_effects.append(node)
 			_free_after(node, 2.5)
 	else:
 		node = fxlib.call(&"play", effect_id,
-			_preview_root.global_position, _preview_root, false, 0.65, {}, 8)
+			_effect_anchor, _preview_root, false, 0.4, {}, 8)
 		if node != null:
 			_preview_effects.append(node)
 

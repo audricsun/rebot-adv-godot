@@ -1,5 +1,5 @@
 extends Node
-## Central access to the 244-effect pixelfx library.
+## Central access to the 244-effect pixelfx library plus 3 custom attacks.
 ##
 ## `preload_all()` loads every effect script once at scene load so the first
 ## combat frame never pays for a resource lookup. `play()`/`loop()` create a
@@ -11,7 +11,16 @@ const Registry := preload("res://addons/pixelfx/fx/registry.gd")
 
 ## Effects that can be triggered during a run. The loading screen bakes capped
 ## frame tracks for these once, so gameplay never pays the first-play cost.
+const CUSTOM_FX := [
+	"custom/thorn-lash",
+	"custom/prismatic-cleave",
+	"custom/root-eruption",
+]
+
 const GAMEPLAY_FX := [
+	"custom/thorn-lash",
+	"custom/prismatic-cleave",
+	"custom/root-eruption",
 	"spawn/respawn-beam",
 	"moves/dash-strike",
 	"lightning/charge-up",
@@ -67,7 +76,13 @@ func preload_all() -> int:
 		var script: Script = load(path) as Script
 		if script != null:
 			_scripts[id] = script
-	_loaded_all = _scripts.size() >= Registry.ids().size()
+	for id: String in CUSTOM_FX:
+		if _scripts.has(id):
+			continue
+		var script: Script = load("res://addons/pixelfx/fx/%s.gd" % id) as Script
+		if script != null:
+			_scripts[id] = script
+	_loaded_all = _scripts.size() >= Registry.ids().size() + CUSTOM_FX.size()
 	return _scripts.size()
 
 
@@ -76,7 +91,7 @@ func loaded_count() -> int:
 
 
 func effect_count() -> int:
-	return Registry.ids().size()
+	return Registry.ids().size() + CUSTOM_FX.size()
 
 
 func has_effect(id: String) -> bool:

@@ -11,8 +11,10 @@ const FX_IDS := [
 	"melee/thrust",
 	"melee/double-slash",
 	"projectiles/energy-disc",
+	"custom/prismatic-cleave",
 	"nature/leaf-storm",
 	"nature/vine-whip",
+	"custom/thorn-lash",
 	"moves/arrow-shot",
 	"water/ripples",
 	"water/splash",
@@ -22,6 +24,7 @@ const FX_IDS := [
 	"melee/claw-swipe",
 	"explosions/grenade",
 	"nature/earth-spike",
+	"custom/root-eruption",
 	"shadow/grasping-hands",
 	"spawn/shatter-death",
 ]
@@ -206,8 +209,8 @@ func _check_skill_fx(world: Node2D) -> void:
 	await process_frame
 	root_spike.force_strike()
 	await process_frame
-	check(_has_fx(world, "nature/earth-spike"),
-		"root strike spawns earth-spike FX")
+	check(_has_fx(world, "custom/root-eruption"),
+		"root strike spawns root-eruption FX")
 	root_spike.queue_free()
 
 	var claw = (load("res://scenes/tree_king_black_claw.tscn") as PackedScene) \

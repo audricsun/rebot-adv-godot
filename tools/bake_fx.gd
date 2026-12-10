@@ -259,6 +259,24 @@ const SPECS := [
 		"max_frames": 24,
 		"options": {},
 	},
+	{
+		"id": "custom/thorn-lash",
+		"slug": "custom_thorn_lash",
+		"max_frames": 30,
+		"options": {},
+	},
+	{
+		"id": "custom/prismatic-cleave",
+		"slug": "custom_prismatic_cleave",
+		"max_frames": 30,
+		"options": {},
+	},
+	{
+		"id": "custom/root-eruption",
+		"slug": "custom_root_eruption",
+		"max_frames": 30,
+		"options": {},
+	},
 ]
 
 const OUT_DIR := "res://assets/fx/baked"

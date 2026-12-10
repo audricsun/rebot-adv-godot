@@ -99,7 +99,7 @@ func _ai(delta: float) -> void:
 				velocity.x = 0.0
 				sprite.flip_h = _facing < 0
 				_play(&"spit", true)
-				_fx("nature/vine-whip", global_position + Vector2(0.0, -28.0),
+				_fx("custom/thorn-lash", global_position + Vector2(0.0, -28.0),
 					_facing < 0, 1.0)
 				return
 
