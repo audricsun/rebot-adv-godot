@@ -115,6 +115,7 @@ func _spawn(id: String, pos: Vector2, parent: Node, flip: bool,
 				1.0, fx_scale)
 			if baked != null:
 				baked.z_index = z
+				baked.set_meta(&"fx_id", id)
 				return baked as Node2D
 
 	# Fallback for effects that have not been baked yet (codex previews, etc.).
@@ -125,6 +126,7 @@ func _spawn(id: String, pos: Vector2, parent: Node, flip: bool,
 	fx.options = options
 	fx.free_when_done = free_when_done
 	fx.z_index = z
+	fx.set_meta(&"fx_id", id)
 	host.add_child(fx)
 	fx.global_position = pos
 	return fx

@@ -224,6 +224,8 @@ func _check_skill_fx(world: Node2D) -> void:
 
 
 func _has_fx(node: Node, id: String) -> bool:
+	if node.has_meta(&"fx_id") and String(node.get_meta(&"fx_id")) == id:
+		return true
 	if node is PixelFx2D and String(node.get(&"effect")) == id:
 		return true
 	for child in node.get_children():
@@ -233,6 +235,8 @@ func _has_fx(node: Node, id: String) -> bool:
 
 
 func _first_fx(node: Node) -> Node:
+	if node.has_meta(&"fx_id"):
+		return node
 	if node is PixelFx2D:
 		return node
 	for child in node.get_children():

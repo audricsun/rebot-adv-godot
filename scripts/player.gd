@@ -131,6 +131,7 @@ var _grenade_cd := 0.0
 var _grenade_count := 0
 
 var _jetpack_fx: Node2D = null
+var _jetpack_flip := false
 
 var _jumps := 0
 var _boosting := false
@@ -511,23 +512,27 @@ func _update_jetpack_fx() -> void:
 	if fx == null:
 		return
 	var anchor := global_position + Vector2(-3.0 * _facing, -6.0)
-	if _jetpack_fx == null or not is_instance_valid(_jetpack_fx):
+	var want_flip := _facing < 0
+	if _jetpack_fx == null or not is_instance_valid(_jetpack_fx) \
+			or _jetpack_flip != want_flip:
+		_stop_jetpack_fx()
 		var host := get_parent()
 		if host == null:
 			host = self
 		var created = fx.call(&"loop_effect", "scifi/jetpack", anchor, host,
-			_facing < 0, 0.75, {}, -1)
+			want_flip, 0.75, {}, -1)
 		_jetpack_fx = created as Node2D
 		if _jetpack_fx == null:
 			return
+		_jetpack_flip = want_flip
 	_jetpack_fx.global_position = anchor
-	_jetpack_fx.set(&"flip", _facing < 0)
 
 
 func _stop_jetpack_fx() -> void:
 	if _jetpack_fx != null and is_instance_valid(_jetpack_fx):
 		_jetpack_fx.queue_free()
 	_jetpack_fx = null
+	_jetpack_flip = false
 
 
 ## True while the booster loop effect exists (for tests/debug).
