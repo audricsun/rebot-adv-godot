@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/tree_king.gd" id="1_king"]
-[ext_resource type="SpriteFrames" path="res://resources/lpc_tree_king_sprite_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://resources/tree_king_sprite_frames.tres" id="2_frames"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(64, 112)
@@ -29,8 +29,8 @@ sprite_frames = ExtResource("2_frames")
 animation = &"idle"
 autoplay = "idle"
 centered = true
-offset = Vector2(0, -32)
-scale = Vector2(2.2, 2.2)
+offset = Vector2(0, -64)
+scale = Vector2(1.4, 1.4)
 
 [node name="ContactArea" type="Area2D" parent="."]
 collision_layer = 0

@@ -7,9 +7,7 @@ const CAST := {
 	"minotaur": "res://resources/lpc_minotaur_sprite_frames.tres",
 	"zeus_guard_spear": "res://resources/lpc_zeus_guard_spear_sprite_frames.tres",
 	"zeus_guard_blade": "res://resources/lpc_zeus_guard_blade_sprite_frames.tres",
-	"mist_treant": "res://resources/lpc_mist_treant_sprite_frames.tres",
 	"mutant_archer": "res://resources/lpc_mutant_archer_sprite_frames.tres",
-	"tree_king": "res://resources/lpc_tree_king_sprite_frames.tres",
 }
 
 var failed := 0

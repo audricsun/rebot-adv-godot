@@ -13,8 +13,12 @@
 - 左侧列表展示 `CharacterStats` 中的全部角色行（18 个），包括旧地牢角色与
   雾隐森林新角色。
 - 中间展示角色外形：
-  - 雾隐森林的 7 个人形单位使用 `resources/lpc_*_sprite_frames.tres`
-    （来自 `samples/lpc/wuyin-forest/` 的 LPC 概念稿）；
+  - 骨头人、牛头人、宙斯护卫·枪/刀、变异弓手使用
+    `resources/lpc_*_sprite_frames.tres`（LPC 概念稿，另有副手剑/弓/破衣补绘）；
+  - 雾影树人、穿云鲤、树人之王使用自绘 SpriteFrames：
+    `resources/mist_treant_sprite_frames.tres`、
+    `resources/cloud_carp_sprite_frames.tres`、
+    `resources/tree_king_sprite_frames.tres`；
   - 其余角色复用游戏内 SpriteFrames；
   - 创世石使用代码绘制的漂浮巨石 + 草丛。
 - 右侧展示：

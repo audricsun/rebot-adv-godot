@@ -21,10 +21,10 @@ const PREVIEWS := {
 	"minotaur": {"frames": "res://resources/lpc_minotaur_sprite_frames.tres", "anim": "idle", "scale": 1.3, "offset": Vector2(0, -32)},
 	"zeus_guard_spear": {"frames": "res://resources/lpc_zeus_guard_spear_sprite_frames.tres", "anim": "idle", "scale": 1.15, "offset": Vector2(0, -32)},
 	"zeus_guard_blade": {"frames": "res://resources/lpc_zeus_guard_blade_sprite_frames.tres", "anim": "idle", "scale": 1.15, "offset": Vector2(0, -32)},
-	"mist_treant": {"frames": "res://resources/lpc_mist_treant_sprite_frames.tres", "anim": "idle", "scale": 1.25, "offset": Vector2(0, -32)},
-	"cloud_carp": {"frames": "res://resources/flyer_sprite_frames.tres", "anim": "fly", "scale": 1.45, "modulate": Color(0.6, 0.86, 1.0)},
+	"mist_treant": {"frames": "res://resources/mist_treant_sprite_frames.tres", "anim": "idle", "scale": 1.35, "offset": Vector2(0, -32)},
+	"cloud_carp": {"frames": "res://resources/cloud_carp_sprite_frames.tres", "anim": "fly", "scale": 1.4, "offset": Vector2(0, -32)},
 	"mutant_archer": {"frames": "res://resources/lpc_mutant_archer_sprite_frames.tres", "anim": "idle", "scale": 1.15, "offset": Vector2(0, -32)},
-	"tree_king": {"frames": "res://resources/lpc_tree_king_sprite_frames.tres", "anim": "idle", "scale": 1.65, "offset": Vector2(0, -32)},
+	"tree_king": {"frames": "res://resources/tree_king_sprite_frames.tres", "anim": "idle", "scale": 1.15, "offset": Vector2(0, -64)},
 }
 
 ## Data-sheet boss skills -> pixelfx id.
@@ -322,6 +322,7 @@ func _build_preview(id: String) -> void:
 	if frames.has_animation(sprite.animation):
 		sprite.play(sprite.animation)
 	_preview_sprite = sprite
+	_add_preview_equipment(id, sprite)
 
 
 func _build_stone_preview() -> void:
@@ -344,6 +345,103 @@ func _build_stone_preview() -> void:
 	grass.color = Color(0.32, 0.62, 0.3)
 	grass.scale = Vector2(1.05, 1.05)
 	_preview_root.add_child(grass)
+
+
+func _add_preview_equipment(id: String, sprite: AnimatedSprite2D) -> void:
+	# The LPC concept sheets hide some signature gear (oversize weapons, the
+	# archer's bow) in animation rows. These small overlays keep the codex
+	# silhouette faithful to the change request.
+	match id:
+		"skeleton":
+			_add_blade(sprite, Vector2(13, -7), 0.8, Color("8a5a32"))
+		"minotaur":
+			_add_axe(sprite)
+		"zeus_guard_blade":
+			_add_blade(sprite, Vector2(12, -9), 0.95, Color("d8aa42"), 0.7, 2)
+		"mutant_archer":
+			_add_tunic(sprite)
+			_add_bow(sprite)
+
+
+func _add_blade(parent: Node2D, at: Vector2, length: float, color: Color,
+		angle := 0.0, z := 2) -> void:
+	var blade := Polygon2D.new()
+	blade.polygon = PackedVector2Array([
+		Vector2(-2, 4), Vector2(2, 4), Vector2(2, -10),
+		Vector2(0, -15), Vector2(-2, -10),
+	])
+	blade.position = at
+	blade.scale = Vector2(length, length)
+	blade.rotation = angle
+	blade.color = color
+	blade.z_index = z
+	parent.add_child(blade)
+
+
+func _add_axe(parent: Node2D) -> void:
+	var handle := Polygon2D.new()
+	handle.polygon = PackedVector2Array([
+		Vector2(-1, 12), Vector2(1, 12), Vector2(2, -18), Vector2(-2, -18),
+	])
+	handle.position = Vector2(15, -9)
+	handle.color = Color("5b3a20")
+	handle.z_index = 2
+	parent.add_child(handle)
+	var head := Polygon2D.new()
+	head.polygon = PackedVector2Array([
+		Vector2(-10, -18), Vector2(8, -22), Vector2(14, -14),
+		Vector2(6, -8), Vector2(-8, -12),
+	])
+	head.position = Vector2(15, -9)
+	head.color = Color("87909a")
+	head.z_index = 2
+	parent.add_child(head)
+	var edge := Line2D.new()
+	edge.points = PackedVector2Array([Vector2(-10, -18), Vector2(8, -22),
+		Vector2(14, -14)])
+	edge.position = Vector2(15, -9)
+	edge.width = 1.5
+	edge.default_color = Color("d7dde5")
+	edge.z_index = 3
+	parent.add_child(edge)
+	var blood := Line2D.new()
+	blood.points = PackedVector2Array([Vector2(-4, -17), Vector2(5, -19),
+		Vector2(9, -15)])
+	blood.position = Vector2(15, -9)
+	blood.width = 2.0
+	blood.default_color = Color("9e2e2e")
+	blood.z_index = 3
+	parent.add_child(blood)
+
+
+func _add_tunic(parent: Node2D) -> void:
+	var tunic := Polygon2D.new()
+	tunic.polygon = PackedVector2Array([
+		Vector2(-8, -21), Vector2(8, -21), Vector2(7, -5),
+		Vector2(2, -2), Vector2(-4, -3), Vector2(-7, -6),
+	])
+	tunic.position = Vector2(0, -2)
+	tunic.color = Color("252b33")
+	tunic.z_index = 1
+	parent.add_child(tunic)
+
+
+func _add_bow(parent: Node2D) -> void:
+	var bow := Line2D.new()
+	bow.points = PackedVector2Array([
+		Vector2(13, -20), Vector2(17, -16), Vector2(19, -9),
+		Vector2(17, -1), Vector2(13, 3),
+	])
+	bow.width = 2.0
+	bow.default_color = Color("6a4324")
+	bow.z_index = 2
+	parent.add_child(bow)
+	var string := Line2D.new()
+	string.points = PackedVector2Array([Vector2(13, -20), Vector2(13, 3)])
+	string.width = 1.0
+	string.default_color = Color("d8d0b0")
+	string.z_index = 2
+	parent.add_child(string)
 
 
 func _update_stats(id: String) -> void:

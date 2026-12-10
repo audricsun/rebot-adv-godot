@@ -35,10 +35,10 @@ the build.
   the Troll head layer is **CC-BY 3.0**. See
   `samples/lpc/wuyin-forest/license-summary.txt` and
   `samples/lpc/wuyin-forest/README.md`.
-- **Used by**: skeleton, minotaur, Zeus Guard (spear/blade), Mist Treant,
-  Mutant Archer and Tree King, via `resources/lpc_*_sprite_frames.tres`.
-- **Not covered**: Creation Stone and Cloud Carp (no LPC rock/fish body);
-  they keep the procedural placeholders.
+- **Used by**: skeleton, minotaur, Zeus Guard (spear/blade) and Mutant Archer,
+  via `resources/lpc_*_sprite_frames.tres`.
+- **Not covered**: Creation Stone, Cloud Carp, Mist Treant and Tree King;
+  they use the project's own procedural art.
 - **Important**: derivative art distributed with the game must comply with
   the share-alike terms of the LPC layers. These samples are concept/placeholder
   art, not a licence-free replacement for the project's own palette.

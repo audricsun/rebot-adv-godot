@@ -348,6 +348,7 @@ godot --headless --path . --script res://tests/test_player_mount.gd
 godot --headless --path . --script res://tests/test_fog_water.gd
 godot --headless --path . --script res://tests/test_character_codex.gd
 godot --headless --path . --script res://tests/test_lpc_samples.gd
+godot --headless --path . --script res://tests/test_custom_art.gd
 godot --headless --path . --script res://tests/test_fx_library.gd
 godot --headless --path . --script res://tests/test_fx_environment.gd
 godot --headless --path . --script res://tests/test_effect_ids.gd
@@ -428,11 +429,12 @@ ranking in section 9 first if you only have a few minutes.
 
 The second map is a brighter, quieter forest with intermittent fog, a water
 route and a multi-phase boss. Enter it from the main menu's **WUYIN FOREST**
-button. The seven humanoid units adopt the LPC concept sprites from
-`samples/lpc/wuyin-forest/`; Creation Stone and Cloud Carp keep their
-procedural placeholders. See `THIRD_PARTY.md` for the LPC share-alike licences.
-The main menu's **CHARACTER CODEX** previews every character and lets you click
-each skill to play its pixelfx effect.
+button. Skeleton, Minotaur, the two Zeus Guards and Mutant Archer use the LPC
+concept sprites from `samples/lpc/wuyin-forest/`; Mist Treant, Cloud Carp,
+Creation Stone and Tree King use the project's own procedural art. See
+`THIRD_PARTY.md` for the LPC share-alike licences. The main menu's
+**CHARACTER CODEX** previews every character and lets you click each skill to
+play its pixelfx effect.
 
 - **骨头人 / Skeleton** — 20 HP, 160 defence, rusty blade.
 - **牛头人 / Minotaur** — 200 HP, throws its blood axe for 10.
@@ -462,6 +464,7 @@ godot --headless --path . --script res://tests/test_tree_king.gd
 godot --headless --path . --script res://tests/test_boss_arena.gd
 godot --headless --path . --script res://tests/test_character_codex.gd
 godot --headless --path . --script res://tests/test_lpc_samples.gd
+godot --headless --path . --script res://tests/test_custom_art.gd
 godot --headless --path . --script res://tests/test_fx_library.gd
 ```
 
