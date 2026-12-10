@@ -12,6 +12,9 @@ spawn_door = true
 door_scene = ExtResource("3_door")
 door_position = Vector2(224, 200)
 
+[node name="BossSlot" parent="."]
+position = Vector2(300, 220)
+
 [node name="HighLedgeA" parent="Platforms" instance=ExtResource("4_platform")]
 position = Vector2(24, 144)
 size = Vector2(84, 12)

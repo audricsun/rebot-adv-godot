@@ -15,10 +15,11 @@
 - 中间展示角色外形：
   - 骨头人、牛头人、宙斯护卫·枪/刀、变异弓手使用
     `resources/lpc_*_sprite_frames.tres`（LPC 概念稿，另有副手剑/弓/破衣补绘）；
-  - 雾影树人、穿云鲤、树人之王使用自绘 SpriteFrames：
+  - 雾影树人、穿云鲤使用自绘 SpriteFrames：
     `resources/mist_treant_sprite_frames.tres`、
-    `resources/cloud_carp_sprite_frames.tres`、
-    `resources/tree_king_sprite_frames.tres`；
+    `resources/cloud_carp_sprite_frames.tres`；
+  - 树人之王使用用户提供视频的关键帧：
+    `resources/tree_king_video_sprite_frames.tres`；
   - 其余角色复用游戏内 SpriteFrames；
   - 创世石使用代码绘制的漂浮巨石 + 草丛。
 - 右侧展示：

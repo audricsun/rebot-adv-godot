@@ -7,17 +7,17 @@ const CAST := {
 	"mist_treant": {
 		"frames": "res://resources/mist_treant_sprite_frames.tres",
 		"clips": ["idle", "walk", "spit", "hurt", "death"],
-		"size": 64,
+		"size": Vector2i(64, 64),
 	},
 	"cloud_carp": {
 		"frames": "res://resources/cloud_carp_sprite_frames.tres",
 		"clips": ["fly"],
-		"size": 64,
+		"size": Vector2i(64, 64),
 	},
 	"tree_king": {
-		"frames": "res://resources/tree_king_sprite_frames.tres",
+		"frames": "res://resources/tree_king_video_sprite_frames.tres",
 		"clips": ["idle", "walk", "bolt", "hammer", "summon", "hurt", "death"],
-		"size": 128,
+		"size": Vector2i(240, 200),
 	},
 }
 
@@ -36,9 +36,10 @@ func _initialize() -> void:
 			check(frames.has_animation(clip), "%s has '%s'" % [slug, clip])
 			if frames.has_animation(clip):
 				var tex := frames.get_frame_texture(clip, 0)
-				check(tex != null and tex.get_width() == int(info.size) \
-					and tex.get_height() == int(info.size),
-					"%s '%s' uses %dpx frames" % [slug, clip, int(info.size)])
+				var want: Vector2i = info.size
+				check(tex != null and tex.get_width() == want.x \
+					and tex.get_height() == want.y,
+					"%s '%s' uses %dx%d frames" % [slug, clip, want.x, want.y])
 		var packed := load("res://scenes/%s.tscn" % slug) as PackedScene
 		check(packed != null, "%s scene loads" % slug)
 		if packed:

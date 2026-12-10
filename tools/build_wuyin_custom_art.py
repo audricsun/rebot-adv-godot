@@ -257,4 +257,4 @@ def build_king():
 if __name__ == "__main__":
     build_treant()
     build_carp()
-    build_king()
+    # Tree King is generated from the supplied video keyframes instead.

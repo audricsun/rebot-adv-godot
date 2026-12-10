@@ -430,8 +430,9 @@ ranking in section 9 first if you only have a few minutes.
 The second map is a brighter, quieter forest with intermittent fog, a water
 route and a multi-phase boss. Enter it from the main menu's **WUYIN FOREST**
 button. Skeleton, Minotaur, the two Zeus Guards and Mutant Archer use the LPC
-concept sprites from `samples/lpc/wuyin-forest/`; Mist Treant, Cloud Carp,
-Creation Stone and Tree King use the project's own procedural art. See
+concept sprites from `samples/lpc/wuyin-forest/`; Mist Treant, Cloud Carp and
+Creation Stone use the project's own procedural art, and Tree King uses
+keyframes extracted from the supplied concept video. See
 `THIRD_PARTY.md` for the LPC share-alike licences. The main menu's
 **CHARACTER CODEX** previews every character and lets you click each skill to
 play its pixelfx effect.

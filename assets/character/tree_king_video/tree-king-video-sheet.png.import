@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b46fx4el5fn1m"
-path="res://.godot/imported/tree_king-sheet.png-838b5eb8577bc8d323ecc2cd24c42f84.ctex"
+uid="uid://dchrhob3xgl7j"
+path="res://.godot/imported/tree-king-video-sheet.png-c4172385c2b555fcf7b820e9b4c4550b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/character/tree_king/tree_king-sheet.png"
-dest_files=["res://.godot/imported/tree_king-sheet.png-838b5eb8577bc8d323ecc2cd24c42f84.ctex"]
+source_file="res://assets/character/tree_king_video/tree-king-video-sheet.png"
+dest_files=["res://.godot/imported/tree-king-video-sheet.png-c4172385c2b555fcf7b820e9b4c4550b.ctex"]
 
 [params]
 

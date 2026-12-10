@@ -24,7 +24,7 @@ const PREVIEWS := {
 	"mist_treant": {"frames": "res://resources/mist_treant_sprite_frames.tres", "anim": "idle", "scale": 1.35, "offset": Vector2(0, -32)},
 	"cloud_carp": {"frames": "res://resources/cloud_carp_sprite_frames.tres", "anim": "fly", "scale": 1.4, "offset": Vector2(0, -32)},
 	"mutant_archer": {"frames": "res://resources/lpc_mutant_archer_sprite_frames.tres", "anim": "idle", "scale": 1.15, "offset": Vector2(0, -32)},
-	"tree_king": {"frames": "res://resources/tree_king_sprite_frames.tres", "anim": "idle", "scale": 1.15, "offset": Vector2(0, -64)},
+	"tree_king": {"frames": "res://resources/tree_king_video_sprite_frames.tres", "anim": "idle", "scale": 0.7, "offset": Vector2(0, -100)},
 }
 
 ## Data-sheet boss skills -> pixelfx id.
